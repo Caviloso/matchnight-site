@@ -1462,7 +1462,7 @@ button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
 <script>
 (() => {
 'use strict';
-const BUILD = 'v0.1.51.2';
+const BUILD = 'v0.1.52.0';
 const NATIONS = [{"c":"ARG","n":"Argentina","s":0.96,"cf":"SAM","f":["h3","#74acdf","#f4f4f4","#74acdf"],"k":["#74acdf","#f4f4f4"],"fw":["Rodrigo Bianchi","Gonzalo Ortiz","Joaquín Paredes","Germán Romero"],"mf":["Franco López","Federico Rodríguez","Bautista Medina","Matías Pérez"],"df":["Julián González","Leandro Ruiz","Emiliano Acosta","Thiago Giménez"],"play":1},{"c":"ESP","n":"Spain","s":0.95,"cf":"EUR","f":["h3","#c60b1e","#ffc400","#c60b1e"],"k":["#c60b1e","#ffc400"],"fw":["Sergio Guerrero","Mikel Blanco","Aitor Cruz","Ander Pascual"],"mf":["Pau Cruz","Álvaro Hidalgo","Álvaro Cruz","Jon Morales"],"df":["Iván Carrasco","Jorge Gómez","Álvaro Martínez","Pau Navarro"],"play":1},{"c":"FRA","n":"France","s":0.93,"cf":"EUR","f":["v3","#002395","#f4f4f4","#ed2939"],"k":["#1f3a93","#f4f4f4"],"fw":["Youssef Robin","Loïc Lambert","Rayan Morin","Antoine Roux"],"mf":["Étienne Rousseau","Damien Duval","Adrien Fontaine","Bastien Delorme"],"df":["Killian Lambert","Jérémy Barbier","Alexandre Traoré","Antoine Traoré"],"play":1},{"c":"BRA","n":"Brazil","s":0.93,"cf":"SAM","f":["disc","#009c3b","#ffdf00"],"k":["#009c3b","#ffdf00"],"fw":["Vinícius Rodrigues","Yuri Lima","Bruno Monteiro","Renan Gomes"],"mf":["Douglas da Mata","Pedro Correia","Rafael Moreira","Murilo Silva"],"df":["Leandro Campos","Jefferson Fonseca","Éder Ferreira","Caio Cavalcanti"],"play":1},{"c":"ENG","n":"England","s":0.91,"cf":"EUR","f":["plus","#f4f4f4","#ce1124"],"k":["#f4f4f4","#ce1124"],"fw":["Will Wilde","Louie Pickering","Reece Parr","Shaun Hutton"],"mf":["Nathan Lees","Jake Pilling","Aaron Heslop","Reece Hollis"],"df":["George Bolton","Scott Clayton","Morgan Tate","Shaun Aldridge"],"play":1},{"c":"POR","n":"Portugal","s":0.89,"cf":"EUR","f":["v2","#006600","#ff0000"],"k":["#b3122e","#0b7a3b"],"fw":["Nuno Teixeira","Rafael Tavares","Nuno Lourenço","Rui Ramos"],"mf":["Bernardo Gonçalves","Nuno Soares","Renato Araújo","Danilo Rodrigues"],"df":["Bernardo Castro","Miguel Machado","Hugo Matos","Gonçalo Almeida"]},{"c":"NED","n":"Netherlands","s":0.88,"cf":"EUR","f":["h3","#ae1c28","#f4f4f4","#21468b"],"k":["#f36c21","#1b1b1b"],"fw":["Sem de Groot","Joris de Haan","Stijn van der Veen","Thijs van der Linden"],"mf":["Quincy van Vliet","Ricardo van der Meer","Sem Hendriks","Stijn Smit"],"df":["Floris de Haan","Sem Postma","Tim Bakker","Jurgen van der Meer"]},{"c":"GER","n":"Germany","s":0.88,"cf":"EUR","f":["h3","#1b1b1b","#dd0000","#ffce00"],"k":["#f4f4f4","#1b1b1b"],"fw":["Florian Günther","Timo Kaiser","Nils Krause","Mats Schmitt"],"mf":["Finn Baumann","Robin König","Tim Krause","Florian Schmid"],"df":["Felix Schneider","Malte Herrmann","Finn Maier","Moritz Walter"],"play":1},{"c":"BEL","n":"Belgium","s":0.86,"cf":"EUR","f":["v3","#1b1b1b","#fdda24","#ef3340"],"k":["#d01c1f","#fdda24"],"fw":["Ruben Van Damme","Ruben Verhaegen","Jens Bastiaens","Mathias Cools"],"mf":["Pieter Claessens","Milan Pauwels","Louis Renard","Arnaud Vervoort"],"df":["Jarne Van Hecke","Youri Smets","Wout Maes","Youri Claes"],"play":1},{"c":"ITA","n":"Italy","s":0.86,"cf":"EUR","f":["v3","#009246","#f4f4f4","#ce2b37"],"k":["#1f5fbf","#f4f4f4"],"fw":["Michele Gatti","Davide Marini","Simone Grasso","Federico De Luca"],"mf":["Nicolò Russo","Leonardo Pellegrini","Edoardo Rizzo","Alberto Russo"],"df":["Luca Russo","Vincenzo Sala","Riccardo Caruso","Marco Valentini"],"play":1},{"c":"MAR","n":"Morocco","s":0.85,"cf":"AFR","f":["disc","#c1272d","#006233"],"k":["#c1272d","#006233"],"fw":["Oussama Chaouki","Hamza Cherif","Achraf Toumi","Adel Bouzid"],"mf":["Oussama Bennani","Anas Tazi","Yassine Mansouri","Zakaria Idrissi"],"df":["Youssef Khalil","Ilyas Ziani","Ayoub Lahlou","Walid Hamdi"],"play":1},{"c":"CRO","n":"Croatia","s":0.84,"cf":"EUR","f":["h3","#ff0000","#f4f4f4","#171796"],"k":["#ff0000","#f4f4f4"],"fw":["Filip Wójcik"],"mf":["Ivan Babić"],"df":["Kamil Jovanović"]},{"c":"COL","n":"Colombia","s":0.82,"cf":"SAM","f":["h3","#fcd116","#003893","#ce1126"],"k":["#fcd116","#003893"],"fw":["Diego Aguilar"],"mf":["Wilmer Cárdenas"],"df":["Érick Martínez"]},{"c":"URU","n":"Uruguay","s":0.81,"cf":"SAM","f":["h3","#f4f4f4","#0038a8","#f4f4f4"],"k":["#0038a8","#f4f4f4"],"fw":["Joaquín González"],"mf":["Agustín Álvarez"],"df":["Julián Romero"]},{"c":"JPN","n":"Japan","s":0.8,"cf":"ASI","f":["disc","#f4f4f4","#bc002d"],"k":["#bc002d","#f4f4f4"],"fw":["Sota Kobayashi","Hiroki Matsumoto","Ryo Yamamoto","Haruto Ogawa"],"mf":["Takumi Shimizu","Kenta Hayashi","Kaito Inoue","Yuya Ikeda"],"df":["Kohei Kimura","Yuki Ito","Shota Sato","Daiki Kato"],"play":1},{"c":"SEN","n":"Senegal","s":0.79,"cf":"AFR","f":["v3","#00853f","#fdef42","#e31b23"],"k":["#00853f","#fdef42"],"fw":["Ibrahim Balogun","Cheikh Diop","Moussa Sarr","Idrissa Camara"],"mf":["Bakary Okeke","Ousmane Ndiaye","Abdoulaye Sow","Seydou Gueye"],"df":["Serge Boateng","Lamine Cissé","Victor Coulibaly","Mamadou Touré"],"play":1},{"c":"SUI","n":"Switzerland","s":0.78,"cf":"EUR","f":["plus","#d52b1e","#f4f4f4"],"k":["#d52b1e","#f4f4f4"],"fw":["Timo Klein"],"mf":["Kai Lang"],"df":["Timo Richter"]},{"c":"DEN","n":"Denmark","s":0.78,"cf":"EUR","f":["cross","#c8102e","#f4f4f4"],"k":["#c8102e","#f4f4f4"],"fw":["Gustav Andersen"],"mf":["Oliver Lund"],"df":["Oliver Østergaard"]},{"c":"USA","n":"United States","s":0.78,"cf":"NAM","f":["h3","#b22234","#f4f4f4","#3c3b6e"],"k":["#b22234","#f4f4f4"],"fw":["Tyler Scott"],"mf":["Gavin Wilson"],"df":["Logan Mitchell"]},{"c":"AUT","n":"Austria","s":0.77,"cf":"EUR","f":["h3","#ed2939","#f4f4f4","#ed2939"],"k":["#ed2939","#f4f4f4"],"fw":["Marvin Winkler"],"mf":["Christoph Bauer"],"df":["Sebastian Huber"]},{"c":"MEX","n":"Mexico","s":0.77,"cf":"NAM","f":["v3","#006847","#f4f4f4","#ce1126"],"k":["#006847","#f4f4f4"],"fw":["Rodrigo Ramos","Raúl Saldaña","José Olvera","Jesús Jaramillo"],"mf":["Jorge Ramírez","Mauricio Villalobos","Miguel Zamora","Uriel Valenzuela"],"df":["Rogelio Pérez","Luis Arreola","Érick López","Carlos Urías"],"play":1},{"c":"ECU","n":"Ecuador","s":0.76,"cf":"SAM","f":["h3","#ffd100","#0072ce","#ef3340"],"k":["#ffd100","#0072ce"],"fw":["José Arreola"],"mf":["José Vázquez"],"df":["Byron Cotacachi"]},{"c":"TUR","n":"Turkey","s":0.75,"cf":"EUR","f":["disc","#e30a17","#f4f4f4"],"k":["#e30a17","#f4f4f4"],"fw":["Emre Arslan"],"mf":["Arda Yılmaz"],"df":["Kaan Doğan"]},{"c":"IRN","n":"Iran","s":0.74,"cf":"ASI","f":["h3","#239f40","#f4f4f4","#da0000"],"k":["#239f40","#f4f4f4"],"fw":["Omid Ghasemi"],"mf":["Amir Moradi"],"df":["Mohammad Tehrani"]},{"c":"KOR","n":"South Korea","s":0.74,"cf":"ASI","f":["disc","#f4f4f4","#0047a0"],"k":["#0047a0","#f4f4f4"],"fw":["Jae-won Lee"],"mf":["Ha-jun Jung"],"df":["Seung-ho Han"]},{"c":"UKR","n":"Ukraine","s":0.73,"cf":"EUR","f":["h2","#0057b7","#ffd700"],"k":["#0057b7","#ffd700"],"fw":["Luka Novotný"],"mf":["Lukáš Kamiński"],"df":["Ondřej Pavlović"]},{"c":"NOR","n":"Norway","s":0.73,"cf":"EUR","f":["cross","#ba0c2f","#f4f4f4","#00205b"],"k":["#ba0c2f","#f4f4f4"],"fw":["Emil Andersen"],"mf":["Ole Johansen"],"df":["Anton Andersson"]},{"c":"CAN","n":"Canada","s":0.73,"cf":"NAM","f":["v3","#ff0000","#f4f4f4","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Tanner Taylor","Gavin Harris","Josh Mitchell","Austin Thompson"],"mf":["Noah Clark","Brandon Johnson","Chase White","Jordan Adams"],"df":["Owen Kowalchuk","Ethan Young","Drew Davis","Christian Brown"],"play":1},{"c":"POL","n":"Poland","s":0.72,"cf":"EUR","f":["h2","#f4f4f4","#dc143c"],"k":["#dc143c","#f4f4f4"],"fw":["Tomáš Grabowski"],"mf":["Dušan Krawczyk"],"df":["Kamil Horvat"]},{"c":"RUS","n":"Russia","s":0.72,"cf":"EUR","f":["h3","#f4f4f4","#0039a6","#d52b1e"],"k":["#f4f4f4","#d52b1e"],"fw":["Artyom Belov"],"mf":["Kirill Zaitsev"],"df":["Denis Orlov"]},{"c":"WAL","n":"Wales","s":0.71,"cf":"EUR","f":["h2","#f4f4f4","#00b140"],"k":["#00b140","#f4f4f4"],"fw":["Dafydd Bowen"],"mf":["Cai Lewis"],"df":["Rhodri Llewellyn"]},{"c":"EGY","n":"Egypt","s":0.71,"cf":"AFR","f":["h3","#ce1126","#f4f4f4","#1b1b1b"],"k":["#ce1126","#f4f4f4"],"fw":["Youssef Saidi"],"mf":["Amine El Amrani"],"df":["Oussama Fassi"]},{"c":"SCO","n":"Scotland","s":0.7,"cf":"EUR","f":["diag","#005eb8","#f4f4f4"],"k":["#005eb8","#f4f4f4"],"fw":["Rory Galbraith"],"mf":["Jamie Hamilton"],"df":["Euan McLeish"]},{"c":"SRB","n":"Serbia","s":0.7,"cf":"EUR","f":["h3","#c6363c","#0c4076","#f4f4f4"],"k":["#c6363c","#0c4076"],"fw":["Ondřej Vuković"],"mf":["Aleksandar Horvat"],"df":["Nikola Kowalski"]},{"c":"ALG","n":"Algeria","s":0.7,"cf":"AFR","f":["v2","#006633","#f4f4f4"],"k":["#006633","#f4f4f4"],"fw":["Walid Idrissi"],"mf":["Mehdi Bouzid"],"df":["Achraf Saidi"]},{"c":"CIV","n":"Ivory Coast","s":0.7,"cf":"AFR","f":["v3","#f77f00","#f4f4f4","#009e60"],"k":["#f77f00","#f4f4f4"],"fw":["Mamadou Traoré"],"mf":["Serge Sow"],"df":["Junior Coulibaly"]},{"c":"AUS","n":"Australia","s":0.7,"cf":"ASI","f":["disc","#012169","#f4f4f4"],"k":["#012169","#f4f4f4"],"fw":["Nathaniel Hughes"],"mf":["Bailey Wilson"],"df":["Lachlan Tonkin"]},{"c":"HUN","n":"Hungary","s":0.69,"cf":"EUR","f":["h3","#ce2939","#f4f4f4","#477050"],"k":["#ce2939","#f4f4f4"],"fw":["Péter Lakatos"],"mf":["Zalán Lakatos"],"df":["Barnabás Fekete"]},{"c":"NGA","n":"Nigeria","s":0.69,"cf":"AFR","f":["v3","#008751","#f4f4f4","#008751"],"k":["#008751","#f4f4f4"],"fw":["Femi Touré"],"mf":["Cheikh Nwosu"],"df":["Kofi Balogun"]},{"c":"CZE","n":"Czechia","s":0.68,"cf":"EUR","f":["tri","#f4f4f4","#d7141a","#11457e"],"k":["#d7141a","#f4f4f4"],"fw":["Goran Babić"],"mf":["Tomáš Petrović"],"df":["Bartosz Kovačević"]},{"c":"SWE","n":"Sweden","s":0.68,"cf":"EUR","f":["cross","#006aa7","#fecc00"],"k":["#006aa7","#fecc00"],"fw":["Anton Nyberg"],"mf":["Erik Olsen"],"df":["Frederik Lund"]},{"c":"PAR","n":"Paraguay","s":0.68,"cf":"SAM","f":["h3","#d52b1e","#f4f4f4","#0038a8"],"k":["#d52b1e","#f4f4f4"],"fw":["Julián Rojas"],"mf":["Ezequiel Cabral"],"df":["Santiago Ledesma"]},{"c":"SVK","n":"Slovakia","s":0.66,"cf":"EUR","f":["h3","#f4f4f4","#0b4ea2","#ee1c25"],"k":["#0b4ea2","#f4f4f4"],"fw":["Ivan Petrović"],"mf":["Mateusz Pavlović"],"df":["Aleksandar Wiśniewski"]},{"c":"GRE","n":"Greece","s":0.66,"cf":"EUR","f":["h3","#0d5eaf","#f4f4f4","#0d5eaf"],"k":["#0d5eaf","#f4f4f4"],"fw":["Petros Vlachos"],"mf":["Thanasis Alexiou"],"df":["Thanasis Pappas"]},{"c":"PAN","n":"Panama","s":0.66,"cf":"NAM","f":["h2","#f4f4f4","#da121a"],"k":["#da121a","#f4f4f4"],"fw":["Luis Martínez"],"mf":["Mauricio Padilla"],"df":["Rodrigo Villalobos"]},{"c":"TUN","n":"Tunisia","s":0.66,"cf":"AFR","f":["disc","#e70013","#f4f4f4"],"k":["#e70013","#f4f4f4"],"fw":["Walid Fassi"],"mf":["Bilal Lahlou"],"df":["Rachid Fassi"]},{"c":"ROU","n":"Romania","s":0.65,"cf":"EUR","f":["v3","#002b7f","#fcd116","#ce1126"],"k":["#002b7f","#fcd116"],"fw":["Valentin Rusu"],"mf":["Bogdan Munteanu"],"df":["Marius Ionescu"]},{"c":"PER","n":"Peru","s":0.64,"cf":"SAM","f":["v3","#d91023","#f4f4f4","#d91023"],"k":["#d91023","#f4f4f4"],"fw":["Mauricio Elizondo"],"mf":["Juan Elizondo"],"df":["Carlos Lozano"]},{"c":"CMR","n":"Cameroon","s":0.64,"cf":"AFR","f":["v3","#007a5e","#ce1126","#fcd116"],"k":["#007a5e","#ce1126"],"fw":["Tunde Nkemelu"],"mf":["Obinna Okafor"],"df":["Ibrahim Cissé"]},{"c":"SVN","n":"Slovenia","s":0.63,"cf":"EUR","f":["h3","#f4f4f4","#0000ff","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Bartosz Nikolić"],"mf":["Dominik Knežević"],"df":["Nikola Kovačević"]},{"c":"CHI","n":"Chile","s":0.63,"cf":"SAM","f":["tri","#f4f4f4","#d52b1e","#0039a6"],"k":["#d52b1e","#f4f4f4"],"fw":["Emiliano González"],"mf":["Agustín Giménez"],"df":["Ignacio Ortiz"]},{"c":"MLI","n":"Mali","s":0.63,"cf":"AFR","f":["v3","#14b53a","#fcd116","#ce1126"],"k":["#14b53a","#fcd116"],"fw":["Seydou Camara"],"mf":["Kwame Owusu"],"df":["Babajide Asante"]},{"c":"COD","n":"DR Congo","s":0.63,"cf":"AFR","f":["diag","#007fff","#ce1021"],"k":["#007fff","#ce1021"],"fw":["Kofi Camara"],"mf":["Ikechukwu Boateng"],"df":["Kwame Cissé"]},{"c":"UZB","n":"Uzbekistan","s":0.63,"cf":"ASI","f":["h3","#0099b5","#f4f4f4","#1eb53a"],"k":["#0099b5","#f4f4f4"],"fw":["Otabek Zhaksylykov"],"mf":["Ulugbek Sadykov"],"df":["Azamat Rakhimov"]},{"c":"IRL","n":"Republic of Ireland","s":0.62,"cf":"EUR","f":["v3","#169b62","#f4f4f4","#ff883e"],"k":["#169b62","#f4f4f4"],"fw":["Niall Kavanagh"],"mf":["Cian Kearney"],"df":["Ciaran Byrne"]},{"c":"VEN","n":"Venezuela","s":0.62,"cf":"SAM","f":["h3","#ffcc00","#00247d","#cf142b"],"k":["#ffcc00","#00247d"],"fw":["Érick Aguilar"],"mf":["Yorman Echenagucia"],"df":["José Romo"]},{"c":"RSA","n":"South Africa","s":0.62,"cf":"AFR","f":["tri","#de3831","#002395","#007a4d"],"k":["#de3831","#002395"],"fw":["Chisomo Ncube"],"mf":["Lyle Masilela"],"df":["Neo Zulu"]},{"c":"CHN","n":"China","s":0.5,"cf":"ASI","f":["disc","#de2910","#ffde00"],"k":["#de2910","#ffde00"],"fw":["Bin Zhao","Peng Sun","Xin He","Zihao Guo"],"mf":["Tao Huang","Ming Han","Shuai Deng","Tianyu Zhu"],"df":["Zhen Ma","Jie Feng","Feng Tang","Wei Luo"],"play":1}];
 const NAT = Object.fromEntries(NATIONS.map(n => [n.c, n]));
 const SHORTN = { 'Republic of Ireland': 'Ireland', 'United States': 'USA', 'South Africa': 'S. Africa' };
@@ -1496,7 +1496,191 @@ const toHex = (a) => '#' + a.map(v => clamp(Math.round(v), 0, 255).toString(16).
 const mix = (h, w, t) => { const a = hex(h), b = hex(w); return toHex(a.map((v, i) => v + (b[i] - v) * t)); };
 const lum = (h) => { const [r, g, b] = hex(h).map(v => v / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const dist = (a, b) => { const x = hex(a), y = hex(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+// ---- flags (v0.1.52.0): every nation drawn as its real flag, in our own code, on a 30x20 board ----
+// (one size for every flag, like a TV score bug; the designs, colours and emblems follow each official flag)
+const FG = (() => {
+  const r2 = (v) => Math.round(v * 100) / 100;
+  // star with n points; rot = direction of the first point in degrees (-90 = straight up)
+  const star = (cx, cy, r, fill, rot = -90, n = 5, ir = .382) => {
+    let d = '';
+    for (let i = 0; i < n * 2; i++) {
+      const a = (rot + i * 180 / n) * Math.PI / 180, q = i % 2 ? r * ir : r;
+      d += (i ? 'L' : 'M') + r2(cx + q * Math.cos(a)) + ' ' + r2(cy + q * Math.sin(a));
+    }
+    return `<path d="${d}Z" fill="${fill}"/>`;
+  };
+  // a star pointing at (tx, ty): the four small stars of China
+  const aim = (cx, cy, r, fill, tx, ty) => star(cx, cy, r, fill, Math.atan2(ty - cy, tx - cx) * 180 / Math.PI);
+  const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const H = (...c) => c.map((f, i) => R(0, r2(i * 20 / c.length), 30, r2(20 / c.length + .02), f)).join('');
+  const V = (...c) => c.map((f, i) => R(r2(i * 30 / c.length), 0, r2(30 / c.length + .02), 20, f)).join('');
+  // crescent: a disc with an offset disc of the field colour cut out of it
+  const cres = (cx, cy, r, ri, dx, fg, bg) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fg}"/><circle cx="${r2(cx + dx)}" cy="${cy}" r="${ri}" fill="${bg}"/>`;
+  // sun of May (Argentina, Uruguay): face + 16 straight and wavy rays, drawn as 16 thin spikes
+  const sun = (cx, cy, r, fill, edge) => {
+    let d = '';
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8, b = .13, q = i % 2 ? r : r * .86;
+      d += `M${r2(cx + r * .45 * Math.cos(a - b))} ${r2(cy + r * .45 * Math.sin(a - b))}L${r2(cx + q * Math.cos(a))} ${r2(cy + q * Math.sin(a))}L${r2(cx + r * .45 * Math.cos(a + b))} ${r2(cy + r * .45 * Math.sin(a + b))}Z`;
+    }
+    return `<path d="${d}" fill="${fill}" stroke="${edge}" stroke-width=".12"/><circle cx="${cx}" cy="${cy}" r="${r2(r * .48)}" fill="${fill}" stroke="${edge}" stroke-width=".15"/>`;
+  };
+  // the Union Flag in a w x h box (its own 60x30 drawing, clipped to the box)
+  const union = (w, h) => `<svg width="${w}" height="${h}" viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/>` +
+    `<path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>` +
+    `<path d="M0 0L30 15L29.1 16.8L-.9 1.8ZM30 15L60 30L60.9 28.2L30.9 13.2ZM30 15L60 0L59.1-1.8L29.1 13.2ZM0 30L30 15L30.9 16.8L.9 31.8Z" fill="#c8102e"/>` +
+    `<path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>`;
+  // Nordic cross: x1-x2 vertical bar, y1-y2 horizontal bar
+  const nordic = (bg, fg, x1, x2, y1, y2) => R(0, 0, 30, 20, bg) + R(x1, 0, r2(x2 - x1), 20, fg) + R(0, y1, 30, r2(y2 - y1), fg);
+  const leaf = (cx, cy, s, f) => {
+    const p = [[0, -50], [8, -35], [17, -40], [13, -12], [29, -29], [33, -20], [46, -24], [41, -8], [48, -4], [24, 14], [28, 22], [3, 18], [4, 42], [0, 42]];
+    const pts = p.concat(p.slice(0, -1).reverse().map(([x, y]) => [-x, y]).slice(0));
+    return `<path d="M${pts.map(([x, y]) => r2(cx + x * s) + ' ' + r2(cy + y * s)).join('L')}Z" fill="${f}"/>`;
+  };
+  const W = '#fff';
+  const F = {
+    ARG: () => H('#74acdf', W, '#74acdf') + sun(15, 10, 3.1, '#f6b40e', '#85340a'),
+    ESP: () => R(0, 0, 30, 20, '#aa151b') + R(0, 5, 30, 10, '#f1bf00') +
+      // coat of arms, simplified: the two pillars, the crowned shield
+      R(6.2, 7.3, .9, 5.4, '#c8b100') + R(12.3, 7.3, .9, 5.4, '#c8b100') + `<path d="M7.7 7.6H11.7V11.3Q11.7 13 9.7 13Q7.7 13 7.7 11.3Z" fill="#aa151b" stroke="#c8b100" stroke-width=".35"/>` +
+      R(9.7, 7.6, 2, 2.6, '#c8b100') + R(7.7, 10.2, 2, 1.6, W) + `<path d="M7.9 7.3L8.3 6.1L9.7 6.6L11.1 6.1L11.5 7.3Z" fill="#c8b100"/>`,
+    FRA: () => V('#002654', W, '#ce1126'),
+    BRA: () => R(0, 0, 30, 20, '#009b3a') + `<path d="M15 1.7L28.3 10L15 18.3L1.7 10Z" fill="#fedf00"/><circle cx="15" cy="10" r="5.25" fill="#002776"/>` +
+      `<path d="M9.95 8.6Q15.5 7.6 20.1 11.4L20.2 10.9Q15.5 6.9 9.85 8Z" fill="${W}"/>` +
+      [[13, 11.2], [15.4, 12.4], [16.8, 11.3], [12.4, 13.2], [14.2, 14.1], [17.4, 13.6], [18.6, 12.4], [15.8, 9.2], [11.6, 11.9]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".32" fill="${W}"/>`).join(''),
+    ENG: () => R(0, 0, 30, 20, W) + R(13, 0, 4, 20, '#ce1124') + R(0, 8, 30, 4, '#ce1124'),
+    POR: () => R(0, 0, 12, 20, '#046a38') + R(12, 0, 18, 20, '#da291c') +
+      `<circle cx="12" cy="10" r="4.2" fill="none" stroke="#ffe900" stroke-width="1"/><path d="M8 10H16M12 6V14" stroke="#ffe900" stroke-width=".4"/>` +
+      `<path d="M10.1 7.6H13.9V10.9Q13.9 12.9 12 12.9Q10.1 12.9 10.1 10.9Z" fill="${W}" stroke="#da291c" stroke-width=".75"/>` +
+      [[12, 9.2], [11, 10.2], [13, 10.2], [12, 11.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".38" fill="#002d72"/>`).join(''),
+    NED: () => H('#ae1c28', W, '#21468b'),
+    GER: () => H('#000', '#dd0000', '#ffce00'),
+    BEL: () => V('#000', '#fdda24', '#ef3340'),
+    ITA: () => V('#009246', W, '#ce2b37'),
+    MAR: () => {
+      const p = [0, 2, 4, 1, 3].map(i => { const a = (-90 + i * 72) * Math.PI / 180; return r2(15 + 4.6 * Math.cos(a)) + ' ' + r2(10.4 + 4.6 * Math.sin(a)); });
+      return R(0, 0, 30, 20, '#c1272d') + `<path d="M${p.join('L')}Z" fill="none" stroke="#006233" stroke-width=".85" stroke-linejoin="miter"/>`;
+    },
+    CRO: () => H('#ff0000', W, '#171796') + (() => {
+      let s = `<path d="M11.6 6.2H18.4V11.6Q18.4 15.4 15 16.6Q11.6 15.4 11.6 11.6Z" fill="${W}"/>`;
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if ((x + y) % 2 === 0) s += R(r2(11.6 + x * 1.36), r2(6.2 + y * 1.36), 1.37, 1.37, '#ff0000');
+      s += `<path d="M11.6 11.6Q11.6 15.4 15 16.6Q18.4 15.4 18.4 11.6" fill="none" stroke="#ff0000" stroke-width=".3"/>`;
+      return s + `<path d="M11.6 6.2L11.9 4.4L13.3 4.9L14.3 3.9L15.7 3.9L16.7 4.9L18.1 4.4L18.4 6.2Z" fill="#171796" stroke="${W}" stroke-width=".2"/>`;
+    })(),
+    COL: () => R(0, 0, 30, 10, '#fcd116') + R(0, 10, 30, 5, '#003893') + R(0, 15, 30, 5, '#ce1126'),
+    URU: () => {
+      let s = R(0, 0, 30, 20, W);
+      for (let i = 1; i < 9; i += 2) s += R(0, r2(i * 20 / 9), 30, r2(20 / 9), '#0038a8');
+      return s + R(0, 0, 11.1, 11.1, W) + sun(5.55, 5.55, 3.6, '#fcd116', '#7b3f00');
+    },
+    JPN: () => R(0, 0, 30, 20, W) + `<circle cx="15" cy="10" r="6" fill="#bc002d"/>`,
+    SEN: () => V('#00853f', '#fdef42', '#e31b23') + star(15, 10.3, 3, '#00853f'),
+    SUI: () => R(0, 0, 30, 20, '#da291c') + R(13.1, 3.8, 3.8, 12.4, W) + R(8.8, 8.1, 12.4, 3.8, W),
+    DEN: () => nordic('#c8102e', W, 8.6, 11.4, 8.6, 11.4),
+    USA: () => {
+      let s = '';
+      for (let i = 0; i < 13; i++) s += R(0, r2(i * 20 / 13), 30, r2(20 / 13 + .02), i % 2 ? W : '#b22234');
+      s += R(0, 0, 12, r2(7 * 20 / 13), '#3c3b6e');
+      for (let row = 0; row < 9; row++) for (let col = 0; col < (row % 2 ? 5 : 6); col++)
+        s += `<circle cx="${r2(1 + col * 2 + (row % 2))}" cy="${r2(.77 + row * 1.155)}" r=".36" fill="${W}"/>`;
+      return s;
+    },
+    AUT: () => H('#c8102e', W, '#c8102e'),
+    MEX: () => V('#006847', W, '#ce1126') +
+      // the eagle on the cactus, inside the oak and laurel wreath (it faces the flagpole)
+      `<g transform="translate(30 0) scale(-1 1)"><path d="M11.9 11.4Q12.4 14.6 15 14.9Q17.6 14.6 18.1 11.4" fill="none" stroke="#006847" stroke-width=".7"/>` +
+      `<path d="M14.1 13.2L14.5 11.8L13.7 11.2L14.6 10.8L15.6 11L16.4 11.8L15.8 13.2Z" fill="#5c8a3a"/>` +
+      `<path d="M13.2 10.1Q13 7.3 15.3 6.6Q16.8 6.6 16.9 7.9Q17.8 8.7 16.9 10.2Q16 11.2 14.6 11Q13.3 10.9 13.2 10.1Z" fill="#8c5a2b"/>` +
+      `<path d="M16 7.1L17.6 6.2L17 7.4Z" fill="#8c5a2b"/><path d="M15.9 9.6Q17.4 10.4 18 9.4" stroke="#3b7d23" stroke-width=".35" fill="none"/>` +
+      `<path d="M13.6 14.4H16.4" stroke="#1e5bc6" stroke-width=".5"/></g>`,
+    ECU: () => R(0, 0, 30, 10, '#ffd100') + R(0, 10, 30, 5, '#0072ce') + R(0, 15, 30, 5, '#ef3340') +
+      `<path d="M10.9 6.1Q15 4.6 19.1 6.1L16.8 7.6Q15 6.9 13.2 7.6Z" fill="#5b3a1e"/>` +
+      `<ellipse cx="15" cy="10.6" rx="2.2" ry="2.9" fill="#7ac1e8" stroke="#c8a400" stroke-width=".45"/><path d="M12.9 12.2Q15 10.6 17.1 12.2L17 13Q15 14 13 13Z" fill="#3b7d23"/>` +
+      `<circle cx="15" cy="9.4" r=".7" fill="#ffd100"/><path d="M12.6 13.7L17.4 13.7" stroke="#5b3a1e" stroke-width=".4"/>`,
+    TUR: () => R(0, 0, 30, 20, '#e30a17') + cres(10, 10, 5, 4, 1.25, W, '#e30a17') + star(15.9, 10, 2.5, W, 180),
+    IRN: () => {
+      let s = H('#239f40', W, '#da0000');
+      for (let i = 0; i < 11; i++) s += R(r2(.4 + i * 2.6), 6.15, 1.8, .35, W) + R(r2(.4 + i * 2.6), 13.5, 1.8, .35, W);
+      // the red emblem: four crescents and a sword, drawn as a simple tulip
+      return s + `<path d="M15 7.4L15.5 8.6V12.4L15 12.9L14.5 12.4V8.6Z" fill="#da0000"/>` +
+        `<path d="M13.9 8Q12.2 9.8 13.3 11.8Q12.9 9.8 14.2 8.6ZM16.1 8Q17.8 9.8 16.7 11.8Q17.1 9.8 15.8 8.6Z" fill="#da0000"/>` +
+        `<path d="M13 8.4Q11.1 10.2 12.6 12.6Q11.9 10.4 13.4 8.7ZM17 8.4Q18.9 10.2 17.4 12.6Q18.1 10.4 16.6 8.7Z" fill="#da0000"/>`;
+    },
+    KOR: () => {
+      const a = Math.atan2(20, 30) * 180 / Math.PI;
+      const bar = (y, broken) => broken ? R(-2.5, y, 2.2, .83, '#000') + R(.3, y, 2.2, .83, '#000') : R(-2.5, y, 5, .83, '#000');
+      const tri = (deg, bits) => `<g transform="translate(15 10) rotate(${r2(deg)}) translate(0 -8.4) ">${bits.map((b, i) => bar(r2(-1.46 + i * 1.04), b)).join('')}</g>`;
+      return R(0, 0, 30, 20, W) +
+        `<g transform="translate(15 10) rotate(${r2(a)})"><path d="M-5 0A5 5 0 0 1 5 0Z" fill="#cd2e3a"/><path d="M-5 0A5 5 0 0 0 5 0Z" fill="#0047a0"/>` +
+        `<circle cx="-2.5" cy="0" r="2.5" fill="#cd2e3a"/><circle cx="2.5" cy="0" r="2.5" fill="#0047a0"/></g>` +
+        // geon (top left), gam (top right), gon (bottom right), ri (bottom left)
+        tri(-90 + a, [0, 0, 0]) + tri(90 - a, [1, 0, 1]) + tri(90 + a, [1, 1, 1]) + tri(-90 - a + 180 + 180, [0, 1, 0]);
+    },
+    UKR: () => H('#0057b7', '#ffd700'),
+    NOR: () => nordic('#ba0c2f', W, 8.18, 13.64, 7.5, 12.5) + R(9.55, 0, 2.73, 20, '#00205b') + R(0, 8.75, 30, 2.5, '#00205b'),
+    CAN: () => R(0, 0, 30, 20, W) + R(0, 0, 7.5, 20, '#d80621') + R(22.5, 0, 7.5, 20, '#d80621') + leaf(15, 10, .125, '#d80621'),
+    POL: () => H(W, '#dc143c'),
+    RUS: () => H(W, '#0039a6', '#d52b1e'),
+    WAL: () => H(W, '#00b140') +
+      // the red dragon, walking to the left with its tail curled over its back
+      `<path d="M7.2 9.2Q6.4 7.6 7.4 6.8L8 7.6L8.6 6.8L8.9 7.9Q10 8.6 11.4 9.2Q13.6 7.2 16.6 4.6L17.2 6.2L18.6 4.6L18.9 6.6L20.6 5.8L20 8Q19.5 9.6 18.6 10.2Q21 10.6 22.4 9.6Q23.6 8 22.6 6.4Q24.8 7.6 24 10.4Q22.8 12.6 19.6 12.3L19.8 13.6L21.2 14.6L19.4 14.6L18.2 12.8L15.6 13L15.4 14.6L16.6 15.6L14.8 15.6L14 13.2Q12 13.2 11.4 11.6Q10.2 12.2 9.2 12.6L10.2 13.8L8.6 13.6L8 12.2Q8.6 11.4 9.4 10.8Q8 10.4 7.2 9.2Z" fill="#c8102e"/>`,
+    EGY: () => H('#ce1126', W, '#000') +
+      `<path d="M15 7.3Q14.3 7.4 14.4 8.2Q13 8.1 12.1 9.6Q13.1 9.3 13.9 9.5L13.8 11.6Q14.3 12.6 15 12.7Q15.7 12.6 16.2 11.6L16.1 9.5Q16.9 9.3 17.9 9.6Q17 8.1 15.6 8.2Q15.7 7.4 15 7.3Z" fill="#c09300"/>` +
+      R(13.6, 12.5, 2.8, .5, '#c09300'),
+    SCO: () => R(0, 0, 30, 20, '#005eb8') + `<path d="M0 0L30 20M30 0L0 20" stroke="${W}" stroke-width="3.6"/>`,
+    SRB: () => H('#c6363c', '#0c4076', W) +
+      `<path d="M8.8 5.6L9.3 4.6L10.5 5L11.2 4.3L11.9 5L13.1 4.6L13.6 5.6Z" fill="#edb92e"/>` +
+      `<path d="M8.2 5.8H14.2V11.8Q14.2 14.6 11.2 15.4Q8.2 14.6 8.2 11.8Z" fill="#c6363c" stroke="#edb92e" stroke-width=".3"/>` +
+      `<path d="M11.2 7.2L11.7 8.2L13.2 7.3L12.8 9.3L13.4 10L12.4 11.1L12.9 12.6L11.7 12.1L11.2 13.6L10.7 12.1L9.5 12.6L10 11.1L9 10L9.6 9.3L9.2 7.3L10.7 8.2Z" fill="${W}"/>`,
+    ALG: () => V('#006233', W) + cres(15.4, 10, 5, 4, 1.25, '#d21034', W) + star(18.3, 10, 2.4, '#d21034', 180),
+    CIV: () => V('#f77f00', W, '#009e60'),
+    AUS: () => R(0, 0, 30, 20, '#012169') + union(15, 10) + star(7.5, 15, 3, W, -90, 7, .45) +
+      star(22.5, 3.4, 1.35, W, -90, 7, .45) + star(18.9, 8.9, 1.35, W, -90, 7, .45) + star(25.6, 7.6, 1.35, W, -90, 7, .45) +
+      star(22.5, 16.7, 1.35, W, -90, 7, .45) + star(23.9, 11.3, .8, W),
+    HUN: () => H('#ce2939', W, '#477050'),
+    NGA: () => V('#008751', W, '#008751'),
+    CZE: () => H(W, '#d7141a') + `<path d="M0 0L15 10L0 20Z" fill="#11457e"/>`,
+    SWE: () => nordic('#006aa7', '#fecc00', 9.38, 13.13, 8, 12),
+    PAR: () => H('#d52b1e', W, '#0038a8') + `<circle cx="15" cy="10" r="2.6" fill="${W}" stroke="#0038a8" stroke-width=".35"/><circle cx="15" cy="10" r="1.9" fill="none" stroke="#3b7d23" stroke-width=".45"/>` + star(15, 10, 1.15, '#fedf00'),
+    SVK: () => H(W, '#0b4ea2', '#ee1c25') +
+      `<path d="M7.6 4.9H14.4V10.6Q14.4 14.2 11 15.6Q7.6 14.2 7.6 10.6Z" fill="#ee1c25" stroke="${W}" stroke-width=".55"/>` +
+      `<path d="M8.1 12.4Q8.9 11.1 9.9 11.9Q10.6 10.6 11 10.6Q11.4 10.6 12.1 11.9Q13.1 11.1 13.9 12.4Q13.4 14.1 11 15.1Q8.6 14.1 8.1 12.4Z" fill="#0b4ea2"/>` +
+      R(10.6, 5.9, .8, 5.7, W) + R(9.3, 7.2, 3.4, .75, W) + R(8.7, 8.9, 4.6, .8, W),
+    GRE: () => {
+      let s = '';
+      for (let i = 0; i < 9; i++) s += R(0, r2(i * 20 / 9), 30, r2(20 / 9 + .02), i % 2 ? W : '#0d5eaf');
+      return s + R(0, 0, 11.11, 11.11, '#0d5eaf') + R(4.44, 0, 2.22, 11.11, W) + R(0, 4.44, 11.11, 2.22, W);
+    },
+    PAN: () => R(0, 0, 30, 20, W) + R(15, 0, 15, 10, '#da121a') + R(0, 10, 15, 10, '#072357') + star(7.5, 5, 2.4, '#072357') + star(22.5, 15, 2.4, '#da121a'),
+    TUN: () => R(0, 0, 30, 20, '#e70013') + `<circle cx="15" cy="10" r="5" fill="${W}"/>` + cres(15, 10, 3.75, 3, .95, '#e70013', W) + star(16.1, 10, 2.25, '#e70013', 180),
+    ROU: () => V('#002b7f', '#fcd116', '#ce1126'),
+    PER: () => V('#d91023', W, '#d91023'),
+    CMR: () => V('#007a5e', '#ce1126', '#fcd116') + star(15, 10.3, 3, '#fcd116'),
+    SVN: () => H(W, '#0000ff', '#ff0000') +
+      `<path d="M6.4 3.2H10.8V7.6Q10.8 9.6 8.6 10.4Q6.4 9.6 6.4 7.6Z" fill="#0000ff" stroke="#ff0000" stroke-width=".4"/>` +
+      `<path d="M6.6 8.1L7.7 6.6L8.2 7.2L8.6 5.6L9 7.2L9.5 6.6L10.6 8.1Z" fill="${W}"/><path d="M7 8.6Q7.4 8.3 7.8 8.6T8.6 8.6T9.4 8.6T10.2 8.6" stroke="#0000ff" stroke-width=".3" fill="none"/>` +
+      star(7.6, 4, .45, '#ffdd00') + star(9.6, 4, .45, '#ffdd00') + star(8.6, 4.8, .45, '#ffdd00'),
+    CHI: () => R(0, 0, 30, 10, W) + R(0, 10, 30, 10, '#d52b1e') + R(0, 0, 10, 10, '#0039a6') + star(5, 5, 2.6, W),
+    MLI: () => V('#14b53a', '#fcd116', '#ce1126'),
+    COD: () => R(0, 0, 30, 20, '#007fff') + `<path d="M-1 21L31 -1" stroke="#f7d618" stroke-width="5.6"/><path d="M-1 21L31 -1" stroke="#ce1021" stroke-width="3.8"/>` + star(4.6, 4, 3, '#f7d618'),
+    UZB: () => R(0, 0, 30, 6.5, '#0099b5') + R(0, 6.5, 30, .45, '#ce1126') + R(0, 6.95, 30, 6.1, W) + R(0, 13.05, 30, .45, '#ce1126') + R(0, 13.5, 30, 6.5, '#1eb53a') +
+      cres(4.4, 3.25, 2.3, 1.95, .75, W, '#0099b5') +
+      [[0, 3], [1, 4], [2, 5]].map(([row, n]) => Array.from({ length: n }, (_, i) => star(r2(12.6 - (n - 1 - i) * 1.15), r2(1.4 + row * 1.6), .48, W)).join('')).join(''),
+    IRL: () => V('#169b62', W, '#ff883e'),
+    VEN: () => H('#ffcc00', '#00247d', '#cf142b') + Array.from({ length: 8 }, (_, i) => { const a = (195 + i * 150 / 7) * Math.PI / 180; return star(r2(15 + 4.6 * Math.cos(a)), r2(13.1 + 4.6 * Math.sin(a)), .6, W); }).join(''),
+    RSA: () => R(0, 0, 30, 10, '#e03c31') + R(0, 10, 30, 10, '#001489') +
+      `<path d="M0 0L12.5 10L0 20M12.5 10H30" fill="none" stroke="${W}" stroke-width="6.7" stroke-linejoin="miter" stroke-miterlimit="10"/>` +
+      `<path d="M0 0L12.5 10L0 20M12.5 10H30" fill="none" stroke="#007749" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/>` +
+      `<path d="M0 3.1L8.6 10L0 16.9Z" fill="#ffb81c"/><path d="M0 5L6.25 10L0 15Z" fill="#000"/>`,
+    CHN: () => R(0, 0, 30, 20, '#ee1c25') + star(5, 5, 3, '#ffff00') + aim(10, 2, 1, '#ffff00', 5, 5) + aim(12, 4, 1, '#ffff00', 5, 5) + aim(12, 7, 1, '#ffff00', 5, 5) + aim(10, 9, 1, '#ffff00', 5, 5)
+  };
+  const cache = {};
+  return (c) => F[c] ? (cache[c] ??= F[c]()) : null;
+})();
 function flagSVG(n, w = 24, h = 16) {
+  const real = FG(n.c);
+  if (real) return `<svg class="flag" viewBox="0 0 30 20" width="${w}" height="${h}" aria-hidden="true">${real}</svg>`;
+  // fallback for a nation without its own drawing yet: the old simple pattern from nations.json
   const f = n.f, k = f[0], c = f.slice(1); let s = '';
   if (k === 'h3') s = `<rect width="30" height="20" fill="${c[0]}"/><rect y="6.67" width="30" height="6.67" fill="${c[1]}"/><rect y="13.33" width="30" height="6.67" fill="${c[2]}"/>`;
   else if (k === 'h2') s = `<rect width="30" height="10" fill="${c[0]}"/><rect y="10" width="30" height="10" fill="${c[1]}"/>`;
@@ -3005,7 +3189,7 @@ function introButtons() {
 }
 $('ver').textContent = `Matchnight: The Card Game ${BUILD}`;
 // v0.1.25.0: the latest update, by name (change it with every new feature update)
-const UPDATE = { name: 'The Passport update', line: 'pick from 14 nations on five continents, from Morocco to Japan' };
+const UPDATE = { name: 'The Flag Day update', line: 'every nation now flies its real flag, maple leaf and all' };
 $('introNew').innerHTML = `<span>Just updated</span><b>${UPDATE.name}</b>: ${UPDATE.line}.`;
 $('credit').innerHTML = `A free promo game set in the world of Matchnight. Version <b>${BUILD.replace(/^v/, '')}</b>. Small club. Big nights.`;
 $('endBtn').addEventListener('click', endPhase);
