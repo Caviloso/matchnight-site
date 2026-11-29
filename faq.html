@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- matchnightgame.com, site 0.4.48 -->
+<!-- matchnightgame.com, site 0.4.49 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -390,16 +390,26 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 /* the art: crests, trophy plates and icons, drawn as they look in the game */
 .art-h { margin: 30px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .art-crests, .art-plates, .art-icons { display: grid; align-items: center; justify-items: center; margin-top: 12px; }
-.art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 760px; }
-.art-crests svg { width: 100%; max-width: 80px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 80 (site 0.4.32): room for the engraving */
+.art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 1000px; }
+.art-crests svg { width: 100%; max-width: 120px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 120 (site 0.4.49): the new crests carry the club's name on a ribbon */
 .art-plates { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; max-width: 1000px; }
 .art-plates svg { width: 100%; max-width: 116px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
 .art-icons { grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 480px; }
 .art-icons svg { width: 100%; max-width: 48px; height: auto; }
 @media (min-width: 560px) { .art-crests { grid-template-columns: repeat(8, 1fr); } }
 @media (min-width: 640px) { .art-plates { grid-template-columns: repeat(8, 1fr); } }
-/* the faces (site 0.4.33): six players as the game draws them, the same face painted under each; three pairs a row on a
-   phone, six from 560px. The radius covers the drawn faces' own rounded corners. */
+/* the big clubs' painted crests (site 0.4.49): the game's paintings, each in the same box whatever its width, the
+   club's name under it; three a row on a phone, four from 560px, six from 800px */
+.art-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; max-width: 900px; margin-top: 14px; }
+.art-big figure { display: grid; justify-items: center; gap: 6px; margin: 0; }
+.art-big img { display: block; width: 100%; max-width: 140px; height: auto; aspect-ratio: 15 / 16; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.art-big figcaption { font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1.2; letter-spacing: .08em;
+  text-transform: uppercase; text-align: center; color: var(--muted); }
+@media (min-width: 560px) { .art-big { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 800px) { .art-big { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* the faces (site 0.4.33): six of the players' painted faces, three a row on a phone, six from 560px (the faces as the
+   game drew them before sat above them until site 0.4.48) */
 .art-note { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; max-width: 760px; }
 .art-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; max-width: 760px; margin-top: 14px; }
 .face-pair { display: grid; gap: 8px; margin: 0; }

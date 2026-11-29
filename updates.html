@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- matchnightgame.com, site 0.4.48 -->
+<!-- matchnightgame.com, site 0.4.49 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -389,16 +389,26 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 /* the art: crests, trophy plates and icons, drawn as they look in the game */
 .art-h { margin: 30px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .art-crests, .art-plates, .art-icons { display: grid; align-items: center; justify-items: center; margin-top: 12px; }
-.art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 760px; }
-.art-crests svg { width: 100%; max-width: 80px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 80 (site 0.4.32): room for the engraving */
+.art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 1000px; }
+.art-crests svg { width: 100%; max-width: 120px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 120 (site 0.4.49): the new crests carry the club's name on a ribbon */
 .art-plates { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; max-width: 1000px; }
 .art-plates svg { width: 100%; max-width: 116px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
 .art-icons { grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 480px; }
 .art-icons svg { width: 100%; max-width: 48px; height: auto; }
 @media (min-width: 560px) { .art-crests { grid-template-columns: repeat(8, 1fr); } }
 @media (min-width: 640px) { .art-plates { grid-template-columns: repeat(8, 1fr); } }
-/* the faces (site 0.4.33): six players as the game draws them, the same face painted under each; three pairs a row on a
-   phone, six from 560px. The radius covers the drawn faces' own rounded corners. */
+/* the big clubs' painted crests (site 0.4.49): the game's paintings, each in the same box whatever its width, the
+   club's name under it; three a row on a phone, four from 560px, six from 800px */
+.art-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; max-width: 900px; margin-top: 14px; }
+.art-big figure { display: grid; justify-items: center; gap: 6px; margin: 0; }
+.art-big img { display: block; width: 100%; max-width: 140px; height: auto; aspect-ratio: 15 / 16; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.art-big figcaption { font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1.2; letter-spacing: .08em;
+  text-transform: uppercase; text-align: center; color: var(--muted); }
+@media (min-width: 560px) { .art-big { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 800px) { .art-big { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* the faces (site 0.4.33): six of the players' painted faces, three a row on a phone, six from 560px (the faces as the
+   game drew them before sat above them until site 0.4.48) */
 .art-note { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; max-width: 760px; }
 .art-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; max-width: 760px; margin-top: 14px; }
 .face-pair { display: grid; gap: 8px; margin: 0; }
@@ -668,7 +678,8 @@ footer .credit, footer .tm, .foot-nav { flex-basis: 100%; }
         <h1 id="sub-h">Every version</h1>
         <p class="intro">Every version of Matchnight in development, newest first, back to the first prototypes of October 2026. Open one to see what it added, changed and fixed.</p>
         <div class="upds">
-            <details class="upd" open><summary><span class="uver">0.0.78.1</span><span class="umeta"><span class="uname">Full screen means full screen</span><time datetime="2026-11-28">28 November 2026</time><span>1 fixed</span></span></summary><div class="ubody"><div class="ugroup"><h4>Fixed</h4><ul><li>On a computer, Full screen in a live match only filled about three quarters of the screen, with an empty strip on the right. The pitch now goes right across, with the buttons and the latest event underneath it.</li></ul></div></div></details>
+            <details class="upd" open><summary><span class="uver">0.0.79.0</span><span class="umeta"><span class="uname">A crest for every club</span><time datetime="2026-11-28">28 November 2026</time><span>4 added</span></span></summary><div class="ubody"><div class="ugroup"><h4>Added</h4><ul><li>Every English club has a crest of its own now, built the way real crests are: a shape, the club&#x27;s two colours, a figure for its nickname and a style that fits its story. All 128 are different.</li><li>The most decorated clubs get the full heritage treatment: laurels, a crown, the founding year and a motto on a ribbon. In the big views they&#x27;re shown as a proper painting.</li><li>Old clubs get a classic crest with the year they were founded on it, younger clubs a round badge.</li><li>Rename or recolour your club when you start a new career and the crest follows the new name and colours.</li></ul></div></div></details>
+            <details class="upd"><summary><span class="uver">0.0.78.1</span><span class="umeta"><span class="uname">Full screen means full screen</span><time datetime="2026-11-28">28 November 2026</time><span>1 fixed</span></span></summary><div class="ubody"><div class="ugroup"><h4>Fixed</h4><ul><li>On a computer, Full screen in a live match only filled about three quarters of the screen, with an empty strip on the right. The pitch now goes right across, with the buttons and the latest event underneath it.</li></ul></div></div></details>
             <details class="upd"><summary><span class="uver">0.0.78.0</span><span class="umeta"><span class="uname">Every screen in its place</span><time datetime="2026-11-24">24 November 2026</time><span>1 added · 8 changed · 2 fixed</span></span></summary><div class="ubody"><div class="ugroup"><h4>Added</h4><ul><li>Transfers has a Selling tab: the bids for your players and your transfer list, together in one place.</li></ul></div><div class="ugroup"><h4>Changed</h4><ul><li>35 more screens get the new tidy layout: what you came for first and big, the rest beside it, long explanations behind More. Squad, Transfers, Club, Stadium, League, the new career, Settings and the season&#x27;s end are all in on it now.</li><li>Training: Rest, Normal and Hard side by side. Contracts: your budget on one line and the list straight away.</li><li>Finances opens on the bank, the key numbers in a row and where the season&#x27;s money ends up. The Board shows how safe your job is, and the targets, before anything else.</li><li>Ground &amp; tickets leads with the prices, and Prices and the Season Pass are down to the numbers, a line or two each.</li><li>League Stats: one row of choices and one board at a time. On a phone it&#x27;s about a quarter of the scrolling it used to be.</li><li>Cards and windows open wider on a computer with their buttons always in view, and full screen on a phone. Compare keeps both players at the top while you scroll.</li><li>Settings fits in one window, and on a laptop you can see all of it at once.</li><li>The season in pictures opens two pages side by side on a computer, like a real book.</li></ul></div><div class="ugroup"><h4>Fixed</h4><ul><li>A few buttons on tablets and phones on their side were a bit small to tap. They&#x27;re bigger now.</li><li>A player&#x27;s &quot;Loan him out&quot; now opens the loan straight away on a phone.</li></ul></div></div></details>
             <details class="upd"><summary><span class="uver">0.0.77.1</span><span class="umeta"><span class="uname">Every face painted</span><time datetime="2026-11-23">23 November 2026</time><span>1 changed</span></span></summary><div class="ubody"><div class="ugroup"><h4>Changed</h4><ul><li>All 1,000 painted faces are in: 158 more faces join the game, so almost every player now has a face that matches his own skin and hair. Faces you&#x27;ve already seen in your career stay exactly as they are.</li></ul></div></div></details>
             <details class="upd"><summary><span class="uver">0.0.77.0</span><span class="umeta"><span class="uname">Faces and rooms</span><time datetime="2026-11-22">22 November 2026</time><span>3 added · 1 changed</span></span></summary><div class="ubody"><div class="ugroup"><h4>Added</h4><ul><li>Every tab has a room of its own: the dressing room behind Squad, the deal room behind Transfers, your ground behind Stadium, the boardroom behind Club and a TV studio behind League. They get bigger and smarter as your club climbs, and the shirts and the seats wear your club&#x27;s colours.</li><li>Painted faces for the players: over 800 of them so far, with more on the way. Every player gets one that suits his skin, his hair and his age, and keeps it for good, wherever his career takes him.</li><li>Players look like the country they play for: each nation&#x27;s squads have the mix of looks you&#x27;d see in its real teams.</li></ul></div><div class="ugroup"><h4>Changed</h4><ul><li>No more shadows behind words: text is clean and sharp on every screen, and still easy to read over the pictures.</li></ul></div></div></details>
