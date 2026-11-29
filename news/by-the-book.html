@@ -391,14 +391,14 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 .art-h { margin: 30px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .art-crests, .art-plates, .art-icons { display: grid; align-items: center; justify-items: center; margin-top: 12px; }
 .art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 1000px; }
-.art-crests svg { width: 100%; max-width: 120px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 120 (site 0.4.49): the new crests carry the club's name on a ribbon */
+.art-crests svg { width: 100%; max-width: 120px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 120 (site 0.4.50): the new crests carry the club's name on a ribbon */
 .art-plates { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; max-width: 1000px; }
 .art-plates svg { width: 100%; max-width: 116px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
 .art-icons { grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 480px; }
 .art-icons svg { width: 100%; max-width: 48px; height: auto; }
 @media (min-width: 560px) { .art-crests { grid-template-columns: repeat(8, 1fr); } }
 @media (min-width: 640px) { .art-plates { grid-template-columns: repeat(8, 1fr); } }
-/* the big clubs' painted crests (site 0.4.49): the game's paintings, each in the same box whatever its width, the
+/* the big clubs' painted crests (site 0.4.50): the game's paintings, each in the same box whatever its width, the
    club's name under it; three a row on a phone, four from 560px, six from 800px */
 .art-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; max-width: 900px; margin-top: 14px; }
 .art-big figure { display: grid; justify-items: center; gap: 6px; margin: 0; }
