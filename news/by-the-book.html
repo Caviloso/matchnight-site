@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- matchnightgame.com, site 0.4.49 -->
+<!-- matchnightgame.com, site 0.4.50 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -390,16 +390,26 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 /* the art: crests, trophy plates and icons, drawn as they look in the game */
 .art-h { margin: 30px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .art-crests, .art-plates, .art-icons { display: grid; align-items: center; justify-items: center; margin-top: 12px; }
-.art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 760px; }
-.art-crests svg { width: 100%; max-width: 80px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 80 (site 0.4.32): room for the engraving */
+.art-crests { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; max-width: 1000px; }
+.art-crests svg { width: 100%; max-width: 120px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }  /* 120 (site 0.4.50): the new crests carry the club's name on a ribbon */
 .art-plates { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; max-width: 1000px; }
 .art-plates svg { width: 100%; max-width: 116px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
 .art-icons { grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 480px; }
 .art-icons svg { width: 100%; max-width: 48px; height: auto; }
 @media (min-width: 560px) { .art-crests { grid-template-columns: repeat(8, 1fr); } }
 @media (min-width: 640px) { .art-plates { grid-template-columns: repeat(8, 1fr); } }
-/* the faces (site 0.4.33): six players as the game draws them, the same face painted under each; three pairs a row on a
-   phone, six from 560px. The radius covers the drawn faces' own rounded corners. */
+/* the big clubs' painted crests (site 0.4.50): the game's paintings, each in the same box whatever its width, the
+   club's name under it; three a row on a phone, four from 560px, six from 800px */
+.art-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; max-width: 900px; margin-top: 14px; }
+.art-big figure { display: grid; justify-items: center; gap: 6px; margin: 0; }
+.art-big img { display: block; width: 100%; max-width: 140px; height: auto; aspect-ratio: 15 / 16; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.art-big figcaption { font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1.2; letter-spacing: .08em;
+  text-transform: uppercase; text-align: center; color: var(--muted); }
+@media (min-width: 560px) { .art-big { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 800px) { .art-big { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* the faces (site 0.4.33): six of the players' painted faces, three a row on a phone, six from 560px (the faces as the
+   game drew them before sat above them until site 0.4.48) */
 .art-note { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; max-width: 760px; }
 .art-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; max-width: 760px; margin-top: 14px; }
 .face-pair { display: grid; gap: 8px; margin: 0; }
@@ -672,6 +682,7 @@ footer .credit, footer .tm, .foot-nav { flex-basis: 100%; }
         <p class="post-text">Matches now restart the way real football does. Penalties are taken in the box, free kicks where the foul happened, and after every goal both teams line up for a proper kick-off from the centre spot, with a quick TV-style cut while they get there. Highlights cut cleanly from one big moment to the next. Play on now stops right before a final or a play-off, so the biggest matches are always yours to play. Running a club costs less, so making a profit is easier, and the board sets calmer targets in the season after a promotion or a relegation. The Saturday show has new pictures too: a full stand of fans, a diving header, a tap-in and more volleys.</p>
         <h2 class="news-more">More news</h2>
         <ul class="news-list">
+          <li><a href="badges-of-honour.html">Badges of honour</a><time datetime="2026-11-29">29 November 2026</time></li>
           <li><a href="a-tight-squeeze.html">A tight squeeze</a><time datetime="2026-11-21">21 November 2026</time></li>
           <li><a href="ready-for-its-close-up.html">Ready for its close-up</a><time datetime="2026-11-19">19 November 2026</time></li>
           <li><a href="one-month-in.html">One month in</a><time datetime="2026-11-08">8 November 2026</time></li>
