@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- matchnightgame.com, site 0.4.56 -->
+<!-- matchnightgame.com, site 0.4.57 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -481,6 +481,13 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 a.post-pic { transition: border-color .15s; }
 a.post-pic:hover { border-color: rgba(255, 204, 26, .6); }
 .news-page .post-pic { max-width: 760px; margin: 18px 0 0; }
+/* pictures inside a post (site 0.4.57): their own shape with a caption under them; an upright screen (a phone) narrower */
+.post-fig { max-width: 760px; margin: 18px 0 4px; }
+.post-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--stand); }
+.post-fig.tall { max-width: 320px; }
+.post-fig.tall img { border-radius: 20px; }
+.post-fig figcaption { max-width: 62ch; margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.post .post-fig + p { margin-top: 14px; }
 /* a news post on its own page (site 0.3.4; with the menu since 0.4.0) */
 .news-page .post-date { margin: 14px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--lamp); font-variant-numeric: tabular-nums; }
 .news-page .post-text { max-width: 62ch; margin: 14px 0 0; font-size: 18px; }
@@ -682,6 +689,7 @@ footer .credit, footer .tm, .foot-nav { flex-basis: 100%; }
         <p class="post-text">Matches now restart the way real football does. Penalties are taken in the box, free kicks where the foul happened, and after every goal both teams line up for a proper kick-off from the centre spot, with a quick TV-style cut while they get there. Highlights cut cleanly from one big moment to the next. Play on now stops right before a final or a play-off, so the biggest matches are always yours to play. Running a club costs less, so making a profit is easier, and the board sets calmer targets in the season after a promotion or a relegation. The Saturday show has new pictures too: a full stand of fans, a diving header, a tap-in and more volleys.</p>
         <h2 class="news-more">More news</h2>
         <ul class="news-list">
+          <li><a href="count-the-yellow.html">Count the yellow</a><time datetime="2026-12-03">3 December 2026</time></li>
           <li><a href="badges-of-honour.html">Badges of honour</a><time datetime="2026-11-29">29 November 2026</time></li>
           <li><a href="a-tight-squeeze.html">A tight squeeze</a><time datetime="2026-11-21">21 November 2026</time></li>
           <li><a href="ready-for-its-close-up.html">Ready for its close-up</a><time datetime="2026-11-19">19 November 2026</time></li>
