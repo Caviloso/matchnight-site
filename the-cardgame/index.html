@@ -320,11 +320,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #stage > .next { grid-area: next; align-self: stretch; }
   #stage > .mat { grid-area: mat; height: auto; min-height: 0; max-height: none; }
   #stage > .say { grid-area: say; align-self: start; min-height: 72px; }
+  #stage > .feed { grid-area: gap; display: block; }
   #stage > .hud { grid-area: hud; }
   #stage > .hand { grid-area: hand; }
   #stage > .endrow { grid-area: end; }
   #stage .ver { text-align: right; padding-right: 18px; }
 }
+.stake { margin: 10px auto 0; max-width: 420px; text-align: center; line-height: 1.3; }
+.stake .st-n { display: block; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.stake b { display: block; margin-top: 2px; font-size: 15.5px; color: var(--lamp); font-weight: 600; }
+.feed { display: none; list-style: none; margin: 0; padding: 2px 14px; min-height: 0; overflow: hidden; font-size: 14px; line-height: 1.35; color: var(--muted);
+  -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+.feed li { padding: 5px 0 5px 12px; border-left: 2px solid rgba(255,255,255,.12); animation: zfade .3s ease-out both; }
+.feed li.goal { color: var(--lamp); border-left-color: var(--lamp); }
+.feed li:first-child { color: var(--chalk); }
 /* bigger hand cards there, stepped by screen height (the hand code reads --cw as plain pixels) */
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 540px) { :root { --cw: 104px; --ch: 162px; } }
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 640px) { :root { --cw: 116px; --ch: 180px; } }
@@ -1021,6 +1030,13 @@ html:not(.fx-star) .slap::before { clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 
   background: var(--stand); border: 2px solid #000; border-radius: 8px; box-shadow: 3px 3px 0 #000; font-size: 15px; line-height: 1.3; animation: zfade .2s ease-out both; }
 .zcap b { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: .03em; text-transform: uppercase; color: var(--lamp); }
 .zcap .why { display: block; margin-top: 4px; color: var(--warn); font-size: 13.5px; }
+.zoomwrap.peek { pointer-events: auto; z-index: 72; }
+.peek .cast.zoom { pointer-events: auto; cursor: pointer; }
+.peek .cast.zoom.nope { animation: zoomin .18s both, pknope .3s; }
+@keyframes pknope { 20%,60% { translate: -6px 0; } 40%,80% { translate: 6px 0; } }
+.peek .zcap .pk-row { display: flex; gap: 10px; justify-content: center; margin-top: 9px; }
+.peek .zcap .pk-row .btn { min-width: 96px; }
+.peek .zcap .pk-row .btn[disabled] { opacity: .45; }
 .zcap .hint { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
 @keyframes zoomin { from { transform: scale(.55) rotate(-4deg); opacity: 0; } to { transform: scale(1.3) rotate(-1.5deg); opacity: 1; } }
 @keyframes zfade { from { opacity: 0; } to { opacity: 1; } }
@@ -1168,6 +1184,11 @@ html.tilt #stage .mat .stands::before, html.tilt #stage .mat .stands::after, htm
 .so3-tk .tk-b img.pt { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 img.pt { -webkit-user-select: none; user-select: none; transition: opacity .2s; }
 img.pt[src^="data:image/gif"] { opacity: 0; }
+/* v0.1.58.0: a face still on its way shows a gold shimmer in its frame, never an empty box */
+.nc-p:has(img.pt[src^="data:image/gif"]) { border: 2px solid #000; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(110deg, rgba(0,0,0,.28) 30%, rgba(255,243,192,.75) 50%, rgba(0,0,0,.28) 70%) 0 0 / 300% 100%, var(--k-lo, #333); animation: ptshim 1.3s linear infinite; }
+@keyframes ptshim { from { background-position: 100% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .nc-p:has(img.pt[src^="data:image/gif"]) { animation: none; } }
 .so3-tk .tk-t { display: grid; padding: 3px 10px 1px; background: #000; border: 2px solid var(--lamp); transform: skewX(-10deg); margin-bottom: 6px; }
 .so3-tk .tk-t small { font-family: var(--display); font-weight: 700; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .so3-tk .tk-t b { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1; text-transform: uppercase; color: var(--chalk); }
@@ -1379,6 +1400,29 @@ body:has(.homebtn) .screen { padding-top: 34px; }
 /* the album badge opens the album */
 button.alb { padding: 0; border: 0; background: none; cursor: pointer; }
 button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
+.abtabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0 2px; }
+.abtab { font: 700 13.5px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; border: 2px solid #000;
+  background: var(--stand); color: var(--chalk); cursor: pointer; }
+.abtab.on { background: var(--lamp); color: var(--lamp-ink); box-shadow: 2px 2px 0 #000; }
+.abtab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.apgrid { display: grid; gap: 12px; text-align: left; }
+.ap-h { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 14px; }
+.ap-h svg { flex: none; border-radius: 2px; }
+.ap-h span { margin-left: auto; color: var(--muted); font-size: 13px; }
+.ap-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.ap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.ap img.pt { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; border: 2px solid var(--lamp); background: var(--k-lo, #222); }
+.ap small { font-size: 10px; line-height: 1.1; color: var(--chalk); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap.miss i { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 5px; border: 2px dashed rgba(255,255,255,.2); color: var(--muted); font: 800 18px var(--display); font-style: normal; }
+.ap.miss small { color: var(--muted); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 14px 8px; padding: 10px 4px 4px;
+  background: linear-gradient(transparent calc(100% - 8px), rgba(255,255,255,.06) 0); }
+.cup { display: flex; flex-direction: column; align-items: center; gap: 3px; color: rgba(255,255,255,.12); }
+.cup > svg { width: 44px; height: 52px; }
+.cup-f svg { display: block; border-radius: 2px; }
+.cup.won { color: var(--lamp); filter: drop-shadow(0 0 8px rgba(255,204,26,.45)); }
+.cup-f { opacity: .35; } .cup.won .cup-f { opacity: 1; }
+.cup small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; } .cup.won small { color: var(--chalk); }
 .albgrid .miss { height: 146px; flex-direction: column; gap: 4px; color: var(--muted); font-family: var(--display); font-weight: 800; }
 .albgrid .miss b { position: relative; z-index: 1; font-size: 30px; color: var(--lamp); line-height: 1; }
 .albgrid .miss small { position: relative; z-index: 1; font-size: 11px; }
@@ -1430,6 +1474,7 @@ button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
   </section>
 
   <div class="say" id="say"><div class="tip" id="tip" hidden></div><span id="sayText" aria-live="polite"></span><button class="btn go" id="playBtn" type="button" hidden>Play</button></div>
+  <ol class="feed" id="feed" aria-hidden="true"></ol>
 
   <div class="hud">
     <div class="mom" id="mom"><span class="lab">Momentum</span><div class="lamps" id="lamps" role="img" aria-label="Momentum 0 of 6"></div></div>
@@ -1479,7 +1524,7 @@ button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
 <script>
 (() => {
 'use strict';
-const BUILD = 'v0.1.57.1';
+const BUILD = 'v0.1.58.0';
 const NATIONS = [{"c":"ARG","n":"Argentina","s":0.95,"r":2,"cf":"SAM","f":["h3","#74acdf","#f4f4f4","#74acdf"],"k":["#74acdf","#f4f4f4"],"fw":["Rodrigo Bianchi","Gonzalo Ortiz","Joaquín Paredes","Germán Romero"],"mf":["Franco López","Federico Rodríguez","Bautista Medina","Matías Pérez"],"df":["Julián González","Leandro Ruiz","Emiliano Acosta","Thiago Giménez"],"play":1},{"c":"ESP","n":"Spain","s":0.96,"r":1,"cf":"EUR","f":["h3","#c60b1e","#ffc400","#c60b1e"],"k":["#c60b1e","#ffc400"],"fw":["Sergio Guerrero","Mikel Blanco","Aitor Ibarra","Ander Pascual"],"mf":["Pau Cruz","Álvaro Hidalgo","Álvaro Prieto","Jon Morales"],"df":["Iván Carrasco","Jorge Gómez","Álvaro Martínez","Pau Navarro"],"play":1},{"c":"FRA","n":"France","s":0.93,"r":3,"cf":"EUR","f":["v3","#002395","#f4f4f4","#ed2939"],"k":["#1f3a93","#f4f4f4"],"fw":["Youssef Robin","Loïc Girard","Rayan Morin","Antoine Roux"],"mf":["Étienne Rousseau","Damien Duval","Adrien Fontaine","Bastien Delorme"],"df":["Killian Lambert","Jérémy Barbier","Alexandre Traoré","Antoine Mercier"],"play":1},{"c":"BRA","n":"Brazil","s":0.89,"r":6,"cf":"SAM","f":["disc","#009c3b","#ffdf00"],"k":["#009c3b","#ffdf00"],"fw":["Vinícius Rodrigues","Yuri Lima","Bruno Monteiro","Renan Gomes"],"mf":["Douglas da Mata","Pedro Correia","Rafael Moreira","Murilo Silva"],"df":["Leandro Campos","Jefferson Fonseca","Éder Ferreira","Caio Cavalcanti"],"play":1},{"c":"ENG","n":"England","s":0.93,"r":4,"cf":"EUR","f":["plus","#f4f4f4","#ce1124"],"k":["#f4f4f4","#ce1124"],"fw":["Will Wilde","Louie Pickering","Reece Parr","Shaun Hutton"],"mf":["Nathan Lees","Jake Pilling","Aaron Heslop","Reece Hollis"],"df":["George Bolton","Scott Clayton","Morgan Tate","Shaun Aldridge"],"play":1},{"c":"POR","n":"Portugal","s":0.91,"r":5,"cf":"EUR","f":["v2","#006600","#ff0000"],"k":["#b3122e","#0b7a3b"],"fw":["Nuno Teixeira","Rafael Tavares","Nuno Lourenço","Rui Ramos"],"mf":["Bernardo Gonçalves","Nuno Soares","Renato Araújo","Danilo Rodrigues"],"df":["Bernardo Castro","Miguel Machado","Hugo Matos","Gonçalo Almeida"]},{"c":"NED","n":"Netherlands","s":0.86,"r":9,"cf":"EUR","f":["h3","#ae1c28","#f4f4f4","#21468b"],"k":["#f36c21","#1b1b1b"],"fw":["Sem de Groot","Joris Mulder","Stijn van der Veen","Thijs van der Linden"],"mf":["Quincy van Vliet","Ricardo van der Meer","Sem Hendriks","Stijn Smit"],"df":["Floris de Haan","Sem Postma","Tim Bakker","Jurgen Visser"]},{"c":"GER","n":"Germany","s":0.85,"r":11,"cf":"EUR","f":["h3","#1b1b1b","#dd0000","#ffce00"],"k":["#f4f4f4","#1b1b1b"],"fw":["Florian Günther","Timo Kaiser","Nils Krause","Mats Schmitt"],"mf":["Finn Baumann","Robin König","Tim Vogel","Florian Schmid"],"df":["Felix Schneider","Malte Herrmann","Finn Maier","Moritz Walter"],"play":1},{"c":"BEL","n":"Belgium","s":0.88,"r":8,"cf":"EUR","f":["v3","#1b1b1b","#fdda24","#ef3340"],"k":["#d01c1f","#fdda24"],"fw":["Ruben Van Damme","Ruben Verhaegen","Jens Bastiaens","Mathias Cools"],"mf":["Pieter Claessens","Milan Pauwels","Louis Renard","Arnaud Vervoort"],"df":["Jarne Van Hecke","Youri Smets","Wout Maes","Youri Claes"],"play":1},{"c":"ITA","n":"Italy","s":0.81,"r":14,"cf":"EUR","f":["v3","#009246","#f4f4f4","#ce2b37"],"k":["#1f5fbf","#f4f4f4"],"fw":["Michele Gatti","Davide Marini","Simone Grasso","Federico De Luca"],"mf":["Nicolò Russo","Leonardo Pellegrini","Edoardo Rizzo","Alberto Conti"],"df":["Luca Ferrara","Vincenzo Sala","Riccardo Caruso","Marco Valentini"],"play":1},{"c":"MAR","n":"Morocco","s":0.88,"r":7,"cf":"AFR","f":["disc","#c1272d","#006233"],"k":["#c1272d","#006233"],"fw":["Oussama Chaouki","Hamza Cherif","Achraf Toumi","Adel Bouzid"],"mf":["Oussama Bennani","Anas Tazi","Yassine Mansouri","Zakaria Idrissi"],"df":["Youssef Khalil","Ilyas Ziani","Ayoub Lahlou","Walid Hamdi"],"play":1},{"c":"CRO","n":"Croatia","s":0.8,"r":15,"cf":"EUR","f":["h3","#ff0000","#f4f4f4","#171796"],"k":["#ff0000","#f4f4f4"],"fw":["Filip Wójcik"],"mf":["Ivan Babić"],"df":["Kamil Jovanović"]},{"c":"COL","n":"Colombia","s":0.86,"r":10,"cf":"SAM","f":["h3","#fcd116","#003893","#ce1126"],"k":["#fcd116","#003893"],"fw":["Diego Aguilar"],"mf":["Wilmer Cárdenas"],"df":["Érick Martínez"]},{"c":"URU","n":"Uruguay","s":0.77,"r":20,"cf":"SAM","f":["h3","#f4f4f4","#0038a8","#f4f4f4"],"k":["#0038a8","#f4f4f4"],"fw":["Joaquín González"],"mf":["Agustín Álvarez"],"df":["Julián Romero"]},{"c":"JPN","n":"Japan","s":0.78,"r":17,"cf":"ASI","f":["disc","#f4f4f4","#bc002d"],"k":["#bc002d","#f4f4f4"],"fw":["Sota Kobayashi","Hiroki Matsumoto","Ryo Yamamoto","Haruto Ogawa"],"mf":["Takumi Shimizu","Kenta Hayashi","Kaito Inoue","Yuya Ikeda"],"df":["Kohei Kimura","Yuki Ito","Shota Sato","Daiki Kato"],"play":1},{"c":"SEN","n":"Senegal","s":0.78,"r":18,"cf":"AFR","f":["v3","#00853f","#fdef42","#e31b23"],"k":["#00853f","#fdef42"],"fw":["Ibrahim Balogun","Cheikh Diop","Moussa Sarr","Idrissa Camara"],"mf":["Bakary Okeke","Ousmane Ndiaye","Abdoulaye Sow","Seydou Gueye"],"df":["Serge Boateng","Lamine Cissé","Victor Coulibaly","Mamadou Touré"],"play":1},{"c":"SUI","n":"Switzerland","s":0.84,"r":12,"cf":"EUR","f":["plus","#d52b1e","#f4f4f4"],"k":["#d52b1e","#f4f4f4"],"fw":["Timo Klein"],"mf":["Kai Lang"],"df":["Timo Richter"]},{"c":"DEN","n":"Denmark","s":0.77,"r":21,"cf":"EUR","f":["cross","#c8102e","#f4f4f4"],"k":["#c8102e","#f4f4f4"],"fw":["Gustav Andersen"],"mf":["Oliver Lund"],"df":["Oliver Østergaard"]},{"c":"USA","n":"United States","s":0.79,"r":16,"cf":"NAM","f":["h3","#b22234","#f4f4f4","#3c3b6e"],"k":["#b22234","#f4f4f4"],"fw":["Tyler Scott"],"mf":["Gavin Wilson"],"df":["Logan Mitchell"]},{"c":"AUT","n":"Austria","s":0.76,"r":22,"cf":"EUR","f":["h3","#ed2939","#f4f4f4","#ed2939"],"k":["#ed2939","#f4f4f4"],"fw":["Marvin Winkler"],"mf":["Christoph Bauer"],"df":["Sebastian Huber"]},{"c":"MEX","n":"Mexico","s":0.82,"r":13,"cf":"NAM","f":["v3","#006847","#f4f4f4","#ce1126"],"k":["#006847","#f4f4f4"],"fw":["Rodrigo Ramos","Raúl Saldaña","José Olvera","Jesús Jaramillo"],"mf":["Jorge Ramírez","Mauricio Villalobos","Miguel Zamora","Uriel Valenzuela"],"df":["Rogelio Pérez","Luis Arreola","Érick López","Carlos Urías"],"play":1},{"c":"ECU","n":"Ecuador","s":0.74,"r":24,"cf":"SAM","f":["h3","#ffd100","#0072ce","#ef3340"],"k":["#ffd100","#0072ce"],"fw":["José Arreola"],"mf":["José Vázquez"],"df":["Byron Cotacachi"]},{"c":"TUR","n":"Turkey","s":0.7,"r":33,"cf":"EUR","f":["disc","#e30a17","#f4f4f4"],"k":["#e30a17","#f4f4f4"],"fw":["Emre Arslan"],"mf":["Arda Yılmaz"],"df":["Kaan Doğan"]},{"c":"IRN","n":"Iran","s":0.75,"r":23,"cf":"ASI","f":["h3","#239f40","#f4f4f4","#da0000"],"k":["#239f40","#f4f4f4"],"fw":["Omid Ghasemi"],"mf":["Amir Moradi"],"df":["Mohammad Tehrani"]},{"c":"KOR","n":"South Korea","s":0.72,"r":30,"cf":"ASI","f":["disc","#f4f4f4","#0047a0"],"k":["#0047a0","#f4f4f4"],"fw":["Jae-won Lee"],"mf":["Ha-jun Jung"],"df":["Seung-ho Han"]},{"c":"UKR","n":"Ukraine","s":0.7,"r":36,"cf":"EUR","f":["h2","#0057b7","#ffd700"],"k":["#0057b7","#ffd700"],"fw":["Luka Novotný"],"mf":["Lukáš Kamiński"],"df":["Ondřej Pavlović"]},{"c":"NOR","n":"Norway","s":0.78,"r":19,"cf":"EUR","f":["cross","#ba0c2f","#f4f4f4","#00205b"],"k":["#ba0c2f","#f4f4f4"],"fw":["Emil Andersen"],"mf":["Ole Johansen"],"df":["Anton Andersson"]},{"c":"CAN","n":"Canada","s":0.74,"r":25,"cf":"NAM","f":["v3","#ff0000","#f4f4f4","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Tanner Taylor","Gavin Harris","Josh Mitchell","Austin Thompson"],"mf":["Noah Clark","Mason Thibodeau","Chase White","Jordan Adams"],"df":["Owen Kowalchuk","Ethan Young","Drew Davis","Christian Brown"],"play":1},{"c":"POL","n":"Poland","s":0.69,"r":38,"cf":"EUR","f":["h2","#f4f4f4","#dc143c"],"k":["#dc143c","#f4f4f4"],"fw":["Tomáš Grabowski"],"mf":["Dušan Krawczyk"],"df":["Kamil Horvat"]},{"c":"RUS","n":"Russia","s":0.7,"r":35,"cf":"EUR","f":["h3","#f4f4f4","#0039a6","#d52b1e"],"k":["#f4f4f4","#d52b1e"],"fw":["Artyom Belov"],"mf":["Kirill Zaitsev"],"df":["Denis Orlov"]},{"c":"WAL","n":"Wales","s":0.68,"r":41,"cf":"EUR","f":["h2","#f4f4f4","#00b140"],"k":["#00b140","#f4f4f4"],"fw":["Dafydd Bowen"],"mf":["Cai Lewis"],"df":["Rhodri Llewellyn"]},{"c":"EGY","n":"Egypt","s":0.73,"r":26,"cf":"AFR","f":["h3","#ce1126","#f4f4f4","#1b1b1b"],"k":["#ce1126","#f4f4f4"],"fw":["Youssef Saidi"],"mf":["Amine El Amrani"],"df":["Oussama Fassi"]},{"c":"SCO","n":"Scotland","s":0.66,"r":44,"cf":"EUR","f":["diag","#005eb8","#f4f4f4"],"k":["#005eb8","#f4f4f4"],"fw":["Rory Galbraith"],"mf":["Jamie Hamilton"],"df":["Euan McLeish"]},{"c":"SRB","n":"Serbia","s":0.66,"r":46,"cf":"EUR","f":["h3","#c6363c","#0c4076","#f4f4f4"],"k":["#c6363c","#0c4076"],"fw":["Ondřej Vuković"],"mf":["Aleksandar Horvat"],"df":["Nikola Kowalski"]},{"c":"ALG","n":"Algeria","s":0.71,"r":32,"cf":"AFR","f":["v2","#006633","#f4f4f4"],"k":["#006633","#f4f4f4"],"fw":["Walid Idrissi"],"mf":["Mehdi Bouzid"],"df":["Achraf Saidi"]},{"c":"CIV","n":"Ivory Coast","s":0.73,"r":28,"cf":"AFR","f":["v3","#f77f00","#f4f4f4","#009e60"],"k":["#f77f00","#f4f4f4"],"fw":["Mamadou Traoré"],"mf":["Serge Sow"],"df":["Junior Coulibaly"]},{"c":"AUS","n":"Australia","s":0.73,"r":27,"cf":"ASI","f":["disc","#012169","#f4f4f4"],"k":["#012169","#f4f4f4"],"fw":["Nathaniel Hughes"],"mf":["Bailey Wilson"],"df":["Lachlan Tonkin"]},{"c":"HUN","n":"Hungary","s":0.7,"r":37,"cf":"EUR","f":["h3","#ce2939","#f4f4f4","#477050"],"k":["#ce2939","#f4f4f4"],"fw":["Péter Lakatos"],"mf":["Zalán Kovács"],"df":["Barnabás Fekete"]},{"c":"NGA","n":"Nigeria","s":0.72,"r":29,"cf":"AFR","f":["v3","#008751","#f4f4f4","#008751"],"k":["#008751","#f4f4f4"],"fw":["Femi Touré"],"mf":["Cheikh Nwosu"],"df":["Kofi Balogun"]},{"c":"CZE","n":"Czechia","s":0.63,"r":53,"cf":"EUR","f":["tri","#f4f4f4","#d7141a","#11457e"],"k":["#d7141a","#f4f4f4"],"fw":["Goran Babić"],"mf":["Tomáš Petrović"],"df":["Bartosz Kovačević"]},{"c":"SWE","n":"Sweden","s":0.7,"r":34,"cf":"EUR","f":["cross","#006aa7","#fecc00"],"k":["#006aa7","#fecc00"],"fw":["Anton Nyberg"],"mf":["Erik Olsen"],"df":["Frederik Lund"]},{"c":"PAR","n":"Paraguay","s":0.71,"r":31,"cf":"SAM","f":["h3","#d52b1e","#f4f4f4","#0038a8"],"k":["#d52b1e","#f4f4f4"],"fw":["Julián Rojas"],"mf":["Ezequiel Cabral"],"df":["Santiago Ledesma"]},{"c":"SVK","n":"Slovakia","s":0.65,"r":47,"cf":"EUR","f":["h3","#f4f4f4","#0b4ea2","#ee1c25"],"k":["#0b4ea2","#f4f4f4"],"fw":["Ivan Petrović"],"mf":["Mateusz Pavlović"],"df":["Aleksandar Wiśniewski"]},{"c":"GRE","n":"Greece","s":0.68,"r":40,"cf":"EUR","f":["h3","#0d5eaf","#f4f4f4","#0d5eaf"],"k":["#0d5eaf","#f4f4f4"],"fw":["Petros Vlachos"],"mf":["Thanasis Alexiou"],"df":["Thanasis Pappas"]},{"c":"PAN","n":"Panama","s":0.66,"r":45,"cf":"NAM","f":["h2","#f4f4f4","#da121a"],"k":["#da121a","#f4f4f4"],"fw":["Luis Martínez"],"mf":["Mauricio Padilla"],"df":["Rodrigo Villalobos"]},{"c":"TUN","n":"Tunisia","s":0.62,"r":64,"cf":"AFR","f":["disc","#e70013","#f4f4f4"],"k":["#e70013","#f4f4f4"],"fw":["Walid Fassi"],"mf":["Bilal Lahlou"],"df":["Rachid Mansouri"]},{"c":"ROU","n":"Romania","s":0.62,"r":58,"cf":"EUR","f":["v3","#002b7f","#fcd116","#ce1126"],"k":["#002b7f","#fcd116"],"fw":["Valentin Rusu"],"mf":["Bogdan Munteanu"],"df":["Marius Ionescu"]},{"c":"PER","n":"Peru","s":0.63,"r":52,"cf":"SAM","f":["v3","#d91023","#f4f4f4","#d91023"],"k":["#d91023","#f4f4f4"],"fw":["Mauricio Elizondo"],"mf":["Juan Cárdenas"],"df":["Carlos Lozano"]},{"c":"CMR","n":"Cameroon","s":0.68,"r":42,"cf":"AFR","f":["v3","#007a5e","#ce1126","#fcd116"],"k":["#007a5e","#ce1126"],"fw":["Tunde Nkemelu"],"mf":["Obinna Okafor"],"df":["Ibrahim Cissé"]},{"c":"SVN","n":"Slovenia","s":0.64,"r":49,"cf":"EUR","f":["h3","#f4f4f4","#0000ff","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Bartosz Nikolić"],"mf":["Dominik Knežević"],"df":["Nikola Kovačević"]},{"c":"CHI","n":"Chile","s":0.63,"r":51,"cf":"SAM","f":["tri","#f4f4f4","#d52b1e","#0039a6"],"k":["#d52b1e","#f4f4f4"],"fw":["Emiliano González"],"mf":["Agustín Giménez"],"df":["Ignacio Ortiz"]},{"c":"MLI","n":"Mali","s":0.66,"r":43,"cf":"AFR","f":["v3","#14b53a","#fcd116","#ce1126"],"k":["#14b53a","#fcd116"],"fw":["Seydou Camara"],"mf":["Kwame Owusu"],"df":["Babajide Asante"]},{"c":"COD","n":"DR Congo","s":0.69,"r":39,"cf":"AFR","f":["diag","#007fff","#ce1021"],"k":["#007fff","#ce1021"],"fw":["Kofi Camara"],"mf":["Ikechukwu Boateng"],"df":["Kwame Cissé"]},{"c":"UZB","n":"Uzbekistan","s":0.62,"r":60,"cf":"ASI","f":["h3","#0099b5","#f4f4f4","#1eb53a"],"k":["#0099b5","#f4f4f4"],"fw":["Otabek Zhaksylykov"],"mf":["Ulugbek Sadykov"],"df":["Azamat Rakhimov"]},{"c":"IRL","n":"Republic of Ireland","s":0.63,"r":56,"cf":"EUR","f":["v3","#169b62","#f4f4f4","#ff883e"],"k":["#169b62","#f4f4f4"],"fw":["Niall Kavanagh"],"mf":["Cian Kearney"],"df":["Ciaran Byrne"]},{"c":"VEN","n":"Venezuela","s":0.63,"r":50,"cf":"SAM","f":["h3","#ffcc00","#00247d","#cf142b"],"k":["#ffcc00","#00247d"],"fw":["Érick Aguilar"],"mf":["Yorman Echenagucia"],"df":["José Romo"]},{"c":"RSA","n":"South Africa","s":0.64,"r":48,"cf":"AFR","f":["tri","#de3831","#002395","#007a4d"],"k":["#de3831","#002395"],"fw":["Chisomo Ncube"],"mf":["Lyle Masilela"],"df":["Neo Zulu"]},{"c":"CHN","n":"China","s":0.5,"r":95,"cf":"ASI","f":["disc","#de2910","#ffde00"],"k":["#de2910","#ffde00"],"fw":["Bin Zhao","Peng Sun","Xin He","Zihao Guo"],"mf":["Tao Huang","Ming Han","Shuai Deng","Tianyu Zhu"],"df":["Zhen Ma","Jie Feng","Feng Tang","Wei Luo"],"play":1}];
 const NAT = Object.fromEntries(NATIONS.map(n => [n.c, n]));
 const SHORTN = { 'Republic of Ireland': 'Ireland', 'United States': 'USA', 'South Africa': 'S. Africa' };
@@ -1851,19 +1896,24 @@ const PT_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEA
 // own faces (u...) are separate files next to the page on the site (from v0.1.21.0, keeps the page light);
 // if one cannot load (page opened without its faces folder), that player gets a shared face instead
 const UFALL = (k) => k[0] === 'u' ? BFACES[[...k].reduce((a, c) => a + c.charCodeAt(0), 0) % BFACES.length] : null;
-function ptLoad(k) {
-  if (!PTIMG[k]) PTIMG[k] = new Promise(res => { const im = new Image(); im.onload = () => res(im);
-    im.onerror = () => { const f = UFALL(k); if (f) PORTRAIT[k] = PORTRAIT[f]; res(f ? ptLoad(f) : null); }; im.src = PORTRAIT[k]; });
-  return PTIMG[k];
+// v0.1.58.0 (review 25 Dec 2026: pick-screen faces blank for ~12 s on slow 4G): the nation-pick tiles use small copies
+// (faces/sm/<key>.webp, ~7 KB, build.py makes them), fetched before the other paintings. sm = that small copy.
+function ptLoad(k, sm) {
+  sm = sm && /^faces\//.test(PORTRAIT[k] || '');
+  const pk = sm ? k + '@s' : k;
+  if (!PTIMG[pk]) PTIMG[pk] = new Promise(res => { const im = new Image(); im.onload = () => res(im);
+    im.onerror = () => { if (sm) { res(ptLoad(k)); return; } const f = UFALL(k); if (f) PORTRAIT[k] = PORTRAIT[f]; res(f ? ptLoad(f) : null); };
+    im.src = sm ? PORTRAIT[k].replace(/^faces\//, 'faces/sm/') : PORTRAIT[k]; });
+  return PTIMG[pk];
 }
 function hls(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, l, 0];
   const d = mx - mn, s = l <= .5 ? d / (mx + mn) : d / (2 - mx - mn); let h = mx === r ? (g - b) / d : mx === g ? 2 + (b - r) / d : 4 + (r - g) / d; h = (h / 6 + 1) % 1; return [h, l, s]; }
 function rgbOf(h, l, s) { if (!s) return [l, l, l]; const m2 = l <= .5 ? l * (1 + s) : l + s - l * s, m1 = 2 * l - m2;
   const v = (hh) => { hh = (hh + 1) % 1; return hh < 1 / 6 ? m1 + (m2 - m1) * hh * 6 : hh < .5 ? m2 : hh < 2 / 3 ? m1 + (m2 - m1) * (2 / 3 - hh) * 6 : m1; };
   return [v(h + 1 / 3), v(h), v(h - 1 / 3)]; }
-function ptMake(k, kit) {
-  const id = k + '|' + kit; if (PT[id] || PTWAIT[id]) return; PTWAIT[id] = 1;
-  ptLoad(k).then(im => {
+function ptMake(k, kit, sm) {
+  const id = k + '|' + kit + (sm ? '|s' : ''); if (PT[id] || PTWAIT[id]) return; PTWAIT[id] = 1;
+  return ptLoad(k, sm).then(im => {
     let url = PORTRAIT[k];
     try {
       if (!im) throw 0;
@@ -1884,16 +1934,21 @@ function ptMake(k, kit) {
     document.querySelectorAll('img.pt').forEach(e => { if (e.dataset.pt === id) e.src = url; });
   });
 }
+// call-up players' own faces: key u + nation + role + b/c/d (place 1, 2, 3 in that role's list in nations.json)
+let CUF = null;
+function CUFACE() { if (CUF) return CUF; CUF = {}; NATIONS.filter(n => n.play).forEach(n => ['fw', 'mf', 'df'].forEach(r => (n[r] || []).forEach((nm, i) => { if (i > 0 && i < 4) CUF[nm] = 'u' + n.c.toLowerCase() + r + 'bcd'[i - 1]; }))); return CUF; }
 // a player's picture: the painted portrait when he has one, else the drawn bust
-function art(p, K) {
+function art(p, K, sm) {
   if (!K || !K.kit) return bust(p, K);
   let k = p.pass;
+  // v0.1.58.0: a call-up player with his own painting (u + nation + role + b/c/d) shows it instead of the shared portrait
+  const cu = p.name && CUFACE()[p.name]; if (cu && PORTRAIT[cu]) k = cu;
   if ((!k || !PORTRAIT[k]) && p.name && UFACE[p.name]) k = UFACE[p.name];
   if (!k || !PORTRAIT[k]) { if (!p.name) return bust(p, K); const hs = (t) => [...t].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7);
     // the three players of one team always get three different faces
     const ri = { fw: 0, mf: 1, df: 2 }[p.role];
     k = BFACES[(ri == null ? hs(p.name) : hs(K.kit + '|' + (K.trim || '')) + ri) % BFACES.length]; }
-  const id = k + '|' + K.kit; if (!PT[id]) ptMake(k, K.kit);
+  const id = k + '|' + K.kit + (sm ? '|s' : ''); if (!PT[id]) ptMake(k, K.kit, sm);
   return `<img class="pt" data-pt="${id}" src="${PT[id] || PT_BLANK}" alt="" draggable="false">`;
 }
 
@@ -1953,7 +2008,7 @@ function recordResult(gf, ga, pens) {
   ALBUM.best = Math.max(ALBUM.best, out ? i - 1 : i);
   if (out) { R.over = true; R.outAt = i; }
   else if (!R.champ) R.stage++;
-  if (R.champ) { ALBUM.titles++; ALBUM.best = STAGES.length; }
+  if (R.champ) { ALBUM.titles++; ALBUM.best = STAGES.length; ALBUM.trophies = ALBUM.trophies || {}; ALBUM.trophies[R.nat] = (ALBUM.trophies[R.nat] || 0) + 1; } // v0.1.58.0: trophy shelf
   if (R.over && R.daily) ALBUM.daily = { d: R.daily, nat: R.nat, champ: R.champ, outAt: R.outAt };
   saveAll();
   return R.champ ? 'champ' : out ? 'out' : 'next';
@@ -1972,7 +2027,7 @@ function stars(nat) { const r = nat.r || 99, n = r <= 10 ? 5 : r <= 20 ? 4 : r <
 function renderPick() {
   $('ngrid').innerHTML = NATIONS.filter(n => n.play).map((n, i) => {
     const K = kitFor(n);
-    const ps = ['mf', 'df', 'fw'].map(r => `<span class="nc-p nc-${r}">${art({ role: r, name: n[r][0], num: ROLE[r].num, look: lookFor(n[r][0]) }, K)}</span>`).join('');
+    const ps = ['mf', 'df', 'fw'].map(r => `<span class="nc-p nc-${r}">${art({ role: r, name: n[r][0], num: ROLE[r].num, look: lookFor(n[r][0]) }, K, true)}</span>`).join('');
     return `<button class="ncard ${n.s >= .9 ? 'top' : ''}" type="button" data-c="${n.c}" style="--i:${i};--k-hi:${K.hi};--k-lo:${K.lo};--k-ink:${K.ink}" aria-label="${esc(n.n)}: ${esc(n.fw[0])}, ${esc(n.mf[0])}, ${esc(n.df[0])}">
       <span class="nc-art">${ps}<span class="nc-flag">${flagSVG(n, 38, 25)}</span></span>
       <span class="nc-plate">${esc(n.n)}</span>${stars(n)}
@@ -2050,6 +2105,18 @@ function newsFlash() {
     <p class="nw-quote">“${esc(q[0])}” <span>says ${esc(q[1])}.</span></p></article>`;
 }
 function lostI(i) { const r = R.res[i]; return r && (r.gf < r.ga || (r.pens && r.pens[0] < r.pens[1])); }
+// v0.1.58.0 (review: a run is 10 matches and nobody knows how far the final is; Kevin picked "Keep 10, show the finish line"):
+// how far the final is and what this match is for, right above Kick off
+function stakeLine() {
+  const i = R.stage, st = STAGES[i], left = STAGES.length - 1 - i, r0 = R.res[0];
+  const won0 = r0 && (r0.gf > r0.ga || (r0.pens && r0.pens[0] > r0.pens[1]));
+  const what = i === 0 ? 'Win one of the two qualifiers to reach the group.'
+    : i === 1 ? (won0 ? 'You’re already through: a win still earns you a new card.' : 'Must win, or the run ends here.')
+    : st.type === 'group' ? 'Top 2 and the best thirds reach the round of 32.'
+    : i === STAGES.length - 1 ? 'Win it and the trophy is yours.' : 'Lose and you’re out.';
+  const far = left === 0 ? 'this is the final' : left === 1 ? 'the final is next' : `the final is ${left} matches away`;
+  return `<p class="stake"><span class="st-n">Match ${i + 1} of ${STAGES.length} · ${far}</span><b>${what}</b></p>`;
+}
 function renderRoad() {
   const me = NAT[R.nat], K = kitFor(me), cur = Math.min(R.stage, STAGES.length - 1), O = NAT[R.opp[cur]], KO = kitFor(O, K.kit);
   setKits(K, KO);
@@ -2086,7 +2153,7 @@ function renderRoad() {
       <span class="vs-p a">${art(usFw, K)}</span><span class="vs-p b">${art(thFw, KO)}</span>
       <span class="vs-name a">${flagSVG(me, 26, 17)}<span>${esc(sn(me))}</span></span><span class="vs-name b"><span>${esc(sn(O))}</span>${flagSVG(O, 26, 17)}</span>
       <span class="vs-stars">${stars(O)}</span><span class="vs-burst"><span>VS</span></span><span class="vs-stage">${STAGES[R.stage].name}</span></section>
-      <div class="gorow"><button class="btn go big pulse" id="goBtn" type="button">Kick off</button></div>`;
+      ${stakeLine()}<div class="gorow"><button class="btn go big pulse" id="goBtn" type="button">Kick off</button></div>`;
   }
   const albumN = ALBUM.cards.filter(k => POOL.includes(k)).length;
   $('road').innerHTML = `<header class="rhead"><span class="fl">${flagSVG(me, 48, 32)}</span><div class="t"><span>${R.daily ? `Today’s draw · ${esc(dayLabel(R.daily))}` : 'World Championship'}</span><b>${esc(me.n)}</b></div><button class="alb" id="albBtn" type="button" aria-label="Open your album" title="${albumLine()}"><span class="cback"></span>${albumN}/${POOL.length}<small>Album</small></button></header>
@@ -2099,16 +2166,36 @@ function renderRoad() {
     <p class="ver">Matchnight: The Card Game ${BUILD}</p>`;
   if ($('goBtn')) $('goBtn').addEventListener('click', startMatch);
   if ($('deckBtn')) $('deckBtn').addEventListener('click', showDeck);
-  if ($('albBtn')) $('albBtn').addEventListener('click', showAlbum);
+  if ($('albBtn')) $('albBtn').addEventListener('click', () => showAlbum());
   if (R.over) wireRunEnd();
   if ($('newRunBtn')) $('newRunBtn').addEventListener('click', () => { store.del(RUNKEY); R = null; renderPick(); show('pick'); });
 }
 // v0.1.18.0: the album, every card you ever picked; the ones still to find show as a face-down card
-function showAlbum() {
+// v0.1.58.0 (Kevin 25 Dec 2026, "Album: A + C"): the album gets three pages: the cards, the players you called up
+// (9 per nation, 126 in all) and a trophy shelf with one cup per nation you won the World Championship with.
+function cupSVG() { return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M10 4h20v10c0 8-4 14-10 15-6-1-10-7-10-15z" fill="currentColor"/><path d="M10 8H4c0 7 3 11 7 12M30 8h6c0 7-3 11-7 12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="17" y="29" width="6" height="8" fill="currentColor"/><rect x="11" y="37" width="18" height="7" rx="1.5" fill="currentColor"/></svg>`; }
+function showAlbum(page) {
   const have = new Set(ALBUM.cards), n = POOL.filter(k => have.has(k)).length;
-  const html = POOL.map((k, i) => have.has(k) ? `<div class="${cardClass(k)}" data-k="${k}">${cardInner(k)}</div>`
+  const play = NATIONS.filter(n => n.play), got = new Set(ALBUM.players || []), tr = ALBUM.trophies || {};
+  const pool = play.flatMap(nt => ['fw', 'mf', 'df'].flatMap(r => nt[r].slice(1, 4)));
+  const np = pool.filter(nm => got.has(nm)).length, nt = play.filter(x => tr[x.c]).length;
+  const cards = POOL.map((k, i) => have.has(k) ? `<div class="${cardClass(k)}" data-k="${k}">${cardInner(k)}</div>`
     : `<div class="cback miss" aria-label="Not found yet"><b>?</b><small>${String(i + 1).padStart(2, '0')}/${POOL.length}</small></div>`).join('');
-  modal(`<span class="ttl">Your album</span><p class="lead">${n} of ${POOL.length} cards found. Win matches to find the rest; every card you pick stays here.</p><div class="deckgrid albgrid">${html}</div>`, [{ label: 'Close', v: 0, go: true }]);
+  const players = play.map(nt => { const K = kitFor(nt), list = ['fw', 'mf', 'df'].flatMap(r => nt[r].slice(1, 4).map(nm => ({ r, nm }))), k = list.filter(x => got.has(x.nm)).length;
+    return `<div class="ap-nat"><div class="ap-h">${flagSVG(nt, 24, 16)}<b>${esc(nt.n)}</b><span>${k}/${list.length}</span></div><div class="ap-row">${list.map(({ r, nm }) => {
+      if (!got.has(nm)) return `<span class="ap miss" aria-label="Not called up yet"><i>?</i><small>${ROLE[r].pos}</small></span>`;
+      const pass = Object.keys(PASSIVE).find(q => PASSIVE[q].role === r && PASSIVE[q].tier === 1);
+      return `<span class="ap" style="${kitVars(K)}" title="${esc(nm)}">${art({ role: r, name: nm, pass, num: ROLE[r].num, look: lookFor(nm) }, K)}<small>${esc(shortName(nm))}</small></span>`; }).join('')}</div></div>`; }).join('');
+  const shelf = play.map(x => `<div class="cup${tr[x.c] ? ' won' : ''}" aria-label="${esc(x.n)}: ${tr[x.c] ? `won ${tr[x.c]} time${tr[x.c] > 1 ? 's' : ''}` : 'not won yet'}">${cupSVG()}<span class="cup-f">${flagSVG(x, 30, 20)}</span><small>${esc(sn(x))}${tr[x.c] > 1 ? ` ×${tr[x.c]}` : ''}</small></div>`).join('');
+  const P = [
+    ['cards', `Cards ${n}/${POOL.length}`, `<p class="lead">${n} of ${POOL.length} cards found. Win matches to find the rest; every card you pick stays here.</p><div class="deckgrid albgrid">${cards}</div>`],
+    ['players', `Players ${np}/${pool.length}`, `<p class="lead">${np} of ${pool.length} players called up. Every nation has 9 to find: call them up during a run.</p><div class="apgrid">${players}</div>`],
+    ['cups', `Trophies ${nt}/${play.length}`, `<p class="lead">${nt ? `${nt} of ${play.length} nations` : 'No trophies yet'}: win the World Championship with a nation to put its cup on the shelf.</p><div class="shelf">${shelf}</div>`]];
+  const cur = P.find(x => x[0] === page) ? page : 'cards';
+  modal(`<span class="ttl">Your album</span><div class="abtabs" role="tablist">${P.map(([k, l]) => `<button type="button" role="tab" class="abtab${k === cur ? ' on' : ''}" aria-selected="${k === cur}" data-p="${k}">${l}</button>`).join('')}</div>${P.map(([k, , h]) => `<div class="abpage" data-p="${k}"${k === cur ? '' : ' hidden'}>${h}</div>`).join('')}`,
+    [{ label: 'Close', v: 0, go: true }], { wire: (root) => root.querySelectorAll('.abtab').forEach(t => t.addEventListener('click', () => {
+      root.querySelectorAll('.abtab').forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
+      root.querySelectorAll('.abpage').forEach(pg => { pg.hidden = pg.dataset.p !== t.dataset.p; }); })) });
 }
 function showDeck() {
   const counts = {}; R.deck.forEach(k => counts[k] = (counts[k] || 0) + 1);
@@ -2129,6 +2216,9 @@ function startMatch() {
     US[r] = { ...squadPlayer(r), kit: K };
     const nm = op[r][0]; THEM[r] = { name: nm, short: shortName(nm), num: ROLE[r].onum, pos: ROLE[r].pos, zone: 2 - ROLE[r].zone, look: lookFor(nm), kit: KT };
   }
+  // v0.1.58.0 (review: Argentina's González against Chile's González read as one man): same surname on both teams -> their man gets his initial
+  for (const r of ['fw', 'mf', 'df']) if (Object.values(US).some(u => u.short === THEM[r].short)) THEM[r].short = THEM[r].name[0] + '. ' + THEM[r].short;
+  $('feed').innerHTML = '';
   KEEPER = op.df[3] || op.mf[3] || 'the keeper';
   // how strong they are: Germany in v0.0.2.0 (0.88) is the baseline
   const s = op.s + (R.stage === STAGES.length - 1 ? .03 : 0);
@@ -2162,7 +2252,12 @@ function gain(n, quiet) {
   if (got > 0 && !quiet) { floatAt(`+${got}`); S.flash = ['flash', before, S.mom]; }
 }
 function spend(n) { if (!n) return; const before = S.mom; S.mom -= n; floatAt(`−${n}`, true); S.flash = ['spend', S.mom, before]; }
-function say(txt, goal) { $('sayText').innerHTML = txt; $('say').classList.toggle('loud', !!goal); }
+// v0.1.58.0 (review: empty corner on laptops): what was said before slides into a short match log under the commentary (laptops only)
+function say(txt, goal) {
+  const st = $('sayText'), f = $('feed'), was = st.innerHTML;
+  if (f && was && was !== txt) { const li = document.createElement('li'); li.innerHTML = was; if ($('say').classList.contains('loud')) li.className = 'goal'; f.prepend(li); while (f.children.length > 8) f.lastChild.remove(); }
+  st.innerHTML = txt; $('say').classList.toggle('loud', !!goal);
+}
 function minute() { return `${(S.phase - 1) * 15 + 1 + Math.floor(Math.random() * 14)}'`; }
 
 // v0.1.28.0 (Kevin: "scores are often the same", runs were mostly 1-0): every opponent shot is 1 in 10 better, see startMatch
@@ -2696,7 +2791,9 @@ async function playerPick(tier) {
     const p = { role: o.role, name: o.name, short: shortName(o.name), num: ROLE[o.role].num, pos: ROLE[o.role].pos, look: lookFor(o.name), pass: o.pass };
     return `<button type="button" class="pcd ${tier === 2 ? 'legend' : 'rare'}" data-i="${i}" style="${kitVars(K)}">${playerCard(p, K, { extra: `<span class="pcd-out">In for ${esc(shortName(R.squad[o.role].name))}</span>` })}</button>`; }).join('')}</div>`;
   const i = await modal(html, [], { cls: 'comic', wire: (root, done) => root.querySelectorAll('.pcards .pcd').forEach(b => b.addEventListener('click', () => done(+b.dataset.i))) });
-  const o = opts[i]; R.squad[o.role] = { name: o.name, pass: o.pass }; R.bench[o.role]++; saveAll();
+  const o = opts[i]; R.squad[o.role] = { name: o.name, pass: o.pass }; R.bench[o.role]++;
+  ALBUM.players = ALBUM.players || []; if (!ALBUM.players.includes(o.name)) ALBUM.players.push(o.name); // v0.1.58.0: the album's players page
+  saveAll();
   await burst(tier === 2 ? 'Legend!' : 'Called up!', '', shortName(o.name), true);
 }
 async function fullTime() {
@@ -2900,7 +2997,7 @@ async function shootout() {
   };
   const ask = (q, labels) => new Promise(res => {
     $('soAsk').textContent = q;
-    $('soBtns').innerHTML = labels.map((l, i) => `<button class="btn ${i === 1 ? '' : 'go'}" type="button" data-i="${i}">${l}</button>`).join('');
+    $('soBtns').innerHTML = labels.map((l, i) => `<button class="btn go" type="button" data-i="${i}">${l}</button>`).join('');
     const pickIt = (i) => { $('soBtns').innerHTML = ''; $('soAsk').textContent = ''; scene.classList.remove('aim'); $('soZones').onclick = null; res(i); };
     $('soBtns').querySelectorAll('button').forEach(b => b.addEventListener('click', () => pickIt(+b.dataset.i)));
     scene.classList.add('aim'); $('soZones').onclick = (e) => { const z = e.target.closest('i[data-i]'); if (z) pickIt(+z.dataset.i); };
@@ -3209,7 +3306,7 @@ function introButtons() {
 }
 $('ver').textContent = `Matchnight: The Card Game ${BUILD}`;
 // v0.1.25.0: the latest update, by name (change it with every new feature update)
-const UPDATE = { name: 'The Quick Kick-off update', line: 'the game opens much faster on mobile data, and fits small phones better' };
+const UPDATE = { name: 'The Finish Line update', line: 'the road shows how far the final is, tap a card to see it big, and the album has players and trophies' };
 $('introNew').innerHTML = `<span>Just updated</span><b>${UPDATE.name}</b>: ${UPDATE.line}.`;
 $('wlQuick').href = WAITLIST_URL;
 $('credit').innerHTML = `A free promo game set in the world of Matchnight. Version <b>${BUILD.replace(/^v/, '')}</b>. Small club. Big nights.`;
@@ -3358,7 +3455,9 @@ const SFX = (() => {
   const ooh = () => pf('crowd_ooh') || noise(.9, { f: 750, fTo: 420, q: 2.2, v: .3, a: .15 });
   const groan = () => pf('crowd_groan') || noise(1.3, { f: 520, fTo: 240, q: 1.6, v: .3, a: .2 });
   return {
-    unlock: () => { const a = ctx(); if (a && !pre) { pre = true; for (const id in FILES) FILES[id].forEach(load); } },
+    unlock: () => { const a = ctx(); if (a && !pre) { pre = true; const all = () => { for (const id in FILES) FILES[id].forEach(load); };
+      // v0.1.58.0: the sounds wait for the nation-pick faces, so they don't take the slow connection first
+      Promise.race([PICKWARM, sleep(6000)]).then(all, all); } },
     play: pf, has: id => (FILES[id] || []).some(f => bufs.has(f)),
     whoosh: (low) => noise(.3, { f: low ? 300 : 500, fTo: low ? 1200 : 2600, q: 1.4, v: .22, a: .12 }),
     tick: () => tone(1500, .035, { type: 'square', v: .035 }),
@@ -3418,7 +3517,17 @@ function soundButton() {
 soundButton();
 // v0.1.57.0: on the site the paintings are separate files (build.py fills PREFETCH); fetch them once the start screen is up
 const PREFETCH = ["art/bfacea.webp", "art/bfaceb.webp", "art/bfacec.webp", "art/bfaced.webp", "art/block.webp", "art/chip.webp", "art/finish.webp", "art/freekick.webp", "art/header.webp", "art/holdup.webp", "art/intercept.webp", "art/kdive.webp", "art/klift.webp", "art/kmedal.webp", "art/kout.webp", "art/kready.webp", "art/longball.webp", "art/onetwo.webp", "art/overhead.webp", "art/overlap.webp", "art/pass.webp", "art/pdeadly.webp", "art/penalty.webp", "art/pengine.webp", "art/pironwall.webp", "art/pmaestro.webp", "art/prock.webp", "art/psharp.webp", "art/rabona.webp", "art/shield.webp", "art/slide.webp", "art/stadium.webp", "art/switch.webp", "art/tackle.webp", "art/teamtalk.webp", "art/through.webp", "art/thunder.webp", "art/trap.webp", "art/var.webp", "art/wall.webp"];
-addEventListener('load', () => setTimeout(() => PREFETCH.forEach((u, i) => setTimeout(() => { const im = new Image(); im.src = u; }, i * 50)), 400));
+var PICKWARM = Promise.resolve();
+// v0.1.58.0: first the 42 small faces of the nation-pick screen (and their kit colours), only then the rest
+function warmPick() {
+  const w = [];
+  NATIONS.filter(n => n.play).forEach(n => { const K = kitFor(n);
+    ['mf', 'df', 'fw'].forEach(r => { art({ role: r, name: n[r][0], num: ROLE[r].num, look: lookFor(n[r][0]) }, K, true); }); });
+  Object.keys(PTIMG).forEach(k => { if (/@s$/.test(k)) w.push(PTIMG[k]); });
+  return Promise.all(w);
+}
+addEventListener('load', () => setTimeout(() => { const go = () => PREFETCH.forEach((u, i) => setTimeout(() => { const im = new Image(); im.src = u; }, i * 50));
+  PICKWARM = warmPick(); Promise.race([PICKWARM, sleep(8000)]).then(go, go); }, 150));
 
 // which sound goes with which big moment (the shouts all go through burst())
 // v0.1.49.0: a player's third goal in a match gets a hat-trick call, a goal in the last phase that puts a side ahead from level
@@ -3493,6 +3602,31 @@ document.addEventListener('pointermove', (e) => { if (zStart && Math.hypot(e.cli
 for (const ev of ['pointerup', 'pointercancel', 'blur']) (ev === 'blur' ? window : document).addEventListener(ev, () => { clearTimeout(zTimer); zStart = null; closeZoom(); }, true);
 document.addEventListener('click', (e) => { if (zEatClick) { zEatClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest(ZSEL)) e.preventDefault(); }, true);
+
+// ---- v0.1.58.0 (Kevin 25 Dec 2026, review: hand cards overlap and are hard to read on phone, picked "Tap card to enlarge"):
+// the first tap on a hand card shows it big with its full text. Tap the big card or Play to play it; tap anywhere else to put it back.
+function closePeek() { const z = $('peekRoot'); if (z) { z.remove(); return true; } return false; }
+function openPeek(c) {
+  closePeek(); const d = DEF[c.key]; if (!d) return;
+  const tag = need(c), note = tag && !d.react ? whyText(c, tag) : '';
+  const who = d.o === 'team' || d.o === 'set' ? '' : (US[d.o] ? esc(US[d.o].short) + ' ' : '');
+  const w = document.createElement('div'); w.className = 'zoomwrap peek'; w.id = 'peekRoot';
+  w.innerHTML = `<div class="${cardClass(c.key)} cast zoom" role="button" aria-label="Play ${esc(d.n)}">${cardInner(c.key)}</div><div class="zcap"><b>${d.n}</b><br>${who}${d.t}${note ? `<span class="why">${note}</span>` : ''}`
+    + `<span class="pk-row"><button type="button" class="btn" data-x="back">Back</button><button type="button" class="btn go" data-x="play"${tag ? ' disabled' : ''}>Play</button></span></div>`;
+  w.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const go = e.target.closest('[data-x="play"], .cast');
+    if (go && !need(c) && !S.busy && !S.over) { closePeek(); play(c); return; }
+    if (go) { const k = w.querySelector('.cast'); k.classList.remove('nope'); void k.offsetWidth; k.classList.add('nope'); return; }
+    closePeek(); render();
+  });
+  document.body.appendChild(w); SFX.whoosh(); w.querySelector('[data-x="play"]:not([disabled])')?.focus({ preventScroll: true });
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && closePeek()) render(); });
+const _tapPeek = tap; tap = function (c, el) {
+  const was = S.sel; _tapPeek(c, el);
+  if (!S.busy && !S.over && !S.swap && S.sel === c.id && was !== c.id && !S.spWait) openPeek(c);
+};
 
 // ---- guided first match: one short tip per phase, only in someone's very first match ----
 let coachOn = false;
