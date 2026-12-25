@@ -579,7 +579,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 .vs-stars .stars { font-size: 12px; }
 .gorow { display: grid; justify-items: center; }
 .gorow .btn { font-size: 22px; padding: 12px 28px; }
-/* the road so far: 8 stops */
+/* the road so far: 10 stops */
 .road { list-style: none; margin: 0; padding: 18px 2px 0; display: grid; grid-template-columns: repeat(10, 1fr); position: relative; }
 .road::before { content: ''; position: absolute; left: 6%; right: 6%; top: 41px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--steel) 0 8px, transparent 8px 13px); }
 .rn { position: relative; display: grid; justify-items: center; gap: 3px; font-family: var(--display); font-weight: 800; text-transform: uppercase; }
@@ -1524,7 +1524,7 @@ button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
 <script>
 (() => {
 'use strict';
-const BUILD = 'v0.1.58.5';
+const BUILD = 'v0.1.59.0';
 const NATIONS = [{"c":"ARG","n":"Argentina","s":0.95,"r":2,"cf":"SAM","f":["h3","#74acdf","#f4f4f4","#74acdf"],"k":["#74acdf","#f4f4f4"],"fw":["Rodrigo Bianchi","Gonzalo Ortiz","Joaquín Paredes","Germán Romero"],"mf":["Franco López","Federico Rodríguez","Bautista Medina","Matías Pérez"],"df":["Julián González","Leandro Ruiz","Emiliano Acosta","Thiago Giménez"],"play":1},{"c":"ESP","n":"Spain","s":0.96,"r":1,"cf":"EUR","f":["h3","#c60b1e","#ffc400","#c60b1e"],"k":["#c60b1e","#ffc400"],"fw":["Sergio Guerrero","Mikel Blanco","Aitor Ibarra","Ander Pascual"],"mf":["Pau Cruz","Álvaro Hidalgo","Álvaro Prieto","Jon Morales"],"df":["Iván Carrasco","Jorge Gómez","Álvaro Martínez","Pau Navarro"],"play":1},{"c":"FRA","n":"France","s":0.93,"r":3,"cf":"EUR","f":["v3","#002395","#f4f4f4","#ed2939"],"k":["#1f3a93","#f4f4f4"],"fw":["Youssef Robin","Loïc Girard","Rayan Morin","Antoine Roux"],"mf":["Étienne Rousseau","Damien Duval","Adrien Fontaine","Bastien Delorme"],"df":["Killian Lambert","Jérémy Barbier","Alexandre Traoré","Antoine Mercier"],"play":1},{"c":"BRA","n":"Brazil","s":0.89,"r":6,"cf":"SAM","f":["disc","#009c3b","#ffdf00"],"k":["#009c3b","#ffdf00"],"fw":["Vinícius Rodrigues","Yuri Lima","Bruno Monteiro","Renan Gomes"],"mf":["Douglas da Mata","Pedro Correia","Rafael Moreira","Murilo Silva"],"df":["Leandro Campos","Jefferson Fonseca","Éder Ferreira","Caio Cavalcanti"],"play":1},{"c":"ENG","n":"England","s":0.93,"r":4,"cf":"EUR","f":["plus","#f4f4f4","#ce1124"],"k":["#f4f4f4","#ce1124"],"fw":["Will Wilde","Louie Pickering","Reece Parr","Shaun Hutton"],"mf":["Nathan Lees","Jake Pilling","Aaron Heslop","Reece Hollis"],"df":["George Bolton","Scott Clayton","Morgan Tate","Shaun Aldridge"],"play":1},{"c":"POR","n":"Portugal","s":0.91,"r":5,"cf":"EUR","f":["v2","#006600","#ff0000"],"k":["#b3122e","#0b7a3b"],"fw":["Nuno Teixeira","Rafael Tavares","Nuno Lourenço","Rui Ramos"],"mf":["Bernardo Gonçalves","Nuno Soares","Renato Araújo","Danilo Rodrigues"],"df":["Bernardo Castro","Miguel Machado","Hugo Matos","Gonçalo Almeida"]},{"c":"NED","n":"Netherlands","s":0.86,"r":9,"cf":"EUR","f":["h3","#ae1c28","#f4f4f4","#21468b"],"k":["#f36c21","#1b1b1b"],"fw":["Sem de Groot","Joris Mulder","Stijn van der Veen","Thijs van der Linden"],"mf":["Quincy van Vliet","Ricardo van der Meer","Sem Hendriks","Stijn Smit"],"df":["Floris de Haan","Sem Postma","Tim Bakker","Jurgen Visser"]},{"c":"GER","n":"Germany","s":0.85,"r":11,"cf":"EUR","f":["h3","#1b1b1b","#dd0000","#ffce00"],"k":["#f4f4f4","#1b1b1b"],"fw":["Florian Günther","Timo Kaiser","Nils Krause","Mats Schmitt"],"mf":["Finn Baumann","Robin König","Tim Vogel","Florian Schmid"],"df":["Felix Schneider","Malte Herrmann","Finn Maier","Moritz Walter"],"play":1},{"c":"BEL","n":"Belgium","s":0.88,"r":8,"cf":"EUR","f":["v3","#1b1b1b","#fdda24","#ef3340"],"k":["#d01c1f","#fdda24"],"fw":["Ruben Van Damme","Ruben Verhaegen","Jens Bastiaens","Mathias Cools"],"mf":["Pieter Claessens","Milan Pauwels","Louis Renard","Arnaud Vervoort"],"df":["Jarne Van Hecke","Youri Smets","Wout Maes","Youri Claes"],"play":1},{"c":"ITA","n":"Italy","s":0.81,"r":14,"cf":"EUR","f":["v3","#009246","#f4f4f4","#ce2b37"],"k":["#1f5fbf","#f4f4f4"],"fw":["Michele Gatti","Davide Marini","Simone Grasso","Federico De Luca"],"mf":["Nicolò Russo","Leonardo Pellegrini","Edoardo Rizzo","Alberto Conti"],"df":["Luca Ferrara","Vincenzo Sala","Riccardo Caruso","Marco Valentini"],"play":1},{"c":"MAR","n":"Morocco","s":0.88,"r":7,"cf":"AFR","f":["disc","#c1272d","#006233"],"k":["#c1272d","#006233"],"fw":["Oussama Chaouki","Hamza Cherif","Achraf Toumi","Adel Bouzid"],"mf":["Oussama Bennani","Anas Tazi","Yassine Mansouri","Zakaria Idrissi"],"df":["Youssef Khalil","Ilyas Ziani","Ayoub Lahlou","Walid Hamdi"],"play":1},{"c":"CRO","n":"Croatia","s":0.8,"r":15,"cf":"EUR","f":["h3","#ff0000","#f4f4f4","#171796"],"k":["#ff0000","#f4f4f4"],"fw":["Filip Wójcik"],"mf":["Ivan Babić"],"df":["Kamil Jovanović"]},{"c":"COL","n":"Colombia","s":0.86,"r":10,"cf":"SAM","f":["h3","#fcd116","#003893","#ce1126"],"k":["#fcd116","#003893"],"fw":["Diego Aguilar"],"mf":["Wilmer Cárdenas"],"df":["Érick Martínez"]},{"c":"URU","n":"Uruguay","s":0.77,"r":20,"cf":"SAM","f":["h3","#f4f4f4","#0038a8","#f4f4f4"],"k":["#0038a8","#f4f4f4"],"fw":["Joaquín González"],"mf":["Agustín Álvarez"],"df":["Julián Romero"]},{"c":"JPN","n":"Japan","s":0.78,"r":17,"cf":"ASI","f":["disc","#f4f4f4","#bc002d"],"k":["#bc002d","#f4f4f4"],"fw":["Sota Kobayashi","Hiroki Matsumoto","Ryo Yamamoto","Haruto Ogawa"],"mf":["Takumi Shimizu","Kenta Hayashi","Kaito Inoue","Yuya Ikeda"],"df":["Kohei Kimura","Yuki Ito","Shota Sato","Daiki Kato"],"play":1},{"c":"SEN","n":"Senegal","s":0.78,"r":18,"cf":"AFR","f":["v3","#00853f","#fdef42","#e31b23"],"k":["#00853f","#fdef42"],"fw":["Ibrahim Balogun","Cheikh Diop","Moussa Sarr","Idrissa Camara"],"mf":["Bakary Okeke","Ousmane Ndiaye","Abdoulaye Sow","Seydou Gueye"],"df":["Serge Boateng","Lamine Cissé","Victor Coulibaly","Mamadou Touré"],"play":1},{"c":"SUI","n":"Switzerland","s":0.84,"r":12,"cf":"EUR","f":["plus","#d52b1e","#f4f4f4"],"k":["#d52b1e","#f4f4f4"],"fw":["Timo Klein"],"mf":["Kai Lang"],"df":["Timo Richter"]},{"c":"DEN","n":"Denmark","s":0.77,"r":21,"cf":"EUR","f":["cross","#c8102e","#f4f4f4"],"k":["#c8102e","#f4f4f4"],"fw":["Gustav Andersen"],"mf":["Oliver Lund"],"df":["Oliver Østergaard"]},{"c":"USA","n":"United States","s":0.79,"r":16,"cf":"NAM","f":["h3","#b22234","#f4f4f4","#3c3b6e"],"k":["#b22234","#f4f4f4"],"fw":["Tyler Scott"],"mf":["Gavin Wilson"],"df":["Logan Mitchell"]},{"c":"AUT","n":"Austria","s":0.76,"r":22,"cf":"EUR","f":["h3","#ed2939","#f4f4f4","#ed2939"],"k":["#ed2939","#f4f4f4"],"fw":["Marvin Winkler"],"mf":["Christoph Bauer"],"df":["Sebastian Huber"]},{"c":"MEX","n":"Mexico","s":0.82,"r":13,"cf":"NAM","f":["v3","#006847","#f4f4f4","#ce1126"],"k":["#006847","#f4f4f4"],"fw":["Rodrigo Ramos","Raúl Saldaña","José Olvera","Jesús Jaramillo"],"mf":["Jorge Ramírez","Mauricio Villalobos","Miguel Zamora","Uriel Valenzuela"],"df":["Rogelio Pérez","Luis Arreola","Érick López","Carlos Urías"],"play":1},{"c":"ECU","n":"Ecuador","s":0.74,"r":24,"cf":"SAM","f":["h3","#ffd100","#0072ce","#ef3340"],"k":["#ffd100","#0072ce"],"fw":["José Arreola"],"mf":["José Vázquez"],"df":["Byron Cotacachi"]},{"c":"TUR","n":"Turkey","s":0.7,"r":33,"cf":"EUR","f":["disc","#e30a17","#f4f4f4"],"k":["#e30a17","#f4f4f4"],"fw":["Emre Arslan"],"mf":["Arda Yılmaz"],"df":["Kaan Doğan"]},{"c":"IRN","n":"Iran","s":0.75,"r":23,"cf":"ASI","f":["h3","#239f40","#f4f4f4","#da0000"],"k":["#239f40","#f4f4f4"],"fw":["Omid Ghasemi"],"mf":["Amir Moradi"],"df":["Mohammad Tehrani"]},{"c":"KOR","n":"South Korea","s":0.72,"r":30,"cf":"ASI","f":["disc","#f4f4f4","#0047a0"],"k":["#0047a0","#f4f4f4"],"fw":["Jae-won Lee"],"mf":["Ha-jun Jung"],"df":["Seung-ho Han"]},{"c":"UKR","n":"Ukraine","s":0.7,"r":36,"cf":"EUR","f":["h2","#0057b7","#ffd700"],"k":["#0057b7","#ffd700"],"fw":["Luka Novotný"],"mf":["Lukáš Kamiński"],"df":["Ondřej Pavlović"]},{"c":"NOR","n":"Norway","s":0.78,"r":19,"cf":"EUR","f":["cross","#ba0c2f","#f4f4f4","#00205b"],"k":["#ba0c2f","#f4f4f4"],"fw":["Emil Andersen"],"mf":["Ole Johansen"],"df":["Anton Andersson"]},{"c":"CAN","n":"Canada","s":0.74,"r":25,"cf":"NAM","f":["v3","#ff0000","#f4f4f4","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Tanner Taylor","Gavin Harris","Josh Mitchell","Austin Thompson"],"mf":["Noah Clark","Mason Thibodeau","Chase White","Jordan Adams"],"df":["Owen Kowalchuk","Ethan Young","Drew Davis","Christian Brown"],"play":1},{"c":"POL","n":"Poland","s":0.69,"r":38,"cf":"EUR","f":["h2","#f4f4f4","#dc143c"],"k":["#dc143c","#f4f4f4"],"fw":["Tomáš Grabowski"],"mf":["Dušan Krawczyk"],"df":["Kamil Horvat"]},{"c":"RUS","n":"Russia","s":0.7,"r":35,"cf":"EUR","f":["h3","#f4f4f4","#0039a6","#d52b1e"],"k":["#f4f4f4","#d52b1e"],"fw":["Artyom Belov"],"mf":["Kirill Zaitsev"],"df":["Denis Orlov"]},{"c":"WAL","n":"Wales","s":0.68,"r":41,"cf":"EUR","f":["h2","#f4f4f4","#00b140"],"k":["#00b140","#f4f4f4"],"fw":["Dafydd Bowen"],"mf":["Cai Lewis"],"df":["Rhodri Llewellyn"]},{"c":"EGY","n":"Egypt","s":0.73,"r":26,"cf":"AFR","f":["h3","#ce1126","#f4f4f4","#1b1b1b"],"k":["#ce1126","#f4f4f4"],"fw":["Youssef Saidi"],"mf":["Amine El Amrani"],"df":["Oussama Fassi"]},{"c":"SCO","n":"Scotland","s":0.66,"r":44,"cf":"EUR","f":["diag","#005eb8","#f4f4f4"],"k":["#005eb8","#f4f4f4"],"fw":["Rory Galbraith"],"mf":["Jamie Hamilton"],"df":["Euan McLeish"]},{"c":"SRB","n":"Serbia","s":0.66,"r":46,"cf":"EUR","f":["h3","#c6363c","#0c4076","#f4f4f4"],"k":["#c6363c","#0c4076"],"fw":["Ondřej Vuković"],"mf":["Aleksandar Horvat"],"df":["Nikola Kowalski"]},{"c":"ALG","n":"Algeria","s":0.71,"r":32,"cf":"AFR","f":["v2","#006633","#f4f4f4"],"k":["#006633","#f4f4f4"],"fw":["Walid Idrissi"],"mf":["Mehdi Bouzid"],"df":["Achraf Saidi"]},{"c":"CIV","n":"Ivory Coast","s":0.73,"r":28,"cf":"AFR","f":["v3","#f77f00","#f4f4f4","#009e60"],"k":["#f77f00","#f4f4f4"],"fw":["Mamadou Traoré"],"mf":["Serge Sow"],"df":["Junior Coulibaly"]},{"c":"AUS","n":"Australia","s":0.73,"r":27,"cf":"ASI","f":["disc","#012169","#f4f4f4"],"k":["#012169","#f4f4f4"],"fw":["Nathaniel Hughes"],"mf":["Bailey Wilson"],"df":["Lachlan Tonkin"]},{"c":"HUN","n":"Hungary","s":0.7,"r":37,"cf":"EUR","f":["h3","#ce2939","#f4f4f4","#477050"],"k":["#ce2939","#f4f4f4"],"fw":["Péter Lakatos"],"mf":["Zalán Kovács"],"df":["Barnabás Fekete"]},{"c":"NGA","n":"Nigeria","s":0.72,"r":29,"cf":"AFR","f":["v3","#008751","#f4f4f4","#008751"],"k":["#008751","#f4f4f4"],"fw":["Femi Touré"],"mf":["Cheikh Nwosu"],"df":["Kofi Balogun"]},{"c":"CZE","n":"Czechia","s":0.63,"r":53,"cf":"EUR","f":["tri","#f4f4f4","#d7141a","#11457e"],"k":["#d7141a","#f4f4f4"],"fw":["Goran Babić"],"mf":["Tomáš Petrović"],"df":["Bartosz Kovačević"]},{"c":"SWE","n":"Sweden","s":0.7,"r":34,"cf":"EUR","f":["cross","#006aa7","#fecc00"],"k":["#006aa7","#fecc00"],"fw":["Anton Nyberg"],"mf":["Erik Olsen"],"df":["Frederik Lund"]},{"c":"PAR","n":"Paraguay","s":0.71,"r":31,"cf":"SAM","f":["h3","#d52b1e","#f4f4f4","#0038a8"],"k":["#d52b1e","#f4f4f4"],"fw":["Julián Rojas"],"mf":["Ezequiel Cabral"],"df":["Santiago Ledesma"]},{"c":"SVK","n":"Slovakia","s":0.65,"r":47,"cf":"EUR","f":["h3","#f4f4f4","#0b4ea2","#ee1c25"],"k":["#0b4ea2","#f4f4f4"],"fw":["Ivan Petrović"],"mf":["Mateusz Pavlović"],"df":["Aleksandar Wiśniewski"]},{"c":"GRE","n":"Greece","s":0.68,"r":40,"cf":"EUR","f":["h3","#0d5eaf","#f4f4f4","#0d5eaf"],"k":["#0d5eaf","#f4f4f4"],"fw":["Petros Vlachos"],"mf":["Thanasis Alexiou"],"df":["Thanasis Pappas"]},{"c":"PAN","n":"Panama","s":0.66,"r":45,"cf":"NAM","f":["h2","#f4f4f4","#da121a"],"k":["#da121a","#f4f4f4"],"fw":["Luis Martínez"],"mf":["Mauricio Padilla"],"df":["Rodrigo Villalobos"]},{"c":"TUN","n":"Tunisia","s":0.62,"r":64,"cf":"AFR","f":["disc","#e70013","#f4f4f4"],"k":["#e70013","#f4f4f4"],"fw":["Walid Fassi"],"mf":["Bilal Lahlou"],"df":["Rachid Mansouri"]},{"c":"ROU","n":"Romania","s":0.62,"r":58,"cf":"EUR","f":["v3","#002b7f","#fcd116","#ce1126"],"k":["#002b7f","#fcd116"],"fw":["Valentin Rusu"],"mf":["Bogdan Munteanu"],"df":["Marius Ionescu"]},{"c":"PER","n":"Peru","s":0.63,"r":52,"cf":"SAM","f":["v3","#d91023","#f4f4f4","#d91023"],"k":["#d91023","#f4f4f4"],"fw":["Mauricio Elizondo"],"mf":["Juan Cárdenas"],"df":["Carlos Lozano"]},{"c":"CMR","n":"Cameroon","s":0.68,"r":42,"cf":"AFR","f":["v3","#007a5e","#ce1126","#fcd116"],"k":["#007a5e","#ce1126"],"fw":["Tunde Nkemelu"],"mf":["Obinna Okafor"],"df":["Ibrahim Cissé"]},{"c":"SVN","n":"Slovenia","s":0.64,"r":49,"cf":"EUR","f":["h3","#f4f4f4","#0000ff","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Bartosz Nikolić"],"mf":["Dominik Knežević"],"df":["Nikola Kovačević"]},{"c":"CHI","n":"Chile","s":0.63,"r":51,"cf":"SAM","f":["tri","#f4f4f4","#d52b1e","#0039a6"],"k":["#d52b1e","#f4f4f4"],"fw":["Emiliano González"],"mf":["Agustín Giménez"],"df":["Ignacio Ortiz"]},{"c":"MLI","n":"Mali","s":0.66,"r":43,"cf":"AFR","f":["v3","#14b53a","#fcd116","#ce1126"],"k":["#14b53a","#fcd116"],"fw":["Seydou Camara"],"mf":["Kwame Owusu"],"df":["Babajide Asante"]},{"c":"COD","n":"DR Congo","s":0.69,"r":39,"cf":"AFR","f":["diag","#007fff","#ce1021"],"k":["#007fff","#ce1021"],"fw":["Kofi Camara"],"mf":["Ikechukwu Boateng"],"df":["Kwame Cissé"]},{"c":"UZB","n":"Uzbekistan","s":0.62,"r":60,"cf":"ASI","f":["h3","#0099b5","#f4f4f4","#1eb53a"],"k":["#0099b5","#f4f4f4"],"fw":["Otabek Zhaksylykov"],"mf":["Ulugbek Sadykov"],"df":["Azamat Rakhimov"]},{"c":"IRL","n":"Republic of Ireland","s":0.63,"r":56,"cf":"EUR","f":["v3","#169b62","#f4f4f4","#ff883e"],"k":["#169b62","#f4f4f4"],"fw":["Niall Kavanagh"],"mf":["Cian Kearney"],"df":["Ciaran Byrne"]},{"c":"VEN","n":"Venezuela","s":0.63,"r":50,"cf":"SAM","f":["h3","#ffcc00","#00247d","#cf142b"],"k":["#ffcc00","#00247d"],"fw":["Érick Aguilar"],"mf":["Yorman Echenagucia"],"df":["José Romo"]},{"c":"RSA","n":"South Africa","s":0.64,"r":48,"cf":"AFR","f":["tri","#de3831","#002395","#007a4d"],"k":["#de3831","#002395"],"fw":["Chisomo Ncube"],"mf":["Lyle Masilela"],"df":["Neo Zulu"]},{"c":"CHN","n":"China","s":0.5,"r":95,"cf":"ASI","f":["disc","#de2910","#ffde00"],"k":["#de2910","#ffde00"],"fw":["Bin Zhao","Peng Sun","Xin He","Zihao Guo"],"mf":["Tao Huang","Ming Han","Shuai Deng","Tianyu Zhu"],"df":["Zhen Ma","Jie Feng","Feng Tang","Wei Luo"],"play":1}];
 const NAT = Object.fromEntries(NATIONS.map(n => [n.c, n]));
 const SHORTN = { 'Republic of Ireland': 'Ireland', 'United States': 'USA', 'South Africa': 'S. Africa' };
@@ -1796,26 +1796,26 @@ const DEF = {
   pass:    { n: 'Short pass', k: 'Build-up', r: 'common', c: 0, z: [0, 1], need: 'you', o: 'mf', fx: ['Ball up 1 zone', `+1${L}`], t: 'plays it short: the ball goes <b>one zone up</b>, and you get <b>+1 Momentum</b>.' },
   switch:  { n: 'Switch play', k: 'Build-up', r: 'common', c: 0, z: [1], need: 'you', o: 'mf', fx: [`+1${L}`, 'Draw 1'], t: 'switches play: <b>+1 Momentum</b> and you <b>draw a card</b>.' },
   through: { n: 'Through ball', k: 'Big moment', r: 'rare', c: 2, z: [1], need: 'you', o: 'mf', fx: ['To their box', 'Shot +2'], t: 'threads it through: the ball goes straight into <b>their box</b>, next shot <b>+2 in 10</b>.' },
-  tackle:  { n: 'Sliding tackle', k: 'Defend', r: 'common', c: 0, z: [0, 1], need: 'them', o: 'df', fx: ['Win the ball', '6 in 10', 'Foul 2 in 10'], t: 'slides in: <b>6 in 10</b> he wins it (+1 Momentum), 2 in 10 they skip past, 2 in 10 it’s a <b>foul + yellow</b>.' },
-  block:   { n: 'Block', k: 'Defend', r: 'common', c: 0, z: [0, 1], need: 'them', o: 'df', fx: ['Their shot', '−3', `+1${L}`], t: 'gets in the way: their next shot is <b>3 in 10 less</b>, and you get <b>+1 Momentum</b>.' },
-  slide:   { n: 'Last-ditch slide', k: 'Big moment', r: 'rare', c: 3, z: [0], need: 'them', o: 'df', foul: 1, burst: 'CRUNCH!', fx: ['Win the ball', '10 in 10', 'Red card 1 in 10'], t: 'goes all in: he <b>always wins the ball</b>, but <b>1 in 10</b> it’s a straight red.' },
+  tackle:  { n: 'Sliding tackle', k: 'Defend', r: 'common', c: 0, z: [0, 1], need: 'them', o: 'df', fx: ['Win the ball', '6 in 10', 'Foul 2 in 10'], t: 'slides in: <b>6 in 10</b> he wins it (+1 Momentum), 2 in 10 they skip past, 2 in 10 it’s a <b>foul + yellow</b> (in your box: a penalty).' },
+  block:   { n: 'Block', k: 'Defend', r: 'common', c: 0, z: [0, 1], need: 'them', o: 'df', fx: ['Their shot', '−3', `+1${L}`], t: 'gets in the way: their next shot this phase is <b>3 in 10 less</b> (penalties too), and you get <b>+1 Momentum</b>.' },
+  slide:   { n: 'Last-ditch slide', k: 'Big moment', r: 'rare', c: 3, z: [0], need: 'them', o: 'df', foul: 1, burst: 'CRUNCH!', fx: ['Win the ball', '10 in 10', 'Red card 1 in 10'], t: 'goes all in: he <b>always wins the ball</b>, but <b>1 in 10</b> it’s a straight red and, in your box, a penalty.' },
   finish:  { n: 'Placed finish', k: 'Shot', r: 'common', c: 0, z: [2], need: 'you', o: 'fw', ch: { 2: 5 }, fx: ['Shoot', '5 in 10'], t: 'picks his spot: from their box, <b>5 in 10</b> go in.' },
   holdup:  { n: 'Hold-up play', k: 'Build-up', r: 'common', c: 0, z: [1, 2], need: 'you', o: 'fw', fx: [`+2${L}`, 'Keep it', 'They can’t press'], t: 'shields the ball: <b>+2 Momentum</b>, and they <b>can’t press</b> you this phase.' },
   thunder: { n: 'Thunderbolt', k: 'Big moment', r: 'rare', c: 3, z: [1, 2], need: 'you', o: 'fw', ch: { 1: 3, 2: 7 }, burst: 'THWACK!', fx: ['Shoot', '7 in 10', 'Midfield 3 in 10'], t: 'leathers it: <b>7 in 10</b> go in from their box, <b>3 in 10</b> from midfield.' },
-  var:     { n: 'VAR check', k: 'Team', r: 'rare', c: 2, z: [0, 1, 2], need: 'any', o: 'team', react: true, fx: ['Cancel a goal', 'or a red', 'Works 1 in 2'], t: 'You don’t play this one. When they score or you get a red, you can ask for a review: <b>1 in 2</b> it’s overturned (costs 2 Momentum).' },
+  var:     { n: 'VAR check', k: 'Team', r: 'rare', c: 2, z: [0, 1, 2], need: 'any', o: 'team', react: true, fx: ['Cancel a goal', 'or a red', 'Works 1 in 2'], t: 'You don’t play this one. Keep it in hand: when they score or you get a red <b>and you have 2 Momentum</b>, you can ask for a review. <b>1 in 2</b> it’s overturned.' },
   // new cards to unlock
   onetwo:  { n: 'One-two', k: 'Build-up', r: 'common', c: 0, z: [0, 1], need: 'you', o: 'mf', fx: ['Ball up 1 zone', 'Draw 1'], t: 'plays a one-two: the ball goes <b>one zone up</b> and you <b>draw a card</b>.' },
   longball:{ n: 'Long ball', k: 'Build-up', r: 'common', c: 1, z: [0], need: 'you', o: 'df', fx: ['Your box to', 'Their box'], t: 'hits it long: the ball flies from <b>your box</b> straight into <b>their box</b>.' },
   intercept:{ n: 'Interception', k: 'Defend', r: 'common', c: 0, z: [1, 2], need: 'them', o: 'mf', win: 5, fx: ['Win the ball', '5 in 10', 'Never a foul'], t: 'reads the pass: <b>5 in 10</b> he wins it (+1 Momentum), and it’s <b>never a foul</b>.' },
-  header:  { n: 'Header', k: 'Shot', r: 'common', c: 1, z: [2], need: 'you', o: 'fw', ch: { 2: 5 }, fx: ['Head it', '5 in 10'], t: 'rises highest: from their box, <b>5 in 10</b> go in.' },
+  header:  { n: 'Header', k: 'Shot', r: 'common', c: 1, z: [2], need: 'you', o: 'fw', ch: { 2: 6 }, fx: ['Head it', '6 in 10'], t: 'rises highest: from their box, <b>6 in 10</b> go in.' },
   shield:  { n: 'Shield it', k: 'Build-up', r: 'common', c: 0, z: [2], need: 'you', o: 'fw', fx: [`+1${L}`, 'Keep it', 'They can’t press'], t: 'holds them off in their box: <b>+1 Momentum</b>, and they <b>can’t press</b> you this phase.' },
   overlap: { n: 'Overlap run', k: 'Build-up', r: 'common', c: 0, z: [0, 1], need: 'you', o: 'df', fx: ['Ball up 1 zone', `+1${L}`, 'Next shot +1'], t: 'bombs forward: the ball goes <b>one zone up</b>, <b>+1 Momentum</b>, and your next shot <b>+1 in 10</b>.' },
-  chip:    { n: 'Chip shot', k: 'Shot', r: 'rare', c: 1, z: [1, 2], need: 'you', o: 'fw', ch: { 1: 3, 2: 5 }, fx: ['Shoot', '5 in 10', 'Midfield 3 in 10'], t: 'lifts it over the keeper: <b>5 in 10</b> from their box, <b>3 in 10</b> from midfield.' },
+  chip:    { n: 'Chip shot', k: 'Shot', r: 'rare', c: 1, z: [1, 2], need: 'you', o: 'fw', ch: { 1: 4, 2: 6 }, fx: ['Shoot', '6 in 10', 'Midfield 4 in 10'], t: 'lifts it over the keeper: <b>6 in 10</b> from their box, <b>4 in 10</b> from midfield.' },
   trap:    { n: 'Pressing trap', k: 'Defend', r: 'rare', c: 1, z: [1, 2], need: 'them', o: 'mf', win: 8, fx: ['Win the ball', '8 in 10', `+1${L}`], t: 'springs the trap: <b>8 in 10</b> he wins it, with <b>+1 Momentum</b>. Never a foul.' },
-  wall:    { n: 'Wall of steel', k: 'Big moment', r: 'rare', c: 2, z: [0, 1], need: 'them', o: 'df', burst: 'WALL!', fx: ['Their shot', '−5', `+1${L}`], t: 'organises the wall: their next shot is <b>5 in 10 less</b>, and you get <b>+1 Momentum</b>.' },
+  wall:    { n: 'Wall of steel', k: 'Big moment', r: 'rare', c: 2, z: [0, 1], need: 'them', o: 'df', burst: 'WALL!', fx: ['Their shot', '−5', `+1${L}`], t: 'organises the wall: their next shot this phase is <b>5 in 10 less</b> (penalties too), and you get <b>+1 Momentum</b>.' },
   teamtalk:{ n: 'Team talk', k: 'Team', r: 'rare', c: 0, z: [0, 1, 2], need: 'any', o: 'team', fx: [`+2${L}`, 'Draw 1'], t: 'The captain gets them going: <b>+2 Momentum</b> and you <b>draw a card</b>. Works any time.' },
   rabona:  { n: 'Rabona', k: 'Big moment', r: 'legend', c: 4, z: [2], need: 'you', o: 'fw', ch: { 2: 6 }, burst: 'RABONA!', fx: ['Shoot', '6 in 10', `Goal: +2${L}`], t: 'wraps his foot behind the other: <b>6 in 10</b> go in, and a goal gives <b>+2 Momentum</b>.' },
-  overhead:{ n: 'Overhead kick', k: 'Big moment', r: 'legend', c: 5, z: [2], need: 'you', o: 'fw', ch: { 2: 8 }, burst: 'OVERHEAD!', fx: ['Shoot', '8 in 10'], t: 'goes upside down: from their box, <b>8 in 10</b> go in.' },
+  overhead:{ n: 'Overhead kick', k: 'Big moment', r: 'legend', c: 5, z: [2], need: 'you', o: 'fw', ch: { 2: 9 }, burst: 'OVERHEAD!', fx: ['Shoot', '9 in 10'], t: 'goes upside down: from their box, <b>9 in 10</b> go in.' },
   // set pieces, won during a match
   freekick:{ n: 'Free kick', k: 'Set piece', r: 'common', c: 0, z: [1, 2], need: 'you', o: 'set', temp: true, ch: { 1: 3, 2: 5 }, fx: ['Shoot', '5 in 10', 'Midfield 3 in 10'], t: '<b>5 in 10</b> go in from their box, <b>3 in 10</b> from midfield. This phase only.' },
   penalty: { n: 'Penalty', k: 'Set piece', r: 'common', c: 0, z: [2], need: 'you', o: 'set', temp: true, ch: { 2: 8 }, burst: 'SPOT ON', fx: ['Shoot', '8 in 10', 'This phase only'], t: 'From the spot <b>8 in 10</b> go in. This phase only.' }
@@ -2121,7 +2121,7 @@ function stakeLine() {
 function renderRoad() {
   const me = NAT[R.nat], K = kitFor(me), cur = Math.min(R.stage, STAGES.length - 1), O = NAT[R.opp[cur]], KO = kitFor(O, K.kit);
   setKits(K, KO);
-  // the 8 stops
+  // the 10 stops
   const stops = STAGES.map((st, i) => {
     const o = NAT[R.opp[i]], r = R.res[i], now = i === R.stage && !R.over;
     const known = i <= R.stage || i < 5 || R.over;
@@ -2583,7 +2583,8 @@ function modal(html, buttons, opts = {}) {
 }
 async function offerVAR(what) {
   const v = S.hand.find(c => c.key === 'var');
-  if (!v || S.mom < DEF.var.c) return false;
+  if (!v) return false;
+  if (S.mom < DEF.var.c) { say('VAR check needs 2 Momentum, so no review this time.'); return false; } // v0.1.59.0: say why it stayed quiet
   const use = await modal(`<h2>VAR check?</h2><p>${what} You have <b style="color:var(--lamp)">VAR check</b> in your hand. Pay 2 Momentum for a review: 1 in 2 it’s overturned.</p>`,
     [{ label: 'Review it', v: true, go: true }, { label: 'Accept it', v: false }]);
   if (!use) return false;
@@ -2632,7 +2633,7 @@ async function oppShot(chance, label, who) {
   if (roll(chance)) {
     const to = goalPt('bot', g); trail(from, to); await ballTo(g.p({ x: g.TW / 2, y: g.TH - 6 }), true); ripple('bot');
     const overturned = await offerVAR(`${esc(shooter.name)} has scored for ${esc(sn(OPPN))}.`);
-    if (overturned) { S.ball = 0; S.poss = 'you'; S.block = 0; say('VAR rules it out for offside! Your ball.'); return; }
+    if (overturned) { S.ball = 0; S.poss = 'you'; S.block = 0; say('VAR rules the goal out! Your ball.'); return; }
     S.score[1]++; S.ball = 1; S.poss = 'you';
     $('s1').textContent = S.score[1];
     await burst(`${esc(sn(OPPN))} score`, 'bad', `${esc(shooter.short)} · ${minute()}`, false, true);
@@ -2664,7 +2665,7 @@ async function foul(k, straightRed) {
     await burst('Yellow card', 'yel', esc(name), true);
     say(`Foul! ${esc(name)} is booked. One more and he’s off.`);
   }
-  if (S.ball === 0) { say('Foul in the box: penalty to them!'); await sleep(600); await oppShot(7, 'penalty', THEM.fw); }
+  if (S.ball === 0) { say('Foul in the box: penalty to them!'); await sleep(600); await oppShot(clamp(7 - S.block + S.men - (passive('df') === 'wall' ? 1 : 0), 1, 9), 'penalty', THEM.fw); } // v0.1.59.0: Block, Wall, Iron wall and red cards count on their penalty too
 }
 async function winBall(chance, ownerShort, opp, foulChance = 0, skipChance = 2) {
   const r = Math.random() * 10;
@@ -2692,8 +2693,8 @@ async function play(c) {
     case 'teamtalk': gain(2); draw(1); render(); say(`Team talk! <b>+2 Momentum, +1 card</b>.`); break;
     case 'holdup': gain(2); S.hold = true; render(); say(`${esc(o)} holds it up. <b>+2 Momentum</b>, they can’t press.`); break;
     case 'shield': gain(1); S.hold = true; render(); say(`${esc(o)} shields it. <b>+1 Momentum</b>, they can’t press.`); break;
-    case 'block': S.block += 3; gain(1); render(); say(`${esc(o)} gets in the way. <b>Their next shot −3</b>.`); break;
-    case 'wall': await burst('WALL!', '', o, true, true); S.block += 5; gain(1); render(); say(`${esc(o)} organises the wall. <b>Their next shot −5</b>.`); break;
+    case 'block': S.block += 3; gain(1); render(); say(`${esc(o)} gets in the way. <b>Their next shot this phase −3</b>.`); break;
+    case 'wall': await burst('WALL!', '', o, true, true); S.block += 5; gain(1); render(); say(`${esc(o)} organises the wall. <b>Their next shot this phase −5</b>.`); break;
     case 'tackle': { const opp = themAt(S.ball); act(pcThem(themKey(opp)), 'hit'); const w = tackleWin(); await winBall(w, o, opp, w === 7 ? 1 : 2); break; }
     case 'intercept': case 'trap': { const opp = themAt(S.ball); act(pcThem(themKey(opp)), 'hit'); await winBall(d.win, o, opp, 0); break; }
     case 'slide': {
@@ -2767,7 +2768,7 @@ async function endPhase() {
 // ---- penalties ----
 // ---- after a match ----
 function rewardOptions() {
-  const late = R.stage >= 7; // from the quarter-final
+  const late = R.stage >= 7; // picked after the round of 16 win, to play from the quarter-final
   const have = new Set(R.deck);
   const pickR = () => { const x = Math.random(); return x < (late ? .1 : .03) ? 'legend' : x < (late ? .55 : .3) ? 'rare' : 'common'; };
   const out = [];
@@ -2818,7 +2819,7 @@ async function fullTime() {
     <div class="res-score">${flagSVG(NAT[R.nat], 36, 24)}<span class="digit">${a}</span><span class="digit">${b}</span>${flagSVG(OPPN, 36, 24)}</div>
     ${pens ? `<p class="res-pens">${pens[0]}–${pens[1]} on penalties</p>` : ''}<p class="res-line">${line}</p><p class="res-sub">${esc(NAT[R.nat].n)} vs ${esc(sn(OPPN))} · shots ${S.shots[0]}–${S.shots[1]}</p>`,
     [{ label: outcome === 'out' || outcome === 'champ' ? 'See your run' : 'Continue', v: 1, go: true }], { cls: 'comic' });
-  if (won || stageNow === 0) await rewardPick(); // v0.1.18.0: qualifier 1 always pays a card, so a first run never ends empty-handed
+  if (won || stageNow === 0) await rewardPick(won); // v0.1.18.0: qualifier 1 always pays a card, so a first run never ends empty-handed
   if (outcome === 'next' && stageNow === 4) await playerPick(1);
   if (outcome === 'next' && stageNow === STAGES.length - 2) await playerPick(2);
   if (outcome === 'champ') await ceremony(true);
@@ -3079,10 +3080,10 @@ async function shootout() {
 }
 
 // ---- new cards after a win: three cards face down, they turn over one by one, the rarest last ----
-async function rewardPick() {
+async function rewardPick(won = true) {
   const opts = rewardOptions().sort((a, b) => RARANK[DEF[a].r] - RARANK[DEF[b].r]);
   const RW = { rare: 'Rare!', legend: 'Legend!' };
-  const html = `<span class="ttl">Pick 1 new card</span><p class="lead" id="pkLead">You won! Three new cards, face down&hellip;</p><div class="picks reveal">${opts.map((k, i) =>
+  const html = `<span class="ttl">Pick 1 new card</span><p class="lead" id="pkLead">${won ? 'You won! ' : 'A card for the next try. '}Three new cards, face down&hellip;</p><div class="picks reveal">${opts.map((k, i) =>
     `<button type="button" class="pk r-${DEF[k].r}" data-k="${k}" data-r="${DEF[k].r}" style="--i:${i}" aria-label="${DEF[k].n}, ${DEF[k].r}: ${DEF[k].t.replace(/<[^>]+>/g, '')}"><span class="pk-in"><span class="cback pk-back"><span>The card<br>game</span></span><span class="${cardClass(k)} pk-front">${cardInner(k)}${ALBUM.cards.includes(k) ? '' : '<span class="pk-new">New</span>'}</span></span>${RW[DEF[k].r] ? `<span class="pk-rar">${RW[DEF[k].r]}</span>` : ''}${DEF[k].r === 'legend' ? '<span class="pk-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}</button>`).join('')}</div>`;
   let closed = false;
   const k = await modal(html, [{ label: 'Skip', v: null, link: true }], { cls: 'comic', wire: (root, done) => {
@@ -3184,7 +3185,7 @@ async function copyText(t, btn) {
 }
 // the end of a run, under the Champions / Out banner
 function runEndHTML() {
-  let h = R.daily ? `<p class="daily-done">That was <b>today’s draw</b>. A new one at midnight, same for everyone.</p>` : '';
+  let h = R.daily ? `<p class="daily-done">That was <b>today’s draw</b>. A new one at midnight, the same draw for everyone on that date.</p>` : '';
   if (R.champ) {
     const code = shieldCode();
     h += `<section class="codecard" aria-label="Your Champion code">
@@ -3239,7 +3240,7 @@ async function runImage() {
   try { const F = await svgImg(flagSVG(me, 120, 80)); g.save(); g.translate(W / 2 - 300, 640); g.rotate(-0.08); g.fillStyle = '#000'; g.fillRect(-60 + 8, -40 + 8, 120, 80); g.drawImage(F, -60, -40, 120, 80); g.lineWidth = 6; g.strokeStyle = '#000'; g.strokeRect(-60, -40, 120, 80); g.restore(); } catch (e) { /* flag is decoration */ }
   g.textAlign = 'left'; font(800, 84); g.fillStyle = '#eef1f4'; g.fillText(me.n.toUpperCase(), W / 2 - 210, 668, 640);
   font(600, 34, B); g.fillStyle = '#949eaa'; g.fillText(champ ? 'won the World Championship' : 'at the World Championship', W / 2 - 208, 714);
-  // the road: 8 stops with flags and scores
+  // the road: 10 stops with flags and scores
   const top = 800, step = (W - 80) / STAGES.length, rad = 38; g.textAlign = 'center';
   g.strokeStyle = '#2a3038'; g.lineWidth = 8; g.setLineDash([22, 14]); g.beginPath(); g.moveTo(40 + step / 2, top + 70); g.lineTo(W - 40 - step / 2, top + 70); g.stroke(); g.setLineDash([]);
   for (let i = 0; i < STAGES.length; i++) {
@@ -3307,7 +3308,7 @@ function introButtons() {
 }
 $('ver').textContent = `Matchnight: The Card Game ${BUILD}`;
 // v0.1.25.0: the latest update, by name (change it with every new feature update)
-const UPDATE = { name: 'The Finish Line update', line: 'the road shows how far the final is, tap a card to see it big, and the album has players and trophies' };
+const UPDATE = { name: 'The Fine Print update', line: 'every card now says exactly what it does, and Header, Chip shot and Overhead kick hit harder' };
 $('introNew').innerHTML = `<span>Just updated</span><b>${UPDATE.name}</b>: ${UPDATE.line}.`;
 $('wlQuick').href = WAITLIST_URL;
 $('credit').innerHTML = `A free promo game set in the world of Matchnight. Version <b>${BUILD.replace(/^v/, '')}</b>. Small club. Big nights.`;
