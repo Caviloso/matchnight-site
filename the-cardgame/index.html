@@ -1149,6 +1149,7 @@ html.tilt #stage .mat.roar .stands::before { animation: crowdjump .3s ease-in-ou
 /* ===== v0.1.48.0 the stadium: the tilted pitch sits inside a painted night stadium (placed by drawStad) ===== */
 #stad { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #02040a; }
 html.tilt #stage:not([hidden]) > #stad { display: block; }
+#stad canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #stad svg { position: absolute; inset: 0; display: block; transition: filter .4s; }
 #stad .emp { opacity: calc((1 - var(--crowd)) * .3); transition: opacity .4s; }
 /* camera flashes in the stands when a goal goes in */
@@ -1565,7 +1566,7 @@ button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
 <script>
 (() => {
 'use strict';
-const BUILD = 'v0.1.62.1';
+const BUILD = 'v0.1.63.0';
 const NATIONS = [{"c":"ARG","n":"Argentina","s":0.95,"r":2,"cf":"SAM","f":["h3","#74acdf","#f4f4f4","#74acdf"],"k":["#74acdf","#f4f4f4"],"fw":["Rodrigo Bianchi","Gonzalo Ortiz","Joaquín Paredes","Germán Romero"],"mf":["Franco López","Federico Rodríguez","Bautista Medina","Matías Pérez"],"df":["Julián González","Leandro Ruiz","Emiliano Acosta","Thiago Giménez"],"play":1},{"c":"ESP","n":"Spain","s":0.96,"r":1,"cf":"EUR","f":["h3","#c60b1e","#ffc400","#c60b1e"],"k":["#c60b1e","#ffc400"],"fw":["Sergio Guerrero","Mikel Blanco","Aitor Ibarra","Ander Pascual"],"mf":["Pau Cruz","Álvaro Hidalgo","Álvaro Prieto","Jon Morales"],"df":["Iván Carrasco","Jorge Gómez","Álvaro Martínez","Pau Navarro"],"play":1},{"c":"FRA","n":"France","s":0.93,"r":3,"cf":"EUR","f":["v3","#002395","#f4f4f4","#ed2939"],"k":["#1f3a93","#f4f4f4"],"fw":["Youssef Robin","Loïc Girard","Rayan Morin","Antoine Roux"],"mf":["Étienne Rousseau","Damien Duval","Adrien Fontaine","Bastien Delorme"],"df":["Killian Lambert","Jérémy Barbier","Alexandre Traoré","Antoine Mercier"],"play":1},{"c":"BRA","n":"Brazil","s":0.89,"r":6,"cf":"SAM","f":["disc","#009c3b","#ffdf00"],"k":["#009c3b","#ffdf00"],"fw":["Vinícius Rodrigues","Yuri Lima","Bruno Monteiro","Renan Gomes"],"mf":["Douglas da Mata","Pedro Correia","Rafael Moreira","Murilo Silva"],"df":["Leandro Campos","Jefferson Fonseca","Éder Ferreira","Caio Cavalcanti"],"play":1},{"c":"ENG","n":"England","s":0.93,"r":4,"cf":"EUR","f":["plus","#f4f4f4","#ce1124"],"k":["#f4f4f4","#ce1124"],"fw":["Will Wilde","Louie Pickering","Reece Parr","Shaun Hutton"],"mf":["Nathan Lees","Jake Pilling","Aaron Heslop","Reece Hollis"],"df":["George Bolton","Scott Clayton","Morgan Tate","Shaun Aldridge"],"play":1},{"c":"POR","n":"Portugal","s":0.91,"r":5,"cf":"EUR","f":["v2","#006600","#ff0000"],"k":["#b3122e","#0b7a3b"],"fw":["Nuno Teixeira","Rafael Tavares","Nuno Lourenço","Rui Ramos"],"mf":["Bernardo Gonçalves","Nuno Soares","Renato Araújo","Danilo Rodrigues"],"df":["Bernardo Castro","Miguel Machado","Hugo Matos","Gonçalo Almeida"]},{"c":"NED","n":"Netherlands","s":0.86,"r":9,"cf":"EUR","f":["h3","#ae1c28","#f4f4f4","#21468b"],"k":["#f36c21","#1b1b1b"],"fw":["Sem de Groot","Joris Mulder","Stijn van der Veen","Thijs van der Linden"],"mf":["Quincy van Vliet","Ricardo van der Meer","Sem Hendriks","Stijn Smit"],"df":["Floris de Haan","Sem Postma","Tim Bakker","Jurgen Visser"]},{"c":"GER","n":"Germany","s":0.85,"r":11,"cf":"EUR","f":["h3","#1b1b1b","#dd0000","#ffce00"],"k":["#f4f4f4","#1b1b1b"],"fw":["Florian Günther","Timo Kaiser","Nils Krause","Mats Schmitt"],"mf":["Finn Baumann","Robin König","Tim Vogel","Florian Schmid"],"df":["Felix Schneider","Malte Herrmann","Finn Maier","Moritz Walter"],"play":1},{"c":"BEL","n":"Belgium","s":0.88,"r":8,"cf":"EUR","f":["v3","#1b1b1b","#fdda24","#ef3340"],"k":["#d01c1f","#fdda24"],"fw":["Ruben Van Damme","Ruben Verhaegen","Jens Bastiaens","Mathias Cools"],"mf":["Pieter Claessens","Milan Pauwels","Louis Renard","Arnaud Vervoort"],"df":["Jarne Van Hecke","Youri Smets","Wout Maes","Youri Claes"],"play":1},{"c":"ITA","n":"Italy","s":0.81,"r":14,"cf":"EUR","f":["v3","#009246","#f4f4f4","#ce2b37"],"k":["#1f5fbf","#f4f4f4"],"fw":["Michele Gatti","Davide Marini","Simone Grasso","Federico De Luca"],"mf":["Nicolò Russo","Leonardo Pellegrini","Edoardo Rizzo","Alberto Conti"],"df":["Luca Ferrara","Vincenzo Sala","Riccardo Caruso","Marco Valentini"],"play":1},{"c":"MAR","n":"Morocco","s":0.88,"r":7,"cf":"AFR","f":["disc","#c1272d","#006233"],"k":["#c1272d","#006233"],"fw":["Oussama Chaouki","Hamza Cherif","Achraf Toumi","Adel Bouzid"],"mf":["Oussama Bennani","Anas Tazi","Yassine Mansouri","Zakaria Idrissi"],"df":["Youssef Khalil","Ilyas Ziani","Ayoub Lahlou","Walid Hamdi"],"play":1},{"c":"CRO","n":"Croatia","s":0.8,"r":15,"cf":"EUR","f":["h3","#ff0000","#f4f4f4","#171796"],"k":["#ff0000","#f4f4f4"],"fw":["Filip Wójcik"],"mf":["Ivan Babić"],"df":["Kamil Jovanović"]},{"c":"COL","n":"Colombia","s":0.86,"r":10,"cf":"SAM","f":["h3","#fcd116","#003893","#ce1126"],"k":["#fcd116","#003893"],"fw":["Diego Aguilar"],"mf":["Wilmer Cárdenas"],"df":["Érick Martínez"]},{"c":"URU","n":"Uruguay","s":0.77,"r":20,"cf":"SAM","f":["h3","#f4f4f4","#0038a8","#f4f4f4"],"k":["#0038a8","#f4f4f4"],"fw":["Joaquín González"],"mf":["Agustín Álvarez"],"df":["Julián Romero"]},{"c":"JPN","n":"Japan","s":0.78,"r":17,"cf":"ASI","f":["disc","#f4f4f4","#bc002d"],"k":["#bc002d","#f4f4f4"],"fw":["Sota Kobayashi","Hiroki Matsumoto","Ryo Yamamoto","Haruto Ogawa"],"mf":["Takumi Shimizu","Kenta Hayashi","Kaito Inoue","Yuya Ikeda"],"df":["Kohei Kimura","Yuki Ito","Shota Sato","Daiki Kato"],"play":1},{"c":"SEN","n":"Senegal","s":0.78,"r":18,"cf":"AFR","f":["v3","#00853f","#fdef42","#e31b23"],"k":["#00853f","#fdef42"],"fw":["Ibrahim Balogun","Cheikh Diop","Moussa Sarr","Idrissa Camara"],"mf":["Bakary Okeke","Ousmane Ndiaye","Abdoulaye Sow","Seydou Gueye"],"df":["Serge Boateng","Lamine Cissé","Victor Coulibaly","Mamadou Touré"],"play":1},{"c":"SUI","n":"Switzerland","s":0.84,"r":12,"cf":"EUR","f":["plus","#d52b1e","#f4f4f4"],"k":["#d52b1e","#f4f4f4"],"fw":["Timo Klein"],"mf":["Kai Lang"],"df":["Timo Richter"]},{"c":"DEN","n":"Denmark","s":0.77,"r":21,"cf":"EUR","f":["cross","#c8102e","#f4f4f4"],"k":["#c8102e","#f4f4f4"],"fw":["Gustav Andersen"],"mf":["Oliver Lund"],"df":["Oliver Østergaard"]},{"c":"USA","n":"United States","s":0.79,"r":16,"cf":"NAM","f":["h3","#b22234","#f4f4f4","#3c3b6e"],"k":["#b22234","#f4f4f4"],"fw":["Tyler Scott"],"mf":["Gavin Wilson"],"df":["Logan Mitchell"]},{"c":"AUT","n":"Austria","s":0.76,"r":22,"cf":"EUR","f":["h3","#ed2939","#f4f4f4","#ed2939"],"k":["#ed2939","#f4f4f4"],"fw":["Marvin Winkler"],"mf":["Christoph Bauer"],"df":["Sebastian Huber"]},{"c":"MEX","n":"Mexico","s":0.82,"r":13,"cf":"NAM","f":["v3","#006847","#f4f4f4","#ce1126"],"k":["#006847","#f4f4f4"],"fw":["Rodrigo Ramos","Raúl Saldaña","José Olvera","Jesús Jaramillo"],"mf":["Jorge Ramírez","Mauricio Villalobos","Miguel Zamora","Uriel Valenzuela"],"df":["Rogelio Pérez","Luis Arreola","Érick López","Carlos Urías"],"play":1},{"c":"ECU","n":"Ecuador","s":0.74,"r":24,"cf":"SAM","f":["h3","#ffd100","#0072ce","#ef3340"],"k":["#ffd100","#0072ce"],"fw":["José Arreola"],"mf":["José Vázquez"],"df":["Byron Cotacachi"]},{"c":"TUR","n":"Turkey","s":0.7,"r":33,"cf":"EUR","f":["disc","#e30a17","#f4f4f4"],"k":["#e30a17","#f4f4f4"],"fw":["Emre Arslan"],"mf":["Arda Yılmaz"],"df":["Kaan Doğan"]},{"c":"IRN","n":"Iran","s":0.75,"r":23,"cf":"ASI","f":["h3","#239f40","#f4f4f4","#da0000"],"k":["#239f40","#f4f4f4"],"fw":["Omid Ghasemi"],"mf":["Amir Moradi"],"df":["Mohammad Tehrani"]},{"c":"KOR","n":"South Korea","s":0.72,"r":30,"cf":"ASI","f":["disc","#f4f4f4","#0047a0"],"k":["#0047a0","#f4f4f4"],"fw":["Jae-won Lee"],"mf":["Ha-jun Jung"],"df":["Seung-ho Han"]},{"c":"UKR","n":"Ukraine","s":0.7,"r":36,"cf":"EUR","f":["h2","#0057b7","#ffd700"],"k":["#0057b7","#ffd700"],"fw":["Luka Novotný"],"mf":["Lukáš Kamiński"],"df":["Ondřej Pavlović"]},{"c":"NOR","n":"Norway","s":0.78,"r":19,"cf":"EUR","f":["cross","#ba0c2f","#f4f4f4","#00205b"],"k":["#ba0c2f","#f4f4f4"],"fw":["Emil Andersen"],"mf":["Ole Johansen"],"df":["Anton Andersson"]},{"c":"CAN","n":"Canada","s":0.74,"r":25,"cf":"NAM","f":["v3","#ff0000","#f4f4f4","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Tanner Taylor","Gavin Harris","Josh Mitchell","Austin Thompson"],"mf":["Noah Clark","Mason Thibodeau","Chase White","Jordan Adams"],"df":["Owen Kowalchuk","Ethan Young","Drew Davis","Christian Brown"],"play":1},{"c":"POL","n":"Poland","s":0.69,"r":38,"cf":"EUR","f":["h2","#f4f4f4","#dc143c"],"k":["#dc143c","#f4f4f4"],"fw":["Tomáš Grabowski"],"mf":["Dušan Krawczyk"],"df":["Kamil Horvat"]},{"c":"RUS","n":"Russia","s":0.7,"r":35,"cf":"EUR","f":["h3","#f4f4f4","#0039a6","#d52b1e"],"k":["#f4f4f4","#d52b1e"],"fw":["Artyom Belov"],"mf":["Kirill Zaitsev"],"df":["Denis Orlov"]},{"c":"WAL","n":"Wales","s":0.68,"r":41,"cf":"EUR","f":["h2","#f4f4f4","#00b140"],"k":["#00b140","#f4f4f4"],"fw":["Dafydd Bowen"],"mf":["Cai Lewis"],"df":["Rhodri Llewellyn"]},{"c":"EGY","n":"Egypt","s":0.73,"r":26,"cf":"AFR","f":["h3","#ce1126","#f4f4f4","#1b1b1b"],"k":["#ce1126","#f4f4f4"],"fw":["Youssef Saidi"],"mf":["Amine El Amrani"],"df":["Oussama Fassi"]},{"c":"SCO","n":"Scotland","s":0.66,"r":44,"cf":"EUR","f":["diag","#005eb8","#f4f4f4"],"k":["#005eb8","#f4f4f4"],"fw":["Rory Galbraith"],"mf":["Jamie Hamilton"],"df":["Euan McLeish"]},{"c":"SRB","n":"Serbia","s":0.66,"r":46,"cf":"EUR","f":["h3","#c6363c","#0c4076","#f4f4f4"],"k":["#c6363c","#0c4076"],"fw":["Ondřej Vuković"],"mf":["Aleksandar Horvat"],"df":["Nikola Kowalski"]},{"c":"ALG","n":"Algeria","s":0.71,"r":32,"cf":"AFR","f":["v2","#006633","#f4f4f4"],"k":["#006633","#f4f4f4"],"fw":["Walid Idrissi"],"mf":["Mehdi Bouzid"],"df":["Achraf Saidi"]},{"c":"CIV","n":"Ivory Coast","s":0.73,"r":28,"cf":"AFR","f":["v3","#f77f00","#f4f4f4","#009e60"],"k":["#f77f00","#f4f4f4"],"fw":["Mamadou Traoré"],"mf":["Serge Sow"],"df":["Junior Coulibaly"]},{"c":"AUS","n":"Australia","s":0.73,"r":27,"cf":"ASI","f":["disc","#012169","#f4f4f4"],"k":["#012169","#f4f4f4"],"fw":["Nathaniel Hughes"],"mf":["Bailey Wilson"],"df":["Lachlan Tonkin"]},{"c":"HUN","n":"Hungary","s":0.7,"r":37,"cf":"EUR","f":["h3","#ce2939","#f4f4f4","#477050"],"k":["#ce2939","#f4f4f4"],"fw":["Péter Lakatos"],"mf":["Zalán Kovács"],"df":["Barnabás Fekete"]},{"c":"NGA","n":"Nigeria","s":0.72,"r":29,"cf":"AFR","f":["v3","#008751","#f4f4f4","#008751"],"k":["#008751","#f4f4f4"],"fw":["Femi Touré"],"mf":["Cheikh Nwosu"],"df":["Kofi Balogun"]},{"c":"CZE","n":"Czechia","s":0.63,"r":53,"cf":"EUR","f":["tri","#f4f4f4","#d7141a","#11457e"],"k":["#d7141a","#f4f4f4"],"fw":["Goran Babić"],"mf":["Tomáš Petrović"],"df":["Bartosz Kovačević"]},{"c":"SWE","n":"Sweden","s":0.7,"r":34,"cf":"EUR","f":["cross","#006aa7","#fecc00"],"k":["#006aa7","#fecc00"],"fw":["Anton Nyberg"],"mf":["Erik Olsen"],"df":["Frederik Lund"]},{"c":"PAR","n":"Paraguay","s":0.71,"r":31,"cf":"SAM","f":["h3","#d52b1e","#f4f4f4","#0038a8"],"k":["#d52b1e","#f4f4f4"],"fw":["Julián Rojas"],"mf":["Ezequiel Cabral"],"df":["Santiago Ledesma"]},{"c":"SVK","n":"Slovakia","s":0.65,"r":47,"cf":"EUR","f":["h3","#f4f4f4","#0b4ea2","#ee1c25"],"k":["#0b4ea2","#f4f4f4"],"fw":["Ivan Petrović"],"mf":["Mateusz Pavlović"],"df":["Aleksandar Wiśniewski"]},{"c":"GRE","n":"Greece","s":0.68,"r":40,"cf":"EUR","f":["h3","#0d5eaf","#f4f4f4","#0d5eaf"],"k":["#0d5eaf","#f4f4f4"],"fw":["Petros Vlachos"],"mf":["Thanasis Alexiou"],"df":["Thanasis Pappas"]},{"c":"PAN","n":"Panama","s":0.66,"r":45,"cf":"NAM","f":["h2","#f4f4f4","#da121a"],"k":["#da121a","#f4f4f4"],"fw":["Luis Martínez"],"mf":["Mauricio Padilla"],"df":["Rodrigo Villalobos"]},{"c":"TUN","n":"Tunisia","s":0.62,"r":64,"cf":"AFR","f":["disc","#e70013","#f4f4f4"],"k":["#e70013","#f4f4f4"],"fw":["Walid Fassi"],"mf":["Bilal Lahlou"],"df":["Rachid Mansouri"]},{"c":"ROU","n":"Romania","s":0.62,"r":58,"cf":"EUR","f":["v3","#002b7f","#fcd116","#ce1126"],"k":["#002b7f","#fcd116"],"fw":["Valentin Rusu"],"mf":["Bogdan Munteanu"],"df":["Marius Ionescu"]},{"c":"PER","n":"Peru","s":0.63,"r":52,"cf":"SAM","f":["v3","#d91023","#f4f4f4","#d91023"],"k":["#d91023","#f4f4f4"],"fw":["Mauricio Elizondo"],"mf":["Juan Cárdenas"],"df":["Carlos Lozano"]},{"c":"CMR","n":"Cameroon","s":0.68,"r":42,"cf":"AFR","f":["v3","#007a5e","#ce1126","#fcd116"],"k":["#007a5e","#ce1126"],"fw":["Tunde Nkemelu"],"mf":["Obinna Okafor"],"df":["Ibrahim Cissé"]},{"c":"SVN","n":"Slovenia","s":0.64,"r":49,"cf":"EUR","f":["h3","#f4f4f4","#0000ff","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Bartosz Nikolić"],"mf":["Dominik Knežević"],"df":["Nikola Kovačević"]},{"c":"CHI","n":"Chile","s":0.63,"r":51,"cf":"SAM","f":["tri","#f4f4f4","#d52b1e","#0039a6"],"k":["#d52b1e","#f4f4f4"],"fw":["Emiliano González"],"mf":["Agustín Giménez"],"df":["Ignacio Ortiz"]},{"c":"MLI","n":"Mali","s":0.66,"r":43,"cf":"AFR","f":["v3","#14b53a","#fcd116","#ce1126"],"k":["#14b53a","#fcd116"],"fw":["Seydou Camara"],"mf":["Kwame Owusu"],"df":["Babajide Asante"]},{"c":"COD","n":"DR Congo","s":0.69,"r":39,"cf":"AFR","f":["diag","#007fff","#ce1021"],"k":["#007fff","#ce1021"],"fw":["Kofi Camara"],"mf":["Ikechukwu Boateng"],"df":["Kwame Cissé"]},{"c":"UZB","n":"Uzbekistan","s":0.62,"r":60,"cf":"ASI","f":["h3","#0099b5","#f4f4f4","#1eb53a"],"k":["#0099b5","#f4f4f4"],"fw":["Otabek Zhaksylykov"],"mf":["Ulugbek Sadykov"],"df":["Azamat Rakhimov"]},{"c":"IRL","n":"Republic of Ireland","s":0.63,"r":56,"cf":"EUR","f":["v3","#169b62","#f4f4f4","#ff883e"],"k":["#169b62","#f4f4f4"],"fw":["Niall Kavanagh"],"mf":["Cian Kearney"],"df":["Ciaran Byrne"]},{"c":"VEN","n":"Venezuela","s":0.63,"r":50,"cf":"SAM","f":["h3","#ffcc00","#00247d","#cf142b"],"k":["#ffcc00","#00247d"],"fw":["Érick Aguilar"],"mf":["Yorman Echenagucia"],"df":["José Romo"]},{"c":"RSA","n":"South Africa","s":0.64,"r":48,"cf":"AFR","f":["tri","#de3831","#002395","#007a4d"],"k":["#de3831","#002395"],"fw":["Chisomo Ncube"],"mf":["Lyle Masilela"],"df":["Neo Zulu"]},{"c":"CHN","n":"China","s":0.5,"r":95,"cf":"ASI","f":["disc","#de2910","#ffde00"],"k":["#de2910","#ffde00"],"fw":["Bin Zhao","Peng Sun","Xin He","Zihao Guo"],"mf":["Tao Huang","Ming Han","Shuai Deng","Tianyu Zhu"],"df":["Zhen Ma","Jie Feng","Feng Tang","Wei Luo"],"play":1}];
 const NAT = Object.fromEntries(NATIONS.map(n => [n.c, n]));
 const SHORTN = { 'Republic of Ireland': 'Ireland', 'United States': 'USA', 'South Africa': 'S. Africa' };
@@ -2425,23 +2426,99 @@ function drawStad(g) {
   // our pitch's corners in the painting's own pixels
   const bl = P({ x: 0, y: g.TH }), br = P({ x: g.TW, y: g.TH }), toP = q => ({ x: (q.x - L) / k, y: (q.y - T) / k });
   const a = toP(tl), b = toP(tr), c = toP(bl), d = toP(br);
-  // the side stands: shear each side of the painting down so the foot of its stand runs along our touchline
-  const side = (px, ex, ey, q0, q1, id) => {
-    const sl = (q1.y - q0.y) / (q1.x - q0.x); // our touchline, dy per dx
-    const want = (ey - STAD.far) / (ex - px);   // painted stand foot, dy per dx
-    const m = sl - want;                         // extra dy per dx
-    const clip = id === 'L' ? `M${px},-4000 L${px},${STAD.far} L${c.x - (a.x - px) * 3},${c.y + (c.y - a.y) * 3} L-6000,${c.y + (c.y - a.y) * 3} L-6000,-4000Z`
-      : `M${px},-4000 L${px},${STAD.far} L${d.x + (px - b.x) * 3},${d.y + (d.y - b.y) * 3} L7000,${d.y + (d.y - b.y) * 3} L7000,-4000Z`;
-    return `<clipPath id="c${id}"><path d="${clip}"/></clipPath><g clip-path="url(#c${id})"><g transform="matrix(1 ${m.toFixed(4)} 0 1 0 ${(-m * px).toFixed(2)})"><image href="art/stadium.webp" width="${STAD.w}" height="${STAD.h}"/></g></g>`;
-  };
-  // upright screens keep the old look (the shear streaks there); wide and sideways screens get stands that hug the pitch
-  const SH = vw >= vh && !location.hash.includes('oldstad');
+  // upright screens keep the old look; wide and sideways screens get stands that come right up to our touchlines
+  const WIDE = vw >= vh && !location.hash.includes('oldstad');
   const pad = 6 / k, run = `${a.x - pad},${a.y - 4} ${b.x + pad},${b.y - 4} ${d.x + pad * 4},${d.y + 40} ${c.x - pad * 4},${c.y + 40}`;
-  box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}">
+  box.innerHTML = (WIDE ? `<canvas width="${Math.round(vw * Math.min(2, devicePixelRatio || 1))}" height="${Math.round(vh * Math.min(2, devicePixelRatio || 1))}"></canvas>` : '') + `<svg xmlns="http://www.w3.org/2000/svg" width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}">
     <defs><linearGradient id="sRun" x1="0" y1="${STAD.far}" x2="0" y2="${STAD.h}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#155a31"/><stop offset=".35" stop-color="#0f4424"/><stop offset="1" stop-color="#082515"/></linearGradient></defs>
-    <rect width="${vw}" height="${vh}" fill="#06101c"/>
-    <g transform="translate(${L.toFixed(1)} ${T.toFixed(1)}) scale(${k.toFixed(4)})">${SH ? `<image href="art/stadium.webp" width="${STAD.w}" height="${STAD.h}"/><rect x="-6000" y="${STAD.far - 8}" width="14000" height="4000" fill="#06101c"/>` + side(STAD.l, 0, 902, a, c, 'L') + side(STAD.r, STAD.w, 920, b, d, 'R') + `<polygon points="${run}" fill="url(#sRun)"/>` : `<image href="art/stadium.webp" width="${STAD.w}" height="${STAD.h}"/><polygon points="${STAD.run}" fill="url(#sRun)"/>`}</g>
+    ${WIDE ? '' : `<rect width="${vw}" height="${vh}" fill="#06101c"/>`}
+    <g transform="translate(${L.toFixed(1)} ${T.toFixed(1)}) scale(${k.toFixed(4)})">${WIDE ? (location.hash.includes('stadA') ? `<polygon points="${run}" fill="url(#sRun)"/>` : '') : `<image href="art/stadium.webp" width="${STAD.w}" height="${STAD.h}"/><polygon points="${STAD.run}" fill="url(#sRun)"/>`}</g>
     <rect class="emp" width="${vw}" height="${vh}" fill="#04060a"/></svg><i class="fx"></i>`;
+  if (WIDE) location.hash.includes('stadA') ? stadRows(box.querySelector('canvas'), k, L, T, a, b, c, d) : stadWide(box.querySelector('canvas'), tl, tr, bl, br);
+}
+// v0.1.63.0: wide screens get their own painting (Canva, 1536x864), painted with a pitch whose sides slope like ours.
+// It is scaled so its far goal line sits on ours; each row then slides a few pixels so the painted touchline hides
+// just under ours. The slopes nearly match, so the slide is small and the crowd keeps its painted look.
+const STADW = { w: 1536, h: 864, far: 257, l: 578, r: 958, ny: 808, nl: 302, nr: 1233 };
+let stadWImg = null;
+function stadWide(cv, tl, tr, bl, br) {
+  const go = () => {
+    const S = STADW, W = S.w, img = stadWImg, ctx = cv.getContext('2d'), sc = cv.width / innerWidth;
+    if (!img.ext) { const e = document.createElement('canvas'); e.width = W * 3; e.height = S.h; const x = e.getContext('2d');
+      x.drawImage(img, W, 0); x.save(); x.scale(-1, 1); x.drawImage(img, -W, 0); x.drawImage(img, -W * 3, 0); x.restore(); img.ext = e; }
+    const ext = img.ext;
+    // scale: the painted far line is a little wider than ours, and sits 3px above it
+    const k = (tr.x - tl.x) * 1.03 / (S.r - S.l), L = (tl.x + tr.x) / 2 - (S.l + S.r) / 2 * k, T = tl.y - 2 - S.far * k;
+    const toP = q => ({ x: (q.x - L) / k, y: (q.y - T) / k }), a = toP(tl), b = toP(tr), c = toP(bl), d = toP(br);
+    ctx.setTransform(sc, 0, 0, sc, 0, 0); ctx.fillStyle = '#06101c'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+    ctx.imageSmoothingQuality = 'high';
+    const lerp = (p, q, y) => p.x + (q.x - p.x) * (y - p.y) / (q.y - p.y);
+    const pL = y => S.l + (S.nl - S.l) * (y - S.far) / (S.ny - S.far), pR = y => S.r + (S.nr - S.r) * (y - S.far) / (S.ny - S.far);
+    const oL = y => lerp(a, c, y) + 7 / k, oR = y => lerp(b, d, y) - 7 / k;
+    // below the painted near line the rows of the side stands repeat (the slide keeps following our touchline)
+    const yMax = 800, band = 96, srcRow = y => (y <= yMax ? y : yMax - band + ((y - yMax) % band));
+    const ramp = y => Math.max(0, Math.min(1, (y - (S.far - 180)) / 180));
+    const step = 2, bottom = (innerHeight - T) / k + 4;
+    const row = (sx0, sx1, sy, dx0, dx1, dy, dh) => { if (sx1 - sx0 > .5 && dx1 - dx0 > .5) ctx.drawImage(ext, sx0 + W, sy, sx1 - sx0, step, L + dx0 * k, dy, (dx1 - dx0) * k, dh); };
+    for (let y = Math.max(0, Math.floor(-T / k) - 2); y < bottom; y += step) {
+      const dy = T + y * k, dh = step * k + 1;
+      if (y < S.far) {
+        const r = ramp(y), sl = (a.x - S.l) * r, sr = (b.x - S.r) * r;
+        row(-W, S.l, Math.max(0, y), -W + sl, S.l + sl, dy, dh);
+        row(S.l, S.r, Math.max(0, y), S.l + sl, S.r + sr, dy, dh);
+        row(S.r, 2 * W, Math.max(0, y), S.r + sr, 2 * W + sr, dy, dh);
+        continue;
+      }
+      const ys = srcRow(y), sl = oL(y) - pL(ys), sr = oR(y) - pR(ys), mid = (pL(ys) + pR(ys)) / 2;
+      row(-W, mid, ys, -W + sl, mid + sl, dy, dh);
+      row(mid, 2 * W, ys, mid + sr, 2 * W + sr, dy, dh);
+    }
+  };
+  if (stadWImg && stadWImg.complete && stadWImg.naturalWidth) return go();
+  if (!stadWImg) { stadWImg = new Image(); stadWImg.src = 'art/stadwide.webp'; }
+  stadWImg.addEventListener('load', go, { once: true });
+}
+// v0.1.62.1: on wide screens the painting is redrawn row by row. Each row of seats keeps its own look, but the left and
+// right stands slide sideways so their foot meets our touchline (the painted pitch is wider and steeper than ours).
+// Past the painting's edges a mirrored copy carries the stands on to the screen edge.
+let stadImg = null;
+function stadRows(cv, k, L, T, a, b, c, d) {
+  const go = () => {
+    const W = STAD.w, ctx = cv.getContext('2d'), sc = cv.width / innerWidth, far = STAD.far;
+    if (!stadImg.ext) { const e = document.createElement('canvas'); e.width = W * 3; e.height = STAD.h; const x = e.getContext('2d');
+      x.drawImage(stadImg, W, 0); x.save(); x.scale(-1, 1); x.drawImage(stadImg, -W, 0); x.drawImage(stadImg, -W * 3, 0); x.restore(); stadImg.ext = e; }
+    const ext = stadImg.ext;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0); ctx.fillStyle = '#06101c'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+    ctx.imageSmoothingQuality = 'high';
+    const lerp = (p, q, y) => p.x + (q.x - p.x) * (y - p.y) / (q.y - p.y);
+    // where the painting's own stands meet its pitch (left foot 393,728 -> 0,902; right 758,728 -> 1152,920)
+    const pL = y => y <= far ? STAD.l : STAD.l - STAD.l * (y - far) / (902 - far), pR = y => y <= far ? STAD.r : STAD.r + (W - STAD.r) * (y - far) / (920 - far);
+    const oL = y => y <= a.y ? a.x : lerp(a, c, y), oR = y => y <= b.y ? b.x : lerp(b, d, y);
+    // the shift fades in over the far stand so the roof and floodlights stay where they are painted
+    const ramp = y => Math.max(0, Math.min(1, (y - (far - 260)) / 260));
+    const step = 2, bottom = Math.min(STAD.h * 2, (innerHeight - T) / k + 4), x0 = -L / k - 4, x1 = (innerWidth - L) / k + 4;
+    // below this row the painted side stands get too thin, so lower rows reuse the band of seat rows just above it
+    const yMax = 836, band = 72, srcRow = y => (y <= yMax ? y : yMax - band + ((y - yMax) % band));
+    const row = (sx0, sx1, sy, dx0, dx1, dy, dh) => { if (sx1 - sx0 > .5 && dx1 - dx0 > .5) ctx.drawImage(ext, sx0 + W, sy, sx1 - sx0, step, L + dx0 * k, dy, (dx1 - dx0) * k, dh); };
+    for (let y = Math.max(0, Math.floor(-T / k) - 2); y < bottom; y += step) {
+      const dy = T + y * k, dh = step * k + 1;
+      if (y < far) {
+        const r = ramp(y), sl = (a.x - STAD.l) * r, sr = (b.x - STAD.r) * r;
+        row(-W, STAD.l, y, -W + sl, STAD.l + sl, dy, dh);
+        row(STAD.l, STAD.r, y, STAD.l + sl, STAD.r + sr, dy, dh);
+        row(STAD.r, 2 * W, y, STAD.r + sr, 2 * W + sr, dy, dh);
+        continue;
+      }
+      const ys = srcRow(y), xl = pL(ys), xr = pR(ys), tl = oL(y) + 12 / k, tr = oR(y) - 12 / k;
+      // left stand: the painted stand plus its mirror image (-xl..xl), its foot on our touchline; where that is too
+      // short it repeats outwards (the copies meet mirror to mirror, so there is no seam), never stretched
+      for (let e = tl, n = 0; e > x0 && n < 12; e -= 2 * xl, n++) { const w = Math.min(2 * xl, e - x0); row(xl - w, xl, ys, e - w, e, dy, dh); }
+      for (let e = tr, n = 0; e < x1 && n < 12; e += 2 * (W - xr), n++) { const w = Math.min(2 * (W - xr), x1 - e); row(xr, xr + w, ys, e, e + w, dy, dh); }
+    }
+  };
+  if (stadImg && stadImg.complete && stadImg.naturalWidth) return go();
+  if (!stadImg) { stadImg = new Image(); stadImg.src = 'art/stadium.webp'; }
+  stadImg.addEventListener('load', go, { once: true });
 }
 
 function cardInner(key, plain) {
@@ -3404,7 +3481,7 @@ function introButtons() {
 }
 $('ver').textContent = `Matchnight: The Card Game ${BUILD}`;
 // v0.1.25.0: the latest update, by name (change it with every new feature update)
-const UPDATE = { name: 'The Clean Sheet update', line: 'A calmer stadium on laptops and card pop-ups that fit your phone' };
+const UPDATE = { name: 'The Wide Angle update', line: 'A new painted stadium for laptop and wide screens' };
 $('introNew').innerHTML = `<span>Just updated</span><b>${UPDATE.name}</b>: ${UPDATE.line}.`;
 $('wlQuick').href = WAITLIST_URL;
 $('credit').innerHTML = `A free promo game set in the world of Matchnight. Version <b>${BUILD.replace(/^v/, '')}</b>. Small club. Big nights.`;
@@ -3614,7 +3691,7 @@ function soundButton() {
 }
 soundButton();
 // v0.1.57.0: on the site the paintings are separate files (build.py fills PREFETCH); fetch them once the start screen is up
-const PREFETCH = ["art/bfacea.webp", "art/bfaceb.webp", "art/bfacec.webp", "art/bfaced.webp", "art/block.webp", "art/chip.webp", "art/finish.webp", "art/freekick.webp", "art/header.webp", "art/holdup.webp", "art/intercept.webp", "art/kdive.webp", "art/klift.webp", "art/kmedal.webp", "art/kout.webp", "art/kready.webp", "art/longball.webp", "art/onetwo.webp", "art/overhead.webp", "art/overlap.webp", "art/pass.webp", "art/pdeadly.webp", "art/penalty.webp", "art/pengine.webp", "art/pironwall.webp", "art/pmaestro.webp", "art/prock.webp", "art/psharp.webp", "art/rabona.webp", "art/shield.webp", "art/slide.webp", "art/stadium.webp", "art/switch.webp", "art/tackle.webp", "art/teamtalk.webp", "art/through.webp", "art/thunder.webp", "art/trap.webp", "art/var.webp", "art/wall.webp"];
+const PREFETCH = ["art/bfacea.webp", "art/bfaceb.webp", "art/bfacec.webp", "art/bfaced.webp", "art/block.webp", "art/chip.webp", "art/finish.webp", "art/freekick.webp", "art/header.webp", "art/holdup.webp", "art/intercept.webp", "art/kdive.webp", "art/klift.webp", "art/kmedal.webp", "art/kout.webp", "art/kready.webp", "art/longball.webp", "art/onetwo.webp", "art/overhead.webp", "art/overlap.webp", "art/pass.webp", "art/pdeadly.webp", "art/penalty.webp", "art/pengine.webp", "art/pironwall.webp", "art/pmaestro.webp", "art/prock.webp", "art/psharp.webp", "art/rabona.webp", "art/shield.webp", "art/slide.webp", "art/stadium.webp", "art/stadwide.webp", "art/switch.webp", "art/tackle.webp", "art/teamtalk.webp", "art/through.webp", "art/thunder.webp", "art/trap.webp", "art/var.webp", "art/wall.webp"];
 var PICKWARM = Promise.resolve();
 // v0.1.58.0: first the 42 small faces of the nation-pick screen (and their kit colours), only then the rest
 function warmPick() {
