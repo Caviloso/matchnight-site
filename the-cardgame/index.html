@@ -901,6 +901,10 @@ html.tilt .stands::after { content: ''; position: absolute; inset: 0; background
 html.tilt .boards { display: flex; position: absolute; z-index: 1; justify-content: space-around; align-items: center; background: linear-gradient(180deg, #11151c, #000); border-top: 1.5px solid var(--lamp);
   font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--lamp); white-space: nowrap; overflow: hidden; pointer-events: none; }
 html.tilt .boards span:nth-child(2n) { color: var(--chalk); }
+/* v0.1.64.0: keep the middle clear, the goal stands in front of it (narrow boards drop "World Championship") */
+html.tilt .boards { justify-content: space-between; padding: 0 2.5%; gap: 1.1em; }
+html.tilt .boards span:nth-child(2) { margin-right: auto; }
+html.tilt .boards.nar span:nth-child(2n) { display: none; }
 html.tilt .goal3d { display: block; position: absolute; z-index: 2; pointer-events: none; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); transform-origin: 50% 100%; }
 .goal3d.ripple { animation: net3d .55s ease 3; }
 @keyframes net3d { 50% { filter: drop-shadow(0 0 10px rgba(255,204,26,.9)); transform: scaleY(1.12); } }
@@ -1150,6 +1154,9 @@ html.tilt #stage .mat.roar .stands::before { animation: crowdjump .3s ease-in-ou
 #stad { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #02040a; }
 html.tilt #stage:not([hidden]) > #stad { display: block; }
 #stad canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stad canvas.bowl { inset: auto; left: 0; top: 0; width: auto; height: auto; transform-origin: 0 0; opacity: 0; transition: opacity .5s, filter .4s; }
+#stad canvas.bowl.in { opacity: 1; }
+#stage:has(.mat.roar) #stad canvas.bowl { filter: brightness(1.2) saturate(1.15); }
 #stad svg { position: absolute; inset: 0; display: block; transition: filter .4s; }
 #stad .emp { opacity: calc((1 - var(--crowd)) * .3); transition: opacity .4s; }
 /* camera flashes in the stands when a goal goes in */
@@ -1161,10 +1168,10 @@ html.tilt #stage:not([hidden]) > #stad { display: block; }
 /* keep the panels readable: darker under the hand, and behind the right column on laptops */
 #stad::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(2,4,8,.6) 76%, rgba(2,4,8,.88)); }
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) and (min-height: 540px) {
-  #stad::after { background: linear-gradient(90deg, transparent 0 var(--stadR, 60%), rgba(2,4,8,.72) calc(var(--stadR, 60%) + 12%)), linear-gradient(transparent 70%, rgba(2,4,8,.5)); }
+  #stad::after { background: linear-gradient(90deg, transparent 0 var(--stadR, 60%), rgba(3,5,10,.97) calc(var(--stadR, 60%) + 4%)), linear-gradient(transparent 70%, rgba(2,4,8,.5)); }
 }
 @media (orientation: landscape) and (min-width: 560px) and (max-height: 539px) {
-  #stad::after { background: linear-gradient(90deg, transparent 0 var(--stadR, 60%), rgba(2,4,8,.72) calc(var(--stadR, 60%) + 12%)); }
+  #stad::after { background: linear-gradient(90deg, transparent 0 var(--stadR, 60%), rgba(3,5,10,.97) calc(var(--stadR, 60%) + 4%)); }
 }
 /* the pitch box opens up: no frame, no dark panel, the old dotted crowd strip goes (the final's paper still falls) */
 html.tilt #stage .mat { background: transparent; border-color: transparent; box-shadow: none; }
@@ -1566,7 +1573,7 @@ button.alb:hover .cback, button.alb:focus-visible .cback { rotate: 0deg; }
 <script>
 (() => {
 'use strict';
-const BUILD = 'v0.1.63.1';
+const BUILD = 'v0.1.64.0';
 const NATIONS = [{"c":"ARG","n":"Argentina","s":0.95,"r":2,"cf":"SAM","f":["h3","#74acdf","#f4f4f4","#74acdf"],"k":["#74acdf","#f4f4f4"],"fw":["Rodrigo Bianchi","Gonzalo Ortiz","Joaquín Paredes","Germán Romero"],"mf":["Franco López","Federico Rodríguez","Bautista Medina","Matías Pérez"],"df":["Julián González","Leandro Ruiz","Emiliano Acosta","Thiago Giménez"],"play":1},{"c":"ESP","n":"Spain","s":0.96,"r":1,"cf":"EUR","f":["h3","#c60b1e","#ffc400","#c60b1e"],"k":["#c60b1e","#ffc400"],"fw":["Sergio Guerrero","Mikel Blanco","Aitor Ibarra","Ander Pascual"],"mf":["Pau Cruz","Álvaro Hidalgo","Álvaro Prieto","Jon Morales"],"df":["Iván Carrasco","Jorge Gómez","Álvaro Martínez","Pau Navarro"],"play":1},{"c":"FRA","n":"France","s":0.93,"r":3,"cf":"EUR","f":["v3","#002395","#f4f4f4","#ed2939"],"k":["#1f3a93","#f4f4f4"],"fw":["Youssef Robin","Loïc Girard","Rayan Morin","Antoine Roux"],"mf":["Étienne Rousseau","Damien Duval","Adrien Fontaine","Bastien Delorme"],"df":["Killian Lambert","Jérémy Barbier","Alexandre Traoré","Antoine Mercier"],"play":1},{"c":"BRA","n":"Brazil","s":0.89,"r":6,"cf":"SAM","f":["disc","#009c3b","#ffdf00"],"k":["#009c3b","#ffdf00"],"fw":["Vinícius Rodrigues","Yuri Lima","Bruno Monteiro","Renan Gomes"],"mf":["Douglas da Mata","Pedro Correia","Rafael Moreira","Murilo Silva"],"df":["Leandro Campos","Jefferson Fonseca","Éder Ferreira","Caio Cavalcanti"],"play":1},{"c":"ENG","n":"England","s":0.93,"r":4,"cf":"EUR","f":["plus","#f4f4f4","#ce1124"],"k":["#f4f4f4","#ce1124"],"fw":["Will Wilde","Louie Pickering","Reece Parr","Shaun Hutton"],"mf":["Nathan Lees","Jake Pilling","Aaron Heslop","Reece Hollis"],"df":["George Bolton","Scott Clayton","Morgan Tate","Shaun Aldridge"],"play":1},{"c":"POR","n":"Portugal","s":0.91,"r":5,"cf":"EUR","f":["v2","#006600","#ff0000"],"k":["#b3122e","#0b7a3b"],"fw":["Nuno Teixeira","Rafael Tavares","Nuno Lourenço","Rui Ramos"],"mf":["Bernardo Gonçalves","Nuno Soares","Renato Araújo","Danilo Rodrigues"],"df":["Bernardo Castro","Miguel Machado","Hugo Matos","Gonçalo Almeida"]},{"c":"NED","n":"Netherlands","s":0.86,"r":9,"cf":"EUR","f":["h3","#ae1c28","#f4f4f4","#21468b"],"k":["#f36c21","#1b1b1b"],"fw":["Sem de Groot","Joris Mulder","Stijn van der Veen","Thijs van der Linden"],"mf":["Quincy van Vliet","Ricardo van der Meer","Sem Hendriks","Stijn Smit"],"df":["Floris de Haan","Sem Postma","Tim Bakker","Jurgen Visser"]},{"c":"GER","n":"Germany","s":0.85,"r":11,"cf":"EUR","f":["h3","#1b1b1b","#dd0000","#ffce00"],"k":["#f4f4f4","#1b1b1b"],"fw":["Florian Günther","Timo Kaiser","Nils Krause","Mats Schmitt"],"mf":["Finn Baumann","Robin König","Tim Vogel","Florian Schmid"],"df":["Felix Schneider","Malte Herrmann","Finn Maier","Moritz Walter"],"play":1},{"c":"BEL","n":"Belgium","s":0.88,"r":8,"cf":"EUR","f":["v3","#1b1b1b","#fdda24","#ef3340"],"k":["#d01c1f","#fdda24"],"fw":["Ruben Van Damme","Ruben Verhaegen","Jens Bastiaens","Mathias Cools"],"mf":["Pieter Claessens","Milan Pauwels","Louis Renard","Arnaud Vervoort"],"df":["Jarne Van Hecke","Youri Smets","Wout Maes","Youri Claes"],"play":1},{"c":"ITA","n":"Italy","s":0.81,"r":14,"cf":"EUR","f":["v3","#009246","#f4f4f4","#ce2b37"],"k":["#1f5fbf","#f4f4f4"],"fw":["Michele Gatti","Davide Marini","Simone Grasso","Federico De Luca"],"mf":["Nicolò Russo","Leonardo Pellegrini","Edoardo Rizzo","Alberto Conti"],"df":["Luca Ferrara","Vincenzo Sala","Riccardo Caruso","Marco Valentini"],"play":1},{"c":"MAR","n":"Morocco","s":0.88,"r":7,"cf":"AFR","f":["disc","#c1272d","#006233"],"k":["#c1272d","#006233"],"fw":["Oussama Chaouki","Hamza Cherif","Achraf Toumi","Adel Bouzid"],"mf":["Oussama Bennani","Anas Tazi","Yassine Mansouri","Zakaria Idrissi"],"df":["Youssef Khalil","Ilyas Ziani","Ayoub Lahlou","Walid Hamdi"],"play":1},{"c":"CRO","n":"Croatia","s":0.8,"r":15,"cf":"EUR","f":["h3","#ff0000","#f4f4f4","#171796"],"k":["#ff0000","#f4f4f4"],"fw":["Filip Wójcik"],"mf":["Ivan Babić"],"df":["Kamil Jovanović"]},{"c":"COL","n":"Colombia","s":0.86,"r":10,"cf":"SAM","f":["h3","#fcd116","#003893","#ce1126"],"k":["#fcd116","#003893"],"fw":["Diego Aguilar"],"mf":["Wilmer Cárdenas"],"df":["Érick Martínez"]},{"c":"URU","n":"Uruguay","s":0.77,"r":20,"cf":"SAM","f":["h3","#f4f4f4","#0038a8","#f4f4f4"],"k":["#0038a8","#f4f4f4"],"fw":["Joaquín González"],"mf":["Agustín Álvarez"],"df":["Julián Romero"]},{"c":"JPN","n":"Japan","s":0.78,"r":17,"cf":"ASI","f":["disc","#f4f4f4","#bc002d"],"k":["#bc002d","#f4f4f4"],"fw":["Sota Kobayashi","Hiroki Matsumoto","Ryo Yamamoto","Haruto Ogawa"],"mf":["Takumi Shimizu","Kenta Hayashi","Kaito Inoue","Yuya Ikeda"],"df":["Kohei Kimura","Yuki Ito","Shota Sato","Daiki Kato"],"play":1},{"c":"SEN","n":"Senegal","s":0.78,"r":18,"cf":"AFR","f":["v3","#00853f","#fdef42","#e31b23"],"k":["#00853f","#fdef42"],"fw":["Ibrahim Balogun","Cheikh Diop","Moussa Sarr","Idrissa Camara"],"mf":["Bakary Okeke","Ousmane Ndiaye","Abdoulaye Sow","Seydou Gueye"],"df":["Serge Boateng","Lamine Cissé","Victor Coulibaly","Mamadou Touré"],"play":1},{"c":"SUI","n":"Switzerland","s":0.84,"r":12,"cf":"EUR","f":["plus","#d52b1e","#f4f4f4"],"k":["#d52b1e","#f4f4f4"],"fw":["Timo Klein"],"mf":["Kai Lang"],"df":["Timo Richter"]},{"c":"DEN","n":"Denmark","s":0.77,"r":21,"cf":"EUR","f":["cross","#c8102e","#f4f4f4"],"k":["#c8102e","#f4f4f4"],"fw":["Gustav Andersen"],"mf":["Oliver Lund"],"df":["Oliver Østergaard"]},{"c":"USA","n":"United States","s":0.79,"r":16,"cf":"NAM","f":["h3","#b22234","#f4f4f4","#3c3b6e"],"k":["#b22234","#f4f4f4"],"fw":["Tyler Scott"],"mf":["Gavin Wilson"],"df":["Logan Mitchell"]},{"c":"AUT","n":"Austria","s":0.76,"r":22,"cf":"EUR","f":["h3","#ed2939","#f4f4f4","#ed2939"],"k":["#ed2939","#f4f4f4"],"fw":["Marvin Winkler"],"mf":["Christoph Bauer"],"df":["Sebastian Huber"]},{"c":"MEX","n":"Mexico","s":0.82,"r":13,"cf":"NAM","f":["v3","#006847","#f4f4f4","#ce1126"],"k":["#006847","#f4f4f4"],"fw":["Rodrigo Ramos","Raúl Saldaña","José Olvera","Jesús Jaramillo"],"mf":["Jorge Ramírez","Mauricio Villalobos","Miguel Zamora","Uriel Valenzuela"],"df":["Rogelio Pérez","Luis Arreola","Érick López","Carlos Urías"],"play":1},{"c":"ECU","n":"Ecuador","s":0.74,"r":24,"cf":"SAM","f":["h3","#ffd100","#0072ce","#ef3340"],"k":["#ffd100","#0072ce"],"fw":["José Arreola"],"mf":["José Vázquez"],"df":["Byron Cotacachi"]},{"c":"TUR","n":"Turkey","s":0.7,"r":33,"cf":"EUR","f":["disc","#e30a17","#f4f4f4"],"k":["#e30a17","#f4f4f4"],"fw":["Emre Arslan"],"mf":["Arda Yılmaz"],"df":["Kaan Doğan"]},{"c":"IRN","n":"Iran","s":0.75,"r":23,"cf":"ASI","f":["h3","#239f40","#f4f4f4","#da0000"],"k":["#239f40","#f4f4f4"],"fw":["Omid Ghasemi"],"mf":["Amir Moradi"],"df":["Mohammad Tehrani"]},{"c":"KOR","n":"South Korea","s":0.72,"r":30,"cf":"ASI","f":["disc","#f4f4f4","#0047a0"],"k":["#0047a0","#f4f4f4"],"fw":["Jae-won Lee"],"mf":["Ha-jun Jung"],"df":["Seung-ho Han"]},{"c":"UKR","n":"Ukraine","s":0.7,"r":36,"cf":"EUR","f":["h2","#0057b7","#ffd700"],"k":["#0057b7","#ffd700"],"fw":["Luka Novotný"],"mf":["Lukáš Kamiński"],"df":["Ondřej Pavlović"]},{"c":"NOR","n":"Norway","s":0.78,"r":19,"cf":"EUR","f":["cross","#ba0c2f","#f4f4f4","#00205b"],"k":["#ba0c2f","#f4f4f4"],"fw":["Emil Andersen"],"mf":["Ole Johansen"],"df":["Anton Andersson"]},{"c":"CAN","n":"Canada","s":0.74,"r":25,"cf":"NAM","f":["v3","#ff0000","#f4f4f4","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Tanner Taylor","Gavin Harris","Josh Mitchell","Austin Thompson"],"mf":["Noah Clark","Mason Thibodeau","Chase White","Jordan Adams"],"df":["Owen Kowalchuk","Ethan Young","Drew Davis","Christian Brown"],"play":1},{"c":"POL","n":"Poland","s":0.69,"r":38,"cf":"EUR","f":["h2","#f4f4f4","#dc143c"],"k":["#dc143c","#f4f4f4"],"fw":["Tomáš Grabowski"],"mf":["Dušan Krawczyk"],"df":["Kamil Horvat"]},{"c":"RUS","n":"Russia","s":0.7,"r":35,"cf":"EUR","f":["h3","#f4f4f4","#0039a6","#d52b1e"],"k":["#f4f4f4","#d52b1e"],"fw":["Artyom Belov"],"mf":["Kirill Zaitsev"],"df":["Denis Orlov"]},{"c":"WAL","n":"Wales","s":0.68,"r":41,"cf":"EUR","f":["h2","#f4f4f4","#00b140"],"k":["#00b140","#f4f4f4"],"fw":["Dafydd Bowen"],"mf":["Cai Lewis"],"df":["Rhodri Llewellyn"]},{"c":"EGY","n":"Egypt","s":0.73,"r":26,"cf":"AFR","f":["h3","#ce1126","#f4f4f4","#1b1b1b"],"k":["#ce1126","#f4f4f4"],"fw":["Youssef Saidi"],"mf":["Amine El Amrani"],"df":["Oussama Fassi"]},{"c":"SCO","n":"Scotland","s":0.66,"r":44,"cf":"EUR","f":["diag","#005eb8","#f4f4f4"],"k":["#005eb8","#f4f4f4"],"fw":["Rory Galbraith"],"mf":["Jamie Hamilton"],"df":["Euan McLeish"]},{"c":"SRB","n":"Serbia","s":0.66,"r":46,"cf":"EUR","f":["h3","#c6363c","#0c4076","#f4f4f4"],"k":["#c6363c","#0c4076"],"fw":["Ondřej Vuković"],"mf":["Aleksandar Horvat"],"df":["Nikola Kowalski"]},{"c":"ALG","n":"Algeria","s":0.71,"r":32,"cf":"AFR","f":["v2","#006633","#f4f4f4"],"k":["#006633","#f4f4f4"],"fw":["Walid Idrissi"],"mf":["Mehdi Bouzid"],"df":["Achraf Saidi"]},{"c":"CIV","n":"Ivory Coast","s":0.73,"r":28,"cf":"AFR","f":["v3","#f77f00","#f4f4f4","#009e60"],"k":["#f77f00","#f4f4f4"],"fw":["Mamadou Traoré"],"mf":["Serge Sow"],"df":["Junior Coulibaly"]},{"c":"AUS","n":"Australia","s":0.73,"r":27,"cf":"ASI","f":["disc","#012169","#f4f4f4"],"k":["#012169","#f4f4f4"],"fw":["Nathaniel Hughes"],"mf":["Bailey Wilson"],"df":["Lachlan Tonkin"]},{"c":"HUN","n":"Hungary","s":0.7,"r":37,"cf":"EUR","f":["h3","#ce2939","#f4f4f4","#477050"],"k":["#ce2939","#f4f4f4"],"fw":["Péter Lakatos"],"mf":["Zalán Kovács"],"df":["Barnabás Fekete"]},{"c":"NGA","n":"Nigeria","s":0.72,"r":29,"cf":"AFR","f":["v3","#008751","#f4f4f4","#008751"],"k":["#008751","#f4f4f4"],"fw":["Femi Touré"],"mf":["Cheikh Nwosu"],"df":["Kofi Balogun"]},{"c":"CZE","n":"Czechia","s":0.63,"r":53,"cf":"EUR","f":["tri","#f4f4f4","#d7141a","#11457e"],"k":["#d7141a","#f4f4f4"],"fw":["Goran Babić"],"mf":["Tomáš Petrović"],"df":["Bartosz Kovačević"]},{"c":"SWE","n":"Sweden","s":0.7,"r":34,"cf":"EUR","f":["cross","#006aa7","#fecc00"],"k":["#006aa7","#fecc00"],"fw":["Anton Nyberg"],"mf":["Erik Olsen"],"df":["Frederik Lund"]},{"c":"PAR","n":"Paraguay","s":0.71,"r":31,"cf":"SAM","f":["h3","#d52b1e","#f4f4f4","#0038a8"],"k":["#d52b1e","#f4f4f4"],"fw":["Julián Rojas"],"mf":["Ezequiel Cabral"],"df":["Santiago Ledesma"]},{"c":"SVK","n":"Slovakia","s":0.65,"r":47,"cf":"EUR","f":["h3","#f4f4f4","#0b4ea2","#ee1c25"],"k":["#0b4ea2","#f4f4f4"],"fw":["Ivan Petrović"],"mf":["Mateusz Pavlović"],"df":["Aleksandar Wiśniewski"]},{"c":"GRE","n":"Greece","s":0.68,"r":40,"cf":"EUR","f":["h3","#0d5eaf","#f4f4f4","#0d5eaf"],"k":["#0d5eaf","#f4f4f4"],"fw":["Petros Vlachos"],"mf":["Thanasis Alexiou"],"df":["Thanasis Pappas"]},{"c":"PAN","n":"Panama","s":0.66,"r":45,"cf":"NAM","f":["h2","#f4f4f4","#da121a"],"k":["#da121a","#f4f4f4"],"fw":["Luis Martínez"],"mf":["Mauricio Padilla"],"df":["Rodrigo Villalobos"]},{"c":"TUN","n":"Tunisia","s":0.62,"r":64,"cf":"AFR","f":["disc","#e70013","#f4f4f4"],"k":["#e70013","#f4f4f4"],"fw":["Walid Fassi"],"mf":["Bilal Lahlou"],"df":["Rachid Mansouri"]},{"c":"ROU","n":"Romania","s":0.62,"r":58,"cf":"EUR","f":["v3","#002b7f","#fcd116","#ce1126"],"k":["#002b7f","#fcd116"],"fw":["Valentin Rusu"],"mf":["Bogdan Munteanu"],"df":["Marius Ionescu"]},{"c":"PER","n":"Peru","s":0.63,"r":52,"cf":"SAM","f":["v3","#d91023","#f4f4f4","#d91023"],"k":["#d91023","#f4f4f4"],"fw":["Mauricio Elizondo"],"mf":["Juan Cárdenas"],"df":["Carlos Lozano"]},{"c":"CMR","n":"Cameroon","s":0.68,"r":42,"cf":"AFR","f":["v3","#007a5e","#ce1126","#fcd116"],"k":["#007a5e","#ce1126"],"fw":["Tunde Nkemelu"],"mf":["Obinna Okafor"],"df":["Ibrahim Cissé"]},{"c":"SVN","n":"Slovenia","s":0.64,"r":49,"cf":"EUR","f":["h3","#f4f4f4","#0000ff","#ff0000"],"k":["#ff0000","#f4f4f4"],"fw":["Bartosz Nikolić"],"mf":["Dominik Knežević"],"df":["Nikola Kovačević"]},{"c":"CHI","n":"Chile","s":0.63,"r":51,"cf":"SAM","f":["tri","#f4f4f4","#d52b1e","#0039a6"],"k":["#d52b1e","#f4f4f4"],"fw":["Emiliano González"],"mf":["Agustín Giménez"],"df":["Ignacio Ortiz"]},{"c":"MLI","n":"Mali","s":0.66,"r":43,"cf":"AFR","f":["v3","#14b53a","#fcd116","#ce1126"],"k":["#14b53a","#fcd116"],"fw":["Seydou Camara"],"mf":["Kwame Owusu"],"df":["Babajide Asante"]},{"c":"COD","n":"DR Congo","s":0.69,"r":39,"cf":"AFR","f":["diag","#007fff","#ce1021"],"k":["#007fff","#ce1021"],"fw":["Kofi Camara"],"mf":["Ikechukwu Boateng"],"df":["Kwame Cissé"]},{"c":"UZB","n":"Uzbekistan","s":0.62,"r":60,"cf":"ASI","f":["h3","#0099b5","#f4f4f4","#1eb53a"],"k":["#0099b5","#f4f4f4"],"fw":["Otabek Zhaksylykov"],"mf":["Ulugbek Sadykov"],"df":["Azamat Rakhimov"]},{"c":"IRL","n":"Republic of Ireland","s":0.63,"r":56,"cf":"EUR","f":["v3","#169b62","#f4f4f4","#ff883e"],"k":["#169b62","#f4f4f4"],"fw":["Niall Kavanagh"],"mf":["Cian Kearney"],"df":["Ciaran Byrne"]},{"c":"VEN","n":"Venezuela","s":0.63,"r":50,"cf":"SAM","f":["h3","#ffcc00","#00247d","#cf142b"],"k":["#ffcc00","#00247d"],"fw":["Érick Aguilar"],"mf":["Yorman Echenagucia"],"df":["José Romo"]},{"c":"RSA","n":"South Africa","s":0.64,"r":48,"cf":"AFR","f":["tri","#de3831","#002395","#007a4d"],"k":["#de3831","#002395"],"fw":["Chisomo Ncube"],"mf":["Lyle Masilela"],"df":["Neo Zulu"]},{"c":"CHN","n":"China","s":0.5,"r":95,"cf":"ASI","f":["disc","#de2910","#ffde00"],"k":["#de2910","#ffde00"],"fw":["Bin Zhao","Peng Sun","Xin He","Zihao Guo"],"mf":["Tao Huang","Ming Han","Shuai Deng","Tianyu Zhu"],"df":["Zhen Ma","Jie Feng","Feng Tang","Wei Luo"],"play":1}];
 const NAT = Object.fromEntries(NATIONS.map(n => [n.c, n]));
 const SHORTN = { 'Republic of Ireland': 'Ireland', 'United States': 'USA', 'South Africa': 'S. Africa' };
@@ -2404,6 +2411,8 @@ function placeTurf(g) {
   Object.assign(bd.style, { left: (tl.x - 10) + 'px', width: (tr.x - tl.x + 20) + 'px', top: (tl.y - bh - 2) + 'px', height: bh + 'px', fontSize: (bh * .72) + 'px' });
   const gl = g.p({ x: g.TW * .38, y: 0 }), gr = g.p({ x: g.TW * .62, y: 0 }), gw = gr.x - gl.x, gh = gw * .36, gs = $('goal3d');
   Object.assign(gs.style, { left: gl.x + 'px', top: (gl.y - gh) + 'px', width: gw + 'px', height: gh + 'px' });
+  bd.classList.remove('nar'); const b2 = bd.children[1];
+  if (bd.offsetLeft + b2.offsetLeft + b2.offsetWidth > gl.x - 4) bd.classList.add('nar');
   drawStad(g);
 }
 
@@ -2428,7 +2437,9 @@ function drawStad(g) {
   const a = toP(tl), b = toP(tr), c = toP(bl), d = toP(br);
   // upright screens keep the old look; wide and sideways screens get stands that come right up to our touchlines
   const WIDE = vw >= vh && !location.hash.includes('oldstad');
-  // v0.1.63.1: until the new modelled stadium is ready, wide screens get a plain night glow (#stadwide / #stadA show the paintings)
+  // v0.1.64.0: the modelled stadium (Blender, rendered from our own pitch camera, then painted over)
+  if (!/stadwide|stadA|stadglow|oldstad/.test(location.hash)) { stadBowl(box, g, P, vw, vh); return; }
+  // v0.1.63.1 plain night glow, kept as a fallback (#stadglow)
   if (WIDE && !/stadwide|stadA/.test(location.hash)) {
     const bl0 = P({ x: 0, y: g.TH }), cy = (tl.y + bl0.y) / 2, rx = (tr.x - tl.x) * 1.5, ry = (bl0.y - tl.y) * 1.2;
     box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}">
@@ -2446,6 +2457,54 @@ function drawStad(g) {
     <g transform="translate(${L.toFixed(1)} ${T.toFixed(1)}) scale(${k.toFixed(4)})">${WIDE ? (location.hash.includes('stadA') ? `<polygon points="${run}" fill="url(#sRun)"/>` : '') : `<image href="art/stadium.webp" width="${STAD.w}" height="${STAD.h}"/><polygon points="${STAD.run}" fill="url(#sRun)"/>`}</g>
     <rect class="emp" width="${vw}" height="${vh}" fill="#04060a"/></svg><i class="fx"></i>`;
   if (WIDE) location.hash.includes('stadA') ? stadRows(box.querySelector('canvas'), k, L, T, a, b, c, d) : stadWide(box.querySelector('canvas'), tl, tr, bl, br);
+}
+// v0.1.64.0: the stadium bowl is a Blender model rendered with exactly the game's pitch camera (perspective 520px,
+// tilt 50deg) and painted over. STADB = where the pitch corners sit in that render (0..1). A homography (CSS matrix3d)
+// pins those corners to our pitch at any screen size. The fans render grey; a mask (red = ours, green = theirs)
+// colours them in each match's kits.
+// A = wide screens (rendered at 1640x664), B = upright screens (rendered at 390x844). Night (Kevin's pick; the dusk sample is kept in project files art/stadium/dusk-sample/).
+const STADB = {
+  A: { night: 'art/stadnight.webp', mask: 'art/stadmask.webp', tl: [.27550, .38293], tr: [.45505, .38293], bl: [.19699, .85578], br: [.53356, .85578] },
+  B: { night: 'art/stadnightb.webp', mask: 'art/stadmaskb.webp', tl: [.33717, .32289], tr: [.65387, .32289], bl: [.23582, .60410], br: [.75522, .60410] } };
+const stadBImg = {};
+function stadLoad(u) { if (!stadBImg[u]) { const im = new Image(); im.decoding = 'async'; im.src = u; stadBImg[u] = im; } return stadBImg[u]; }
+function hexRGB(h) { h = (h || '').trim().replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h, 16); return isNaN(n) ? [200, 200, 200] : [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function homog(src, dst) {  // 4 point pairs -> 3x3 (as 8 numbers, h33 = 1)
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+  for (let c = 0; c < 8; c++) { let m = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
+    [A[c], A[m]] = [A[m], A[c]]; [b[c], b[m]] = [b[m], b[c]];
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } }
+  return b.map((v, i) => v / A[i][i]);
+}
+function stadBowl(box, g, P, vw, vh) {
+  const S = STADB[vw >= vh ? 'A' : 'B'], cs = getComputedStyle(document.documentElement);
+  const us = hexRGB(cs.getPropertyValue('--us')), them = hexRGB(cs.getPropertyValue('--them'));
+  box.innerHTML = `<canvas class="bowl"></canvas><svg xmlns="http://www.w3.org/2000/svg" width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}"><rect class="emp" width="${vw}" height="${vh}" fill="#04060a"/></svg><i class="fx"></i>`;
+  const cv = box.querySelector('canvas'), im = stadLoad(S.night), mk = stadLoad(S.mask);
+  const go = () => {
+    if (!im.naturalWidth || !mk.naturalWidth || !cv.isConnected) return;
+    const W = im.naturalWidth, H = im.naturalHeight, key = us + '|' + them;
+    if (!im.tinted || im.tinted.k !== key) {
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(mk, 0, 0, W, H); const m = x.getImageData(0, 0, W, H).data;
+      x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, W, H), p = d.data;
+      for (let i = 0; i < p.length; i += 4) {
+        const r = m[i] / 255, gg = m[i + 1] / 255; if (r + gg < .02) continue;
+        const l = Math.min(1.15, (p[i] + p[i + 1] + p[i + 2]) / 3 / 110), o = 1 - (r + gg) * .78;  // 110 ~ the lit grey of a shirt (soft pass)
+        for (let j = 0; j < 3; j++) p[i + j] = Math.min(255, p[i + j] * Math.max(0, o) + l * (us[j] * r + them[j] * gg) * .78);
+      }
+      x.putImageData(d, 0, 0); im.tinted = c; im.tinted.k = key;
+    }
+    cv.width = W; cv.height = H; cv.getContext('2d').drawImage(im.tinted, 0, 0);
+    const pts = ['tl', 'tr', 'bl', 'br'], src = pts.map(k => [S[k][0] * W, S[k][1] * H]);
+    const dst = [P({ x: 0, y: 0 }), P({ x: g.TW, y: 0 }), P({ x: 0, y: g.TH }), P({ x: g.TW, y: g.TH })].map(q => [q.x, q.y]);
+    const [a, b, c, d, e, f, h1, h2] = homog(src, dst);
+    cv.style.transform = `matrix3d(${[a, d, 0, h1, b, e, 0, h2, 0, 0, 1, 0, c, f, 0, 1].map(v => +v.toPrecision(9)).join(',')})`;
+    cv.classList.add('in');
+  };
+  [im, mk].forEach(i => { if (!i.complete) i.addEventListener('load', go, { once: true }); }); go();
 }
 // v0.1.63.0: wide screens get their own painting (Canva, 1536x864), painted with a pitch whose sides slope like ours.
 // It is scaled so its far goal line sits on ours; each row then slides a few pixels so the painted touchline hides
@@ -3492,7 +3551,7 @@ function introButtons() {
 }
 $('ver').textContent = `Matchnight: The Card Game ${BUILD}`;
 // v0.1.25.0: the latest update, by name (change it with every new feature update)
-const UPDATE = { name: 'The Wide Angle update', line: 'A new painted stadium for laptop and wide screens' };
+const UPDATE = { name: 'The Floodlit Bowl update', line: 'A new night stadium round the pitch, with the crowd in both teams\' colours' };
 $('introNew').innerHTML = `<span>Just updated</span><b>${UPDATE.name}</b>: ${UPDATE.line}.`;
 $('wlQuick').href = WAITLIST_URL;
 $('credit').innerHTML = `A free promo game set in the world of Matchnight. Version <b>${BUILD.replace(/^v/, '')}</b>. Small club. Big nights.`;
@@ -3702,7 +3761,7 @@ function soundButton() {
 }
 soundButton();
 // v0.1.57.0: on the site the paintings are separate files (build.py fills PREFETCH); fetch them once the start screen is up
-const PREFETCH = ["art/bfacea.webp", "art/bfaceb.webp", "art/bfacec.webp", "art/bfaced.webp", "art/block.webp", "art/chip.webp", "art/finish.webp", "art/freekick.webp", "art/header.webp", "art/holdup.webp", "art/intercept.webp", "art/kdive.webp", "art/klift.webp", "art/kmedal.webp", "art/kout.webp", "art/kready.webp", "art/longball.webp", "art/onetwo.webp", "art/overhead.webp", "art/overlap.webp", "art/pass.webp", "art/pdeadly.webp", "art/penalty.webp", "art/pengine.webp", "art/pironwall.webp", "art/pmaestro.webp", "art/prock.webp", "art/psharp.webp", "art/rabona.webp", "art/shield.webp", "art/slide.webp", "art/stadium.webp", "art/stadwide.webp", "art/switch.webp", "art/tackle.webp", "art/teamtalk.webp", "art/through.webp", "art/thunder.webp", "art/trap.webp", "art/var.webp", "art/wall.webp"];
+const PREFETCH = ["art/bfacea.webp", "art/bfaceb.webp", "art/bfacec.webp", "art/bfaced.webp", "art/block.webp", "art/chip.webp", "art/finish.webp", "art/freekick.webp", "art/header.webp", "art/holdup.webp", "art/intercept.webp", "art/kdive.webp", "art/klift.webp", "art/kmedal.webp", "art/kout.webp", "art/kready.webp", "art/longball.webp", "art/onetwo.webp", "art/overhead.webp", "art/overlap.webp", "art/pass.webp", "art/pdeadly.webp", "art/penalty.webp", "art/pengine.webp", "art/pironwall.webp", "art/pmaestro.webp", "art/prock.webp", "art/psharp.webp", "art/rabona.webp", "art/shield.webp", "art/slide.webp", "art/stadium.webp", "art/stadmask.webp", "art/stadmaskb.webp", "art/stadnight.webp", "art/stadnightb.webp", "art/stadwide.webp", "art/switch.webp", "art/tackle.webp", "art/teamtalk.webp", "art/through.webp", "art/thunder.webp", "art/trap.webp", "art/var.webp", "art/wall.webp"];
 var PICKWARM = Promise.resolve();
 // v0.1.58.0: first the 42 small faces of the nation-pick screen (and their kit colours), only then the rest
 function warmPick() {
