@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- matchnightgame.com, site 0.4.82 -->
+<!-- matchnightgame.com, site 0.4.83 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -472,6 +472,15 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 .sub h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 8vw, 54px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
 .sub .upds, .sub .posts { max-width: 760px; }
 .sub .post h2 { margin: 4px 0 0; font-size: 23px; letter-spacing: .05em; line-height: 1.15; }
+/* Privacy and contact: plain text, one reading column */
+.privacy h2 { margin: 32px 0 0; font-size: 26px; letter-spacing: .04em; line-height: 1.1; }
+.privacy .wrap > p:not(.label):not(.intro):not(.fine), .privacy ul { max-width: 62ch; margin: 8px 0 0; }
+.privacy h2 ~ p + p, .privacy ul + p { margin-top: 16px !important; }
+.privacy ul { padding-left: 24px; }
+.privacy li + li { margin-top: 4px; }
+.privacy .fine { margin-top: 32px; }
+.signup-note a { display: inline-block; padding-block: 14px; margin-block: -14px; }
+.privacy mark { background: none; color: var(--lamp); }
 /* a post's title opens its own page (site 0.3.4) */
 .post h2 a, .post h3 a { padding-block: 4px; color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 204, 26, .35); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .post h2 a:hover, .post h2 a:focus-visible, .post h3 a:hover, .post h3 a:focus-visible { color: var(--lamp); text-decoration-color: currentColor; }
@@ -711,7 +720,7 @@ footer .credit, footer .tm, .foot-nav { flex-basis: 100%; }
         <p class="intro">Matchnight is still being built. Join the waiting list to play it early: we invite a few players at a time to try new versions and tell us what they think.</p>
         <p class="when">First chance to play: expected summer&nbsp;2027</p>
         <p class="signup-cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeGWSPqr9cadAE7QBGCvEQuRB9fotn-5Uq1Q2dYi3CxvwSpsA/viewform?hl=en" target="_blank" rel="noopener">Join the waiting list<span class="sr"> (opens in a new tab)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="signup-note">The form is on Google Forms and needs no Google account. Your details are only used to invite you, ask for your feedback and, if you tick that box, send you news.</p>
+        <p class="signup-note">The form is on Google Forms and needs no Google account. Your details are only used to invite you, ask for your feedback and, if you tick that box, send you news. <a href="../privacy.html">Privacy and contact</a></p>
       </div>
     </section>
   </main>
@@ -719,7 +728,7 @@ footer .credit, footer .tm, .foot-nav { flex-basis: 100%; }
    <div class="wrap foot">
     <nav class="foot-nav" aria-label="More pages"><a href="../">Home</a><a href="../soundtrack.html">Soundtrack</a><a href="../news.html" aria-current="page">News</a><a href="../updates.html">Updates</a><a href="../made.html">How it&#x27;s made</a><a href="../faq.html">Questions</a></nav>
     <p>© 2026 Kevin Logist. All rights reserved. · <a href="https://www.instagram.com/matchnightgame/">Instagram</a></p>
-    <p>This site uses no cookies. We count visits with Cloudflare Web Analytics, which doesn&#x27;t track you across sites.</p>
+    <p>This site uses no cookies. We count visits with Cloudflare Web Analytics, which doesn&#x27;t track you across sites. <a href="../privacy.html">Privacy and contact</a></p>
     <p class="tm">Steam is a trademark of Valve Corporation. Android is a trademark of Google LLC. iOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license by Apple Inc. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere.</p>
    </div>
   </footer>
